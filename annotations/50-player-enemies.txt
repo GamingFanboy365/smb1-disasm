@@ -137,3 +137,27 @@ note  B7B8 Water areas: inside a whirlpool's span the player is pulled toward
 note  B7B8 its centre every other frame, and swimming uses its own gravity entry.
 comment B4DE in a whirlpool: gravity table entry 6
 comment B1B6 the death tune has finished: the life is lost
+
+comment AEEA in a two-player game, Luigi plays on controller 2
+label B04A RunEngineState
+note  B04A EngineState values and their handlers:
+note  B04A   0 entering an area      1 climbing out on a vine   2 into a pipe sideways
+note  B04A   3 down a pipe           4 flagpole slide           5 walking into the castle
+note  B04A   6 life lost             7 entrance animation       8 normal play
+note  B04A   9 growing               $0A shrinking              $0B dying
+note  B04A   $0C flashing after a fire flower
+label 9131 Engine_EnterArea
+label B1C7 Engine_VineExit
+label B206 Engine_SidePipe
+label B1E5 Engine_DownPipe
+label B2A4 Engine_FlagpoleSlide
+label B2CA Engine_WalkIntoCastle
+label 91CD Engine_LifeLost
+note  91CD Stops the music and takes a life; with none left, game over mode.
+label B069 Engine_Entrance
+label B0E9 Engine_Play
+label B233 Engine_Grow
+label B245 Engine_Shrink
+label B269 Engine_Dying
+label B27D Engine_FireFlowerFlash
+label D948 SetEngineState      ; A = state, Y = PlayerState; also freezes timers (TimerFreeze $FF)
