@@ -121,3 +121,13 @@ comment C4C4 HarderEnemies: one more leaping Cheep Cheep at a time
 comment C5C9 HarderEnemies: the next flame comes 16 frames sooner
 comment D173 HarderEnemies: shorter wait between Bowser's flames
 comment D1F9 HarderEnemies: Bowser's flame travels faster
+
+label 003C HammerBroJumpTimer  ; per slot: frames until the next jump
+label 03A2 HammerBroThrowTimer ; per slot: frames until the next hammer
+note  C9D8 Hops between rows every 192-255 frames (high jump $FA or low $FD,
+note  C9D8 picked from its height and a random bit), throws a hammer every 48
+note  C9D8 frames (28 with HarderEnemies) while on screen, paces back and forth
+note  C9D8 at speed 4 turning every 64 frames, and always faces the player.
+note  C9D8 Once EnemyTimer runs out it walks toward a player on its left.
+label C326 HammerBroChaseDelay ; interval ticks: $80 (about 45 s), $50 with HarderEnemies
+label C9CE HammerBroThrowDelay ; frames: $30, $1C with HarderEnemies
