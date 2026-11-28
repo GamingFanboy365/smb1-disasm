@@ -105,3 +105,7 @@ note  F86D Only during area tunes, and never underground or in castles. A 0
 note  F86D byte goes back to NoiseLoopOffset, so the drums loop on their own.
 note  F86D Otherwise a packed byte: length as for square 1, and bits 5-1 pick
 note  F86D the drum: $10, $20 or $30, with 0 a rest.
+label F4D9 PowerUpSfxNotes
+label F4F8 VineSfxNotes
+label F62B BrickShatterSfxData
+label FFC9 BowserFlameSfxData

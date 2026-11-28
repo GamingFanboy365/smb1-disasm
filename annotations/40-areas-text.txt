@@ -88,3 +88,5 @@ label 85E3 Screen_BackdropPatch    ; step 10
 label 8643 Screen_StylePalette     ; step 11: palette patch for AreaStyle 1
 label 8732 Screen_TitleExtras      ; step 13
 label 8749 Screen_Finish           ; step 14: on to the mode's next task
+label 87ED LuigiName             ; LUIGI, written over MARIO for player 2
+label 87F2 WarpZoneNumbers       ; per WarpZoneSet: 4 3 2 / 5 / 8 7 6 ($24 blank)

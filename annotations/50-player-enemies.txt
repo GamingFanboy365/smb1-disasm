@@ -278,3 +278,18 @@ label 9125 EntranceAttributes  ; $20 = drawn behind the background
 label DE29 FlagpoleHeights     ; band edges: grabbing above $22 is the top band
 label B84B FlagpoleScoreDigits ; 5, 2, 8, 4, 1 ...
 label B850 FlagpoleScorePlaces ; ... in thousands or hundreds: 5000 2000 800 400 100
+label 9116 EntryStartX           ; PlayerX when entering by the type in $0752: $28 or $18
+label B439 JumpStartFraction     ; per jump band, into $0433
+label B44A ClimbSpeeds           ; PlayerYSpeed while climbing
+label B44D ClimbFractions
+label B8B6 SpringboardSquash     ; Y offset per springboard step
+label B949 VineHeights           ; height the vine grows to
+label BA89 HammerSlots           ; slot for a thrower's hammer, by its own slot
+label CA10 HammerBroJumpWaits    ; frames: $20, $37
+label CED5 LeapingCheepTargets   ; heights stepped through by its counter
+label C86B ShiftXLow             ; ShiftEnemyX offsets: +8, +12, -8
+label C86E ShiftXPage
+label E4C0 HammerX1              ; per frame: first sprite X offset
+label E4C4 HammerY1
+label E4C8 HammerX2              ; second sprite, relative to the first
+label E4CC HammerY2
