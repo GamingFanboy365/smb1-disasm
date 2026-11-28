@@ -22,8 +22,8 @@ Retail breakdown (named by hand / total):
 
 | Part | Named | Total | |
 |------|------:|------:|-:|
-| Subroutines | 53 | 295 | 18% |
-| Entry points | 86 | 308 | 28% |
+| Subroutines | 55 | 295 | 19% |
+| Entry points | 89 | 308 | 29% |
 | Data blocks | 142 | 301 | 47% |
 | RAM addresses | 116 | 454 | 26% |
 
