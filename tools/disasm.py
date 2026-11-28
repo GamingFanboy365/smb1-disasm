@@ -325,6 +325,21 @@ class Disassembler:
             self.labels[wanted_base] = self.name_for(wanted_base)
         for a, (base, off) in self.label_expr.items():
             self.label_expr[a] = f"{self.labels[base]}+{off}"
+        # A data reference just outside a named data table (e.g. Table-1,x when
+        # the index starts at 1) is written relative to that table rather than
+        # splitting it with a label of its own.
+        for a in sorted(self.data_refs):
+            if a in self.ann.labels or a in self.insn or a in self.label_expr:
+                continue
+            if a in self.code_targets or a in self.jsr_targets:
+                continue
+            for delta in (1, -1, 2, -2, 3, -3, 4, -4, 5, -5):
+                near = a + delta
+                if near in self.ann.labels and near not in self.insn and near in self.labels:
+                    self.labels.pop(a, None)
+                    sign = "-" if delta > 0 else "+"
+                    self.label_expr[a] = f"{self.ann.labels[near]}{sign}{abs(delta)}"
+                    break
 
     def name_for(self, addr):
         if addr in self.ann.labels:

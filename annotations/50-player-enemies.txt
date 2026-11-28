@@ -258,10 +258,23 @@ label F1F6 GetOffscreenX       ; horizontal offscreen bits against both screen e
 label DFA1 IsCoinMetatile      ; carry set (and coin sound) for $C2/$C3
 label D92C HurtPlayer          ; ignored while InjuryTimer runs
 label D931 DamagePlayer        ; shrink (with InjuryTimer 8) or die when small
-label D795 DefeatEnemy         ; e.g. on touching it with a star: kick sound and points
+label D795 DefeatEnemy         ; star contact, moving shells and others: kick sound and points
 label C871 ShiftEnemyX
 label C26C InitEnemy           ; ids below $15 start 8 pixels lower; then RunEnemySetup
 label C346 SetBoundBox9
 label BC27 AddScoreForPlayer   ; ScoreToAdd into the current player's score, then redraw
 label 9BAC BeginObject         ; row/length, then StartObjectColumns
 label 9BD3 ObjectPixelY        ; row * 16 + $20
+
+label C30C WalkerStartSpeeds   ; $F8, or $F4 in the second quest (heading left)
+label C9D4 WalkerRecoverySpeeds ; right/left, then the faster second-quest pair
+label D84F KickSpeeds          ; $30 right, $D0 left
+label D9D2 StompRecoveryTimes  ; interval ticks: $10, or $0B in the second quest
+label D965 StompScoreKinds
+label B9BA CannonFireMasks     ; random mask: $0F, or $07 with HarderEnemies
+label BBFA PlayerScoreLastDigit ; offset from TopScore of each player's last digit
+label 911C EntranceY           ; starting PlayerY per PlayerEntrance
+label 9125 EntranceAttributes  ; $20 = drawn behind the background
+label DE29 FlagpoleHeights     ; band edges: grabbing above $22 is the top band
+label B84B FlagpoleScoreDigits ; 5, 2, 8, 4, 1 ...
+label B850 FlagpoleScorePlaces ; ... in thousands or hundreds: 5000 2000 800 400 100
