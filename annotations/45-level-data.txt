@@ -207,3 +207,13 @@ label C06B LoopWorlds          ; 0-based: worlds 4, 7 and 8
 label C076 LoopPages
 label C081 LoopHeights
 label C08C LoopBackFourPages
+
+label 98AB AreaObj_SidePipe      ; index $14: mouth $1C/$1F, body $1D/$20, joint $1E/$21
+label 98B3 DrawSidePipeColumn
+label 989F SidePipeTopMetatiles
+label 98A3 SidePipeMidMetatiles
+label 98A7 SidePipeLowMetatiles
+label 9882 AreaObj_LPipe         ; index $22: side pipe at row 10, vertical pipe top at row 7
+label 98DD PipeMetatiles          ; pipe tops and shafts, shared by both pipe objects
+label 99D0 AreaObj_RopeFullHeight ; index $10: the pulley rope line ($40) on every row
+label 99D7 AreaObj_Rope          ; index $11
