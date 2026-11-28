@@ -136,3 +136,4 @@ label B7B8 ApplyWhirlpools
 note  B7B8 Water areas: inside a whirlpool's span the player is pulled toward
 note  B7B8 its centre every other frame, and swimming uses its own gravity entry.
 comment B4DE in a whirlpool: gravity table entry 6
+comment B1B6 the death tune has finished: the life is lost

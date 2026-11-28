@@ -76,3 +76,28 @@ note  F2D0 Called once per frame from NMI. Silences the APU on the title screen.
 
 label FFF0 IrqVectorTarget
 note  FFF0 The IRQ vector points here, into data. The game never enables IRQs.
+
+# ---- Title screen and demo ----------------------------------------------
+label 07A2 TitleIdleTimer      ; interval timer; at 0 the demo plays
+label 0717 DemoStep
+label 0718 DemoStepFrames
+label 076B SelectedWorld       ; world chosen with B once the second quest is unlocked
+label 8245 TitleMenu
+note  8245 Runs the game engine behind the title with no input. Start (or A +
+note  8245 Start) begins a game; Select switches between 1 and 2 players; B picks
+note  8245 the world once the second quest is unlocked. Each resets
+note  8245 TitleIdleTimer to 24 ticks (about 8.4 seconds); when it runs out the
+note  8245 demo plays, and Start during the demo goes back to the title.
+comment 8251 A + Start
+comment 8258 Select
+comment 826C B: world select
+comment 82C0 run the game engine (demo or idle)
+comment 82C6 a life lost during the demo (state 6): back to the title
+label 823F WorldSelectText     ; PPU write list showing the chosen world
+label 82D8 StartGame
+comment 82F5 second quest only if it was unlocked
+label 836B PlayDemoInput
+note  836B Feeds Joypad1 from DemoButtons, each held for its DemoDurations
+note  836B count of frames. A duration of 0 ends the demo (carry set).
+label 8340 DemoButtons         ; read from $833F + step (steps start at 1)
+label 8355 DemoDurations       ; read from $8354 + step

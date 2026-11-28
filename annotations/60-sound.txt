@@ -83,3 +83,25 @@ label F8C5 GetPackedNoteLength
 note  F8C5 Square 1 packs both in one byte: pitch in bits 5-1, length index
 note  F8C5 from bits 0, 7 and 6 (in that order, high to low).
 comment F6C3 hurry-up: later area tunes use the faster note lengths
+
+label F38D SetChannelPitch
+note  F38D X picks the channel (0 square 1, 4 square 2, 8 triangle), Y is an
+note  F38D even note value. A zero low byte in NotePitches is a rest.
+label F38B SetSquare1Pitch
+label F3A9 SetSquare2Pitch
+label F3AD SetTrianglePitch
+label FF00 NotePitches          ; per even note value: period high byte, low byte
+
+label 07CA Square1SweepMode
+label F7BC Square1Track
+note  F7BC A 0 byte switches the channel to a sweep setting for the notes after
+note  F7BC it; any other byte is a packed note (see GetPackedNoteLength).
+label F81A TriangleTrack
+note  F81A Bit 7 set: new length (GetNoteLength), then the note follows. 0
+note  F81A silences. Some tunes cut short notes off early ($1F, or $0F in the
+note  F81A castle-cleared tune); longer ones ring for the full length.
+label F86D NoiseTrack
+note  F86D Only during area tunes, and never underground or in castles. A 0
+note  F86D byte goes back to NoiseLoopOffset, so the drums loop on their own.
+note  F86D Otherwise a packed byte: length as for square 1, and bits 5-1 pick
+note  F86D the drum: $10, $20 or $30, with 0 a rest.

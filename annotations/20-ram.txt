@@ -93,7 +93,7 @@ label 079E InjuryTimer         ; interval timer set to 8 when the player shrinks
 
 label 00FC MusicRequest        ; event tunes: $01 death, $02 game over, $04 final ending, $08 castle cleared, $20 level clear, $40 hurry up (area tune resumes after), $80 stop
 label 00FB AreaMusicRequest    ; $01 ground, $02 water, $04 underground, $08 castle, $10 sky, $20 entrances 6-7, $40 star
-label 000E EngineState         ; 1 leaving by vine, 4 flagpole slide, 8 normal play, $0A shrinking, $0B dying
+label 000E EngineState         ; 1 leaving by vine, 4 flagpole slide, 6 life lost (after the death tune), 8 normal play, $0A shrinking, $0B dying
 label 001D PlayerState         ; 3 = climbing
 label 010F FlagpoleScoreBand   ; 0-4, from the height the flagpole was grabbed at
 label 06CC HarderEnemies       ; set from world 5 level 3 on, and throughout the second quest
