@@ -131,3 +131,13 @@ note  C9D8 at speed 4 turning every 64 frames, and always faces the player.
 note  C9D8 Once EnemyTimer runs out it walks toward a player on its left.
 label C326 HammerBroChaseDelay ; interval ticks: $80 (about 45 s), $50 with HarderEnemies
 label C9CE HammerBroThrowDelay ; frames: $30, $1C with HarderEnemies
+
+note  CB89 Re-aims at random: 1 frame in 64, or 1 in 4 with HarderEnemies
+note  CB89 (BlooperAimMasks). In an odd slot it takes the player's direction of
+note  CB89 movement, in an even slot it heads for the player. It never rises
+note  CB89 above Y $20.
+label CB87 BlooperAimMasks
+note  CF28 While its state is 0 it keeps SpawnRequest at $12 (Spinies, and a
+note  CF28 new Lakitu later) and sets its speed from the distance to the player
+note  CF28 (LakituDistances); otherwise it stops spawning and drifts at speed $10.
+label CF25 LakituDistances
