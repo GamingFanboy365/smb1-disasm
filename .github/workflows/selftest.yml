@@ -1,0 +1,10 @@
+# Tests the tooling with synthetic ROMs only. CI never sees the real game.
+name: selftest
+on: [push, pull_request]
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y cc65
+      - run: python3 tests/selftest.py 25

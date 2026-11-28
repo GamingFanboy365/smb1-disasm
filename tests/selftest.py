@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""ROM-free self-test for the disassembler.
+
+Builds synthetic NROM images from random bytes (no game data involved), runs
+tools/disasm.py on each, reassembles with ca65/ld65 and checks the result is
+byte-identical. This exercises operand encoding, overlapping instructions,
+label offsets and data emission without needing the real ROM, so it is safe
+to run in public CI. It also checks that the annotation files parse.
+
+Usage: python3 tests/selftest.py [count]
+"""
+
+import contextlib
+import io
+import pathlib
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import disasm  # noqa: E402
+
+
+def synthetic_rom(rng):
+    prg = bytearray(rng.randrange(256) for _ in range(0x8000))
+    # Seed some plausible code: runs of common opcodes ending in RTS.
+    for _ in range(64):
+        at = rng.randrange(0x7F00)
+        for i in range(rng.randrange(8, 64)):
+            prg[at + i] = rng.choice([0xA9, 0x85, 0xA5, 0x8D, 0xAD, 0xE8, 0xC8, 0xD0, 0x20, 0x4C, 0x2C])
+        prg[at + 64] = 0x60
+    for vec in (0x7FFA, 0x7FFC, 0x7FFE):
+        target = 0x8000 + rng.randrange(0x7FF0)
+        prg[vec], prg[vec + 1] = target & 0xFF, target >> 8
+    chr_ = bytes(rng.randrange(256) for _ in range(0x2000))
+    header = b"NES\x1a\x02\x01\x01\x00" + bytes(8)
+    return header + bytes(prg) + chr_
+
+
+def run(cmd):
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+
+
+def roundtrip(rom_bytes, ann_dir, work):
+    rom = work / "in.nes"
+    rom.write_bytes(rom_bytes)
+    out = work / "build"
+    if out.exists():
+        shutil.rmtree(out)
+    rc = disasm.main([str(rom), "-o", str(out), "-a", str(ann_dir), "--allow-unknown"])
+    if rc:
+        return False
+    run(["ca65", "-o", str(out / "prg.o"), str(out / "prg.s")])
+    run(["ca65", "-o", str(out / "header.o"), str(ROOT / "src/header.s")])
+    run(["ca65", "--bin-include-dir", str(out), "-o", str(out / "chr.o"), str(ROOT / "src/chr.s")])
+    run(["ld65", "-C", str(ROOT / "src/nrom.cfg"), "-o", str(out / "out.nes"),
+         str(out / "header.o"), str(out / "prg.o"), str(out / "chr.o")])
+    return (out / "out.nes").read_bytes() == rom_bytes
+
+
+def main():
+    count = int(sys.argv[1]) if len(sys.argv) > 1 else 20
+    ann = disasm.Annotations()
+    for path in sorted((ROOT / "annotations").glob("*.txt")):
+        ann.load(path)
+    print(f"annotations: {len(ann.labels)} labels parsed OK")
+
+    failures = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        work = pathlib.Path(tmp)
+        empty = work / "no-annotations"
+        empty.mkdir()
+        for seed in range(count):
+            rom = synthetic_rom(random.Random(seed))
+            for ann_dir in (empty, ROOT / "annotations"):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    ok = roundtrip(rom, ann_dir, work)
+                if not ok:
+                    failures += 1
+                    print(f"FAIL: seed {seed} with {ann_dir.name}")
+    total = count * 2
+    print(f"round-trip: {total - failures}/{total} synthetic images rebuilt byte-identically")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,15 @@
+# Structural hints for the tracer: entry points, dispatchers, region types.
+# See tools/disasm.py (class Annotations) for the directive reference.
+
+# $8E04 pops its return address and treats the bytes after the JSR as a
+# table of 16-bit code pointers, indexed by A. Table lengths are inferred;
+# pin any that come out wrong with "jumptable <jsr-addr> <count>".
+jumpengine 8E04
+
+# Valid code that nothing in the ROM reaches. Decoding it keeps it readable.
+code 8E7F
+code E392
+
+# Padding between routines.
+data D6D6 D6D8
+data F2CA F2CF

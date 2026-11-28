@@ -1,0 +1,77 @@
+# Startup, the NMI-driven frame, and low-level helpers.
+
+label 8000 Reset
+note  8000 Power-on / reset. Waits two vblanks for the PPU to warm up, clears
+note  8000 RAM (keeping the top score on a warm boot), then enables NMI and
+note  8000 idles: every frame of the game runs inside the NMI handler.
+comment 8014 clear RAM from $07FE down on a cold boot...
+comment 8029 ...or only below $07D7 when TopScore looks valid
+label 8057 IdleForever
+
+label 8082 Nmi
+note  8082 Vblank handler: uploads sprites and one queued VRAM buffer, runs
+note  8082 the sound engine, reads controllers, ticks timers and the random
+note  8082 generator, handles the sprite-0 status-bar split, then runs one
+note  8082 step of the current game mode.
+label 805A VramBufPtrLo
+label 806D VramBufPtrHi
+label 8080 VramBufClearOffsets  ; offsets of VramBuf1Len / VramBuf2Len from $0300
+comment 80B3 sprite DMA from $0200
+comment 8100 every frame: tick FrameTimers only...
+comment 810C ...every 21st frame: tick IntervalTimers too
+comment 811B shift RandomState right one bit; new top bit = bit 1 of byte 0 xor bit 1 of byte 1
+comment 813D wait for the end of the previous sprite-0 hit...
+comment 8150 ...then for this frame's hit before setting the playfield scroll
+comment 8175 one step of the game, unless paused
+
+label 8182 PauseLogic
+note  8182 Start toggles pause, only in game (mode 1, task 3) or victory mode.
+
+label 8212 RunGameMode
+label 8231 Mode_Title
+label AEDC Mode_InGame
+label 838B Mode_Victory
+label 9218 Mode_GameOver
+label 8567 ScreenSetupTasks     ; shared step 1 of title, in-game and game-over modes
+label AEEA Mode_InGameMain
+
+label 8220 HideAllSprites
+label 8223 HideSpritesFrom1
+note  8223 Moves every sprite starting at Y-offset Y off the bottom of the screen.
+comment 8222 BIT abs: skips the ldy #$04 when entered at HideAllSprites
+
+label 8E04 JumpEngine
+note  8E04 Jump through the table of words that follows the caller's JSR,
+note  8E04 using A as the index. Never returns to the caller.
+
+label 8E19 ClearNametables
+label 8E2D ClearNametable
+note  8E2D A = nametable high address byte. Fills 960 tiles with $24 (blank)
+note  8E2D and 64 attribute bytes with 0, then resets the VRAM buffer and scroll.
+
+label 8E5C ReadJoypads
+label 8E6A ReadJoypadPort
+comment 8E7E looks patched: the dead code below pops a value, so this byte was probably PHA
+note  8E7F Unreachable in this dump: Start/Select edge masking using JoypadEdgeMask.
+
+label 8EDD UploadVramBuffer
+note  8EDD Copies a 0-terminated list of PPU strings at ($00) to VRAM. Each
+note  8EDD string is: address hi, address lo, control byte, data. Control bit 7
+note  8EDD selects +32 (vertical) increments, bit 6 repeats one data byte, and
+note  8EDD bits 5-0 are the length.
+comment 8ECD point PPUADDR back at $3F00 then $0000 after each string
+label 8EE6 SetScrollZero        ; writes A to PPUSCROLL twice
+label 8EED WritePpuCtrl         ; writes A to PPUCTRL and PpuCtrlShadow
+
+label 8F97 UpdateTopScore
+label 8F9E UpdateTopScoreFrom   ; X = index of the last digit of the score to compare
+
+label 90CC ClearRam
+note  90CC Zeroes $07xx down to $0000, starting at offset Y in page 7 and
+note  90CC skipping $0160-$01FF so the stack survives.
+
+label F2D0 SoundEngine
+note  F2D0 Called once per frame from NMI. Silences the APU on the title screen.
+
+label FFF0 IrqVectorTarget
+note  FFF0 The IRQ vector points here, into data. The game never enables IRQs.

@@ -1,0 +1,39 @@
+# Work RAM. Only names confirmed by reading the code that uses them belong
+# here; leave an address unnamed rather than guess.
+
+label 0009 FrameCounter        ; incremented once per non-paused frame by NMI
+label 00FA PauseSoundRequest   ; 1 = pausing, 2 = unpausing (set by pause logic)
+
+label 0200 OamBuffer           ; 256-byte sprite page sent with OAMDMA each frame
+
+label 0300 VramBuf1Len         ; write offset into VramBuf1
+label 0301 VramBuf1            ; queued PPU writes, 0-terminated
+label 0340 VramBuf2Len
+label 0341 VramBuf2
+
+label 06FC Joypad1             ; buttons read this frame, A B Sel Start U D L R (bit 7..0)
+label 06FD Joypad2
+
+label 0722 Sprite0SplitOn      ; nonzero: NMI waits on sprite 0 hit for the status-bar split
+label 073F ScrollXShadow
+label 0740 ScrollYShadow
+label 074A JoypadEdgeMask      ; only used by the unreachable tail of ReadJoypadPort
+label 0747 TimerFreeze         ; while counting down, NMI skips the game timers
+
+label 0770 GameMode            ; 0 title, 1 in game, 2 victory, 3 game over
+label 0772 GameModeTask        ; step within the current GameMode
+label 0773 VramBufferSelect    ; which queued VRAM buffer NMI uploads (index into tables at $805A/$806D)
+label 0774 RenderingOff        ; nonzero: NMI keeps background and sprites disabled
+label 0776 PauseFlags          ; bit 0: paused, bit 7: Start must be released before toggling again
+label 0777 PauseDebounce       ; frames before Start can toggle pause again
+label 0778 PpuCtrlShadow
+label 0779 PpuMaskShadow
+label 077F TimerDivider        ; counts 20..0; interval timers tick when it wraps
+label 0780 FrameTimers         ; $0780-$0794, decremented every frame while nonzero
+label 0795 IntervalTimers      ; $0795-$07A3, decremented every 21 frames
+label 07A7 RandomState         ; 7-byte shift register stepped every frame
+
+label 07D7 TopScore            ; 6 decimal digits, one per byte, most significant first
+label 07DD Player1Score        ; 6 digits
+label 07E3 Player2Score        ; 6 digits
+label 07FF WarmBootMarker      ; $A5 once initialised; with a sane TopScore, reset keeps it

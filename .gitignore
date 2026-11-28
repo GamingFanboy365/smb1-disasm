@@ -1,0 +1,11 @@
+# Nintendo's copyrighted material must never be committed. Anything derived
+# from the ROM (generated source, CHR, rebuilt images) stays local.
+*.nes
+*.NES
+*.unf
+*.fds
+*.chr
+build/
+
+__pycache__/
+*.pyc
