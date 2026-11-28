@@ -141,3 +141,24 @@ note  CF28 While its state is 0 it keeps SpawnRequest at $12 (Spinies, and a
 note  CF28 new Lakitu later) and sets its speed from the distance to the player
 note  CF28 (LakituDistances); otherwise it stops spawning and drifts at speed $10.
 label CF25 LakituDistances
+
+note  CAF9 Hops along: gravity plus horizontal movement.
+note  CAFF Flies up and down between two heights.
+note  CB25 Flies back and forth, bobbing a pixel every 4 frames (the bob turns
+note  CB25 every 64 frames).
+note  CC4A Drifts left at its speed (CheepCheepSpeeds) and wanders up and down to
+note  CC4A within 15 pixels of where it started, but only in slots 2 and up: a
+note  CC4A Cheep Cheep in slot 0 or 1 swims straight.
+
+label 0363 BowserWalkFlag      ; bit 0 flips every 32 frames
+label 0364 BowserWalkTimer
+label 0365 BowserStep          ; pixels per step
+label 0366 BowserHomeX
+label 0790 BowserFlameTimer    ; frame timer until the next flame
+label 06DC BowserRange
+label D061 BowserRandomTimes   ; $11, $21, $31 or $41: pacing range and jump delay
+note  D065 Paces around BowserHomeX every 4 frames within a random range,
+note  D065 jumps when a random delay runs out, breathes fire on BowserFlameTimer
+note  D065 and, from world 6, also tries a hammer every 4 frames. If the player
+note  D065 gets past him he turns and follows to X $C8. Once he has fallen below
+note  D065 Y $E0 every enemy slot is cleared and spawning stops.
