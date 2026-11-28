@@ -1,0 +1,55 @@
+# Palettes, screen text and area setup.
+
+note  805A VramBufPtrLo/Hi entries, i.e. VramBufferSelect values:
+note  805A   0 VramBuf1, 1-4 area palettes, 5 $0300 (title screen), 6/7 VramBuf2,
+note  805A   8 sprite palette patch, 9-11 backdrop patches, 12-18 ending messages.
+
+label 85BB AreaPaletteSelect    ; VramBufferSelect value for each AreaType
+label 85BF LoadAreaPalette
+label 85CB BackdropBufferSelect ; VramBufferSelect for BackdropOverride 4-7 (read as $85C7+y)
+label 85CF BackdropColours      ; entries 0-3 by AreaType, 4-7 by BackdropOverride
+label 85D7 PlayerPalettes       ; 4 colours each: Mario, Luigi, fire
+label 85F1 WritePlayerPalette
+note  85F1 Queues sprite palette 0 ($3F10): the current player's colours (fire
+note  85F1 colours when PlayerPowerState is 2) with the area's backdrop colour.
+
+label 86FF LoadTitleScreen
+note  86FF The title screen's PPU write list lives in CHR ROM at $1EC0, not in
+note  86FF PRG. This reads $13A bytes of it back through PPUDATA (the first read
+note  86FF only primes the PPU's read buffer) into $0300, then queues buffer 5.
+
+label 8752 GameTextData
+note  8752 PPU write lists for the status bar, the level intro, TIME UP,
+note  8752 GAME OVER and the warp zone banner, each ended by $FF.
+label 87FE GameTextOffsets
+label 8808 WriteGameText
+note  8808 A = message: 0 status bar, 1 level intro, 2 time up, 3 game over,
+note  8808 4+ warp zone. Messages 2 and 3 include the player's name only in a
+note  8808 two-player game. Message 1 also writes the lives count.
+
+label 8CA4 PaletteWater
+label 8CC8 PaletteGround
+label 8CEC PaletteUnderground
+label 8D10 PaletteCastle
+label 8D54 TextThankYouMario
+label 8D68 TextThankYouLuigi
+label 8D7C TextAnotherCastle
+label 8DA8 TextQuestOver
+label 8DBF TextNewQuest
+label 8DDE TextPushButtonB
+label 8DEF TextSelectWorld
+
+label 8A61 RedrawBlock
+note  8A61 Queues a redraw of a changed block, choosing one of four tile groups
+note  8A61 from metatile A, and counts it in BlockRedrawCount.
+label BED4 ApplyBlockUpdates
+note  BED4 For each pending slot: write the new metatile into the block buffer
+note  BED4 and queue its redraw, one slot per frame at most.
+
+label 9B01 AreaObj_HiddenOneUpBlock
+note  9B01 Level object handler: places its block only if HiddenOneUpFlag is
+note  9B01 set, clearing the flag.
+
+comment 9C76 bits 7-6 of the first header byte: timer setting
+label   912D TimerHundreds      ; indexed by AreaTimerSetting 1-3
+comment 917D only when a level starts, so bonus rooms keep the running timer

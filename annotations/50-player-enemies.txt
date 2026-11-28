@@ -1,0 +1,20 @@
+# Player movement and enemy dispatch.
+
+comment B511 jump sound: big unless PlayerIsSmall
+label B440 MaxSpeedLeftTable    ; 0 running, 1 walking, 2 in water
+label B443 MaxSpeedRightTable   ; same, plus entry 3 used in engine state 7
+comment B53A holding B sets RunTimer...
+comment B540 ...which keeps the running limit briefly after release
+
+label B2C2 HiddenOneUpCoinTargets ; one per world
+comment B303 leaving the third level of a world:
+comment B30D enough coins arms the hidden 1-up block
+
+label C27F RunEnemySetup        ; A = enemy id, via JumpEngine
+label C2F0 EnemySetupNone
+note  C2F0 Empty setup for ids $04 $09 $13 $19 $1A $20-$23 and $30-$34.
+note  C2F0 $30-$34 do have per-frame handlers, so they are presumably set up
+note  C2F0 by other code. The others have no setup code at all.
+label C88F RunEnemyBehaviour
+note  C88F Ids below $15 all share entry 0; higher ids use entry id-$14.
+label C8D6 EnemyBehaviourNone   ; entries for ids $17-$1A, $23, $30 and $33

@@ -37,3 +37,33 @@ label 07D7 TopScore            ; 6 decimal digits, one per byte, most significan
 label 07DD Player1Score        ; 6 digits
 label 07E3 Player2Score        ; 6 digits
 label 07FF WarmBootMarker      ; $A5 once initialised; with a sane TopScore, reset keeps it
+
+# Sound requests
+label 00FE SfxQueue2           ; $01 is written when a coin pops out of a block
+label 00FF SfxQueue1           ; jump: $01 big, $80 small; $04 instead while swimming
+
+# Pending block changes: two slots, applied by ApplyBlockUpdates
+label 03E4 BlockUpdateOffset   ; offset of the metatile within the $05xx block buffer
+label 03E6 BlockUpdatePtrLo    ; low byte of that block buffer column
+label 03E8 BlockUpdateMetatile ; metatile to store there
+label 03EC BlockUpdatePending  ; nonzero: slot waiting to be applied
+label 03F0 BlockRedrawCount    ; +1 for every block redraw; nothing ever reads it
+
+label 0450 MaxSpeedLeft        ; current speed limit moving left (negative)
+label 0456 MaxSpeedRight       ; current speed limit moving right
+label 0704 SwimmingFlag        ; set on loading a water area
+label 0715 AreaTimerSetting    ; 0 = leave timer alone, 1/2/3 = start at 400/300/200
+label 0744 BackdropOverride    ; 0, or 4-7 to force a backdrop colour / palette patch
+label 0748 CoinTally           ; coins picked up; checked for the hidden 1-up
+label 074E AreaType            ; 0 water, 1 ground, 2 underground, 3 castle
+label 0753 CurrentPlayer       ; 0 Mario, 1 Luigi
+label 0754 PlayerIsSmall       ; 0 big, nonzero small
+label 0756 PlayerPowerState    ; 0 small (damage is fatal), 2 fire
+label 0757 NewLevelFlag        ; set when a level starts; area setup resets the timer then clears it
+label 075A Lives               ; displayed as value + 1
+label 075C LevelNumber         ; 0-based level within the world
+label 075D HiddenOneUpFlag     ; lets the hidden 1-up block appear; consumed when it does
+label 075F WorldNumber         ; 0-based
+label 077A TwoPlayerGame       ; nonzero in a 2-player game
+label 0783 RunTimer            ; one of the FrameTimers: run speed lingers while nonzero
+label 07F8 GameTimer           ; 3 decimal digits, hundreds first
