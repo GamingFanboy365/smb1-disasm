@@ -5,13 +5,17 @@ note  C27F Enemy ids identified so far:
 note  C27F   $00 Koopa Troopa, green          $01 Koopa Troopa, red, walks off ledges
 note  C27F   $02 Buzzy Beetle                 $03 Koopa Troopa, red, turns at ledges
 note  C27F   $05 Hammer Bro                   $06 Goomba
-note  C27F   $07 Blooper                      $0D Piranha Plant
+note  C27F   $07 Blooper                      $08 Bullet Bill
+note  C27F   $0A Cheep Cheep, grey (slower)   $0B Cheep Cheep, red (faster)
+note  C27F   $0C Podoboo                      $0D Piranha Plant
 note  C27F   $0E $10 Koopa Paratroopa, green  $0F Koopa Paratroopa, red
 note  C27F   $11 Lakitu                       $12 Spiny
-note  C27F   $15 Bowser's flame               $16 firework
+note  C27F   $14 Cheep Cheep that leaps out   $15 Bowser's flame
+note  C27F   $16 firework                     $17 starts a stream of $0A/$0B
 note  C27F   $1B-$1F fire bars                $2D Bowser
-note  C27F   $2E power-up                     $31 level-end sequence
-note  C27F   $32 springboard
+note  C27F   $2E power-up                     $2F vine
+note  C27F   $31 level-end sequence           $32 springboard
+note  C27F   $33 Bullet Bill fired by a cannon
 note  C27F Colours come from EnemyAttributes (palette 1 is green, 2 red in every
 note  C27F area palette); a stomped Paratroopa becomes id AND 1, so red $0F
 note  C27F becomes $01, the red Koopa that walks off ledges.
@@ -24,8 +28,9 @@ label C7A0 Setup_SpawnRequest
 note  C7A0 Ids $12 and $14-$17 placed in level data don't appear themselves:
 note  C7A0 they start SpawnRequest with their own id.
 label C3A4 Spawn_Lakitu
-note  C3A4 Request $12 creates a Lakitu (id $11). The Lakitu keeps the request
-note  C3A4 alive and clears it when defeated, so a defeated Lakitu comes back.
+note  C3A4 Request $12. Every 128 frames it looks for a Lakitu (id $11); after
+note  C3A4 seven checks in a row find none, it puts a new one in a free slot.
+note  C3A4 While one exists, this is also where it gets to throw a Spiny.
 
 label CA77 Behaviour_Walker      ; ids $00-$04, $06 and $12
 label C30E Setup_ShellWalker     ; ids $00-$02: starting speed
@@ -56,3 +61,37 @@ label BC60 Setup_PowerUp         ; always slot 5
 label BC85 Behaviour_PowerUp
 label B8BA Behaviour_Springboard
 label C947 Behaviour_FireBar     ; ids $1B-$22
+
+label 078F LakituCheckTimer      ; one of the FrameTimers
+label 06D1 LakituMissingCount
+
+label C36B Setup_BulletBill
+label CC36 Behaviour_BulletBill  ; constant leftward speed, no gravity
+label C375 Setup_CheepCheep      ; ids $0A and $0B
+label CC4A Behaviour_CheepCheep
+label CC46 CheepCheepSpeeds      ; per id from $0A: $40 grey, $80 red (fraction per frame)
+label C2F7 Setup_Podoboo         ; waits below the screen
+label C9B0 Behaviour_Podoboo
+note  C9B0 When its random timer runs out it jumps up from below the screen
+note  C9B0 at speed $F9 and falls back under gravity.
+label C4A8 Spawn_LeapingCheepCheep ; request $14
+label C5A3 Spawn_BowserFlame       ; request $15
+label C63D Spawn_Firework          ; request $16
+label C69C Spawn_SwimmingCheepCheep ; request $17
+label C69A SwimmingCheepCheepIds
+comment C216 nothing requested: grow a vine (id $2F) if one is due
+
+label B9BC FireCannons
+note  B9BC Outside water areas, picks one of up to six cannons at random
+note  B9BC (more often with HarderEnemies) and, when its timer is up, fires a
+note  B9BC Bullet Bill (id $33) from just above it.
+label 046B CannonPage            ; 6 entries, filled by the cannon level objects
+label 0471 CannonX
+label 0477 CannonY
+label 047D CannonTimer
+label BA33 Behaviour_CannonBullet ; heads toward the player's side
+label BA31 CannonBulletSpeeds
+
+label B91E Setup_Vine
+label B94B Behaviour_Vine
+comment B9B3 the vine grows: metatile $26 goes into the column above

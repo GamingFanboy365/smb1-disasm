@@ -95,7 +95,7 @@ comment DCF2 vertical speed 1, so the player starts falling at once
 
 label CB89 Behaviour_Blooper
 comment CC29 sinks toward the player only while EnemyY + 16 is above PlayerY
-label CEDF EnemyBehaviour14
+label CEDF Behaviour_LeapingCheepCheep
 note  CEDF Moves horizontally, then compares its height with a target from the
 note  CEDF table at $CED5 (picked by $0434 / 16); within 8 pixels, $0434 moves on.
 label C905 EnemyBehaviourById   ; ids below $15, one entry per id
