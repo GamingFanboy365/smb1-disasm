@@ -147,3 +147,7 @@ label 079D MultiCoinTimer      ; interval timer started by a multi-coin brick's 
 label 0024 FireballState       ; 2 fireballs; $80 = exploding
 label 0483 BowserHits          ; fireball hits left (5 to start)
 label 0491 EnemyTouching       ; per enemy: bits of the slots it is already touching
+label 001E EnemyState          ; low bits: 0 walking, 4 stomped; bit 5 defeated (falling), bit 7 kicked shell
+label 0796 EnemyTimer          ; per slot, interval timer (stomp recovery, Podoboo wait, ...)
+label 0484 StompChain          ; stomps since last landing: raises each stomp's score
+label 0791 StompGrace          ; frame timer bumped by a stomp; while set, contact counts as a stomp

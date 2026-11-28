@@ -238,3 +238,8 @@ note  DA33 a moving shell (state bit 7) the other is knocked out; otherwise both
 note  DA33 turn around, once per contact (EnemyTouching remembers the pair).
 label DA25 SlotBits            ; one bit per enemy slot
 label DA2C SlotMasks           ; the same bits inverted
+comment D9D4 walker stomped: state 4, score rises with StompChain, recovery timer starts
+comment D8D3 touching a stunned enemy kicks it: state bit 7, speed $30 that way
+comment DD44 landed: snap to the block grid, stop falling, StompChain back to 0
+comment CAC8 recovery timer up: walk again (faster in the second quest)
+comment CAEB a stomped Goomba is removed instead of getting up
