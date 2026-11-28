@@ -138,3 +138,6 @@ label 03B9 EnemyRelY
 label 03D0 PlayerOffscreen     ; offscreen flags: horizontal in the high nibble, vertical low
 label 03D1 EnemyOffscreen
 label 0134 ScoreToAdd          ; pending points, one decimal digit per byte
+label 071A ScreenLeftPage
+label 071B ScreenRightPage
+label 071D ScreenRightX

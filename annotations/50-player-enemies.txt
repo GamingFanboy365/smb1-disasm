@@ -197,3 +197,18 @@ note  8F5F player), one decimal digit at a time with carries. Not on the title.
 label 9BBB GetObjectRowLength  ; $07 = row, Y = length nibble of the area object
 label 9BAF StartObjectColumns  ; first column of an object: remember its length (carry set)
 label 9BCB ObjectPixelX        ; column within the page * 16
+label BF0F MoveObjectX         ; adds X speed (high nibble pixels, low nibble fraction)
+label BF02 MoveEnemyX
+label BF09 MovePlayerX
+label BF96 MoveEnemyY          ; Y = speed limit, A = gravity
+label BF8C MoveEnemyYSlow      ; limit $0F, gravity 2
+label BF92 MoveEnemyYFast      ; limit $1C, gravity 3
+label E325 BoxesOverlap        ; compares two bounding boxes
+label E1B5 IsPassableMetatile  ; Z set for the vine cell, coins and hidden blocks
+label E14F SnapEnemyToGrid     ; stop falling, align to the 16-pixel rows
+label DC21 StandPlayerOnEnemy  ; PlayerY = 32 pixels above it
+label D853 EnemyPlayerCollision ; every other frame
+label D67A EraseIfOffscreen
+note  D67A Erases an enemy more than $48 pixels beyond either screen edge
+note  D67A ($10 on the left for Hammer Bros and Piranha Plants); the leaping
+note  D67A Cheep Cheep is left alone.
