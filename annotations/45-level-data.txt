@@ -155,3 +155,13 @@ note  999E Top $24 on row 0, pole $25 on rows 1-9, base block $61 on row 10,
 note  999E and the flag (enemy id $30) in slot 5.
 label 96F2 AreaObj_WarpZone      ; index $27: picks the warp set and shows its text
 label 970D AreaObj_ScrollStop    ; indexes $28 and $29: both toggle ScrollLock
+label 98E5 AreaObj_Pipe          ; indexes 0 and 7 (row 0-11 type 7)
+note  98E5 Draws a vertical pipe from metatiles $10-$15 (two rim variants), and
+note  98E5 puts a Piranha Plant (id $0D) in it if a slot is free, except in 1-1.
+label 9A2E AreaObj_BrickRow      ; index 2; clouds instead with AltTerrainFlag
+label 99F2 AreaObj_CoinRow       ; index 4
+label 9A50 AreaObj_BrickColumn   ; index 5
+label 9A59 AreaObj_BlockColumn   ; index 6
+label 99EE CoinMetatiles         ; per AreaType: $C3 in water, else $C2
+label 9A29 BrickMetatiles        ; per AreaType, then the cloud $88 for AltTerrainFlag
+label 9A25 SolidBlockMetatiles   ; per AreaType: coral $69, $61, $61, castle $62
