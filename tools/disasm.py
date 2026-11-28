@@ -26,7 +26,10 @@ VECTORS = 0xFFFA
 # SHA-1 of PRG+CHR (no iNES header, no trailing bytes) of supported dumps.
 # Annotations are keyed to addresses, so they only make sense for these images.
 KNOWN_DUMPS = {
-    "90ab184a2320d10c594d786bf7ce83f040d0fa9b": "Super Mario Bros., development dump (possibly modified, see $8E7E)",
+    "facee9c577a5262dbe33ac4930bb0b58c8c037f7": "Super Mario Bros. (World), retail (No-Intro CRC32 D445F698)",
+    # One byte away from retail: $8E7E is RTS instead of PHA. The annotations
+    # apply to both because every address is unchanged.
+    "90ab184a2320d10c594d786bf7ce83f040d0fa9b": "Super Mario Bros. (World), patched at $8E7E (not retail)",
 }
 
 

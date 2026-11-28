@@ -50,7 +50,8 @@ them and checks that `build/smb1.nes` is byte-identical to the input. A
 successful build ends with:
 
 ```
-OK: build/smb1.nes is byte-identical to baserom.nes
+OK: PRG+CHR of build/smb1.nes is byte-identical to baserom.nes
+OK: whole file is byte-identical, header included
 ```
 
 `make ROM=path/to/file.nes` uses a ROM from elsewhere. `make test` runs
@@ -64,11 +65,14 @@ refuses images it doesn't know:
 
 | SHA-1 (PRG+CHR)                            | Notes |
 |--------------------------------------------|-------|
-| `90ab184a2320d10c594d786bf7ce83f040d0fa9b` | The dump this project was started from. It may not be an unmodified retail image: see `$8E7E` in `annotations/30-system.txt`. |
+| `facee9c577a5262dbe33ac4930bb0b58c8c037f7` | **Super Mario Bros. (World)**, retail. No-Intro, CRC32 `D445F698`. Recommended. |
+| `90ab184a2320d10c594d786bf7ce83f040d0fa9b` | Same game with one byte patched: `$8E7E` is `RTS` instead of `PHA`, which disables Start/Select edge detection. Not retail. |
 
-Adding the clean retail dump, once one is verified, is a welcome
-contribution. `--allow-unknown` skips the check for experiments, but
-expect labels to land in the wrong places.
+Only PRG+CHR has to match. With the retail dump the whole file, header
+included, comes out identical. Other dumps may use an older iNES 1.0 header,
+which `make` reports but doesn't treat as a failure. `--allow-unknown`
+skips the hash check for experiments, but expect labels to land in the wrong
+places.
 
 ## How the disassembly is produced
 

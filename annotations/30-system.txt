@@ -51,8 +51,9 @@ note  8E2D and 64 attribute bytes with 0, then resets the VRAM buffer and scroll
 
 label 8E5C ReadJoypads
 label 8E6A ReadJoypadPort
-comment 8E7E looks patched: the dead code below pops a value, so this byte was probably PHA
-note  8E7F Unreachable in this dump: Start/Select edge masking using JoypadEdgeMask.
+comment 8E7E retail: PHA. The patched dump has RTS here, which skips the masking below
+note  8E7F Start/Select only register on the frame they are first pressed:
+note  8E7F JoypadEdgeMask holds last frame's bits and masks them out while held.
 
 label 8EDD UploadVramBuffer
 note  8EDD Copies a 0-terminated list of PPU strings at ($00) to VRAM. Each

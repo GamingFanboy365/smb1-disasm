@@ -6,8 +6,9 @@
 # pin any that come out wrong with "jumptable <jsr-addr> <count>".
 jumpengine 8E04
 
-# Valid code that nothing in the ROM reaches. Decoding it keeps it readable.
+# Reached normally in retail; unreachable in the $8E7E-patched dump.
 code 8E7F
+# Valid code that nothing in the ROM reaches.
 code E392
 
 # Padding between routines.

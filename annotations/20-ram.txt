@@ -17,7 +17,7 @@ label 06FD Joypad2
 label 0722 Sprite0SplitOn      ; nonzero: NMI waits on sprite 0 hit for the status-bar split
 label 073F ScrollXShadow
 label 0740 ScrollYShadow
-label 074A JoypadEdgeMask      ; only used by the unreachable tail of ReadJoypadPort
+label 074A JoypadEdgeMask      ; Start/Select bits held last frame, per controller
 label 0747 TimerFreeze         ; while counting down, NMI skips the game timers
 
 label 0770 GameMode            ; 0 title, 1 in game, 2 victory, 3 game over

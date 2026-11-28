@@ -38,12 +38,20 @@ $(BUILD)/chr.o: src/chr.s $(BUILD)/disasm.stamp
 $(BUILD)/smb1.nes: src/nrom.cfg $(OBJS)
 	$(LD65) -C src/nrom.cfg -o $@ $(OBJS)
 
+# The 16-byte header isn't game data and dumps disagree on its format
+# (iNES 1.0 vs NES 2.0), so only PRG+CHR must match; a header difference
+# is reported but not fatal.
 verify: $(BUILD)/smb1.nes
-	@if cmp -s $(BUILD)/smb1.nes $(BUILD)/baserom.nes; then \
-		echo "OK: $(BUILD)/smb1.nes is byte-identical to $(ROM)"; \
+	@if cmp -s -i 16 $(BUILD)/smb1.nes $(BUILD)/baserom.nes; then \
+		echo "OK: PRG+CHR of $(BUILD)/smb1.nes is byte-identical to $(ROM)"; \
 	else \
-		echo "MISMATCH: rebuilt ROM differs from $(ROM)"; \
-		cmp $(BUILD)/smb1.nes $(BUILD)/baserom.nes | head -5; exit 1; \
+		echo "MISMATCH: rebuilt PRG+CHR differs from $(ROM)"; \
+		cmp -i 16 $(BUILD)/smb1.nes $(BUILD)/baserom.nes | head -5; exit 1; \
+	fi
+	@if cmp -s $(BUILD)/smb1.nes $(BUILD)/baserom.nes; then \
+		echo "OK: whole file is byte-identical, header included"; \
+	else \
+		echo "note: iNES header differs from $(ROM) (src/header.s is NES 2.0)"; \
 	fi
 
 clean:
