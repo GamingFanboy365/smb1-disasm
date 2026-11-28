@@ -45,3 +45,41 @@ comment 83B6 castle cleared tune
 comment 8438 world 8: final ending tune
 comment B2DA bottom of the flagpole: level clear tune
 comment D81B star tune
+
+# ---- Music ---------------------------------------------------------------
+label 00F0 NoteLengthOffset    ; from the song header: which set of note lengths (tempo)
+label 00F4 AreaMusicPlaying
+label 00F5 MusicDataPtr        ; 2 bytes
+label 00F7 Square2Offset       ; square 2 track position (it starts at 0)
+label 00F8 Square1Offset
+label 00F9 TriangleOffset
+label 07B0 NoiseOffset
+label 07C1 NoiseLoopOffset
+label 07B1 EventMusicPlaying
+label 07C4 TempoBoost          ; 8 once hurry-up has played: the area tune resumes faster
+label 07C5 SavedAreaMusic      ; area tune to resume after hurry-up
+label 07C7 GroundThemePart     ; song number of the ground theme part playing ($11-$31)
+
+note  F694 Song numbers: event request bit n gives song n+1 (1-8), area request
+note  F694 bit n gives song n+9 (9-16). The ground theme is a chain of parts,
+note  F694 songs $11-$31, that wraps back to $11. When a song ends: area tunes
+note  F694 restart (except $20 and the $80 stop), the final ending repeats,
+note  F694 hurry-up hands back to the saved area tune, other event tunes stop.
+label F90D MusicHeaders
+note  F90D Indexed by song number from $F90C (so song 1 reads $F90D): an offset
+note  F90D to the song's 6-byte header, also counted from here. Header: note
+note  F90D length offset, data address (2 bytes), then the triangle, square 1
+note  F90D and noise track offsets from that address. Square 2 plays the main
+note  F90D track from offset 0; a 0 byte there ends the song.
+note  F90D Shared headers: sky and star (songs $0D and $0F) are the same tune;
+note  F90D the entrance 6-7 tune ($0E) is the ground theme's first part ($11);
+note  F90D event bit $10, never requested, would play the game over tune; and
+note  F90D both $80 requests (songs 8 and 16) use one header.
+label FF66 NoteLengths
+label F8CB GetNoteLength
+note  F8CB Square 2: a byte with bit 7 set sets the length (its low 3 bits) for
+note  F8CB the note bytes after it. Index = bits + NoteLengthOffset + TempoBoost.
+label F8C5 GetPackedNoteLength
+note  F8C5 Square 1 packs both in one byte: pitch in bits 5-1, length index
+note  F8C5 from bits 0, 7 and 6 (in that order, high to low).
+comment F6C3 hurry-up: later area tunes use the faster note lengths
