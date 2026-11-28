@@ -1,0 +1,117 @@
+# Level data: how a world/area number becomes pointers to area and enemy data,
+# and what the two header bytes of area data mean.
+
+label 0727 TerrainPattern      ; header byte 2, bits 3-0: floor/ceiling rows per column
+label 0733 AreaStyle           ; header byte 2, bits 7-6 (0-2): object variants, palette patch for 1
+label 0741 ForegroundPattern   ; header byte 1, bits 2-0 when below 4
+label 0742 BackgroundScenery   ; header byte 2, bits 5-4
+label 0743 AltTerrainFlag      ; header byte 2, bits 7-6 = 3: terrain drawn with metatile $88
+label 074F AreaIndex           ; bits 4-0 of AreaPointer: index within its area type
+label 0750 AreaPointer         ; bits 6-5 area type, bits 4-0 index
+label 0760 AreaNumber          ; position in the world's list of areas
+label 0710 PlayerEntrance      ; header byte 1, bits 5-3: starting position
+label 00E7 AreaDataPtr         ; 2 bytes; advanced past the header once read
+label 00E9 EnemyDataPtr        ; 2 bytes
+
+label 9C03 LoadAreaPointer
+label 9C09 AreaTypeFromPointer  ; A = area pointer; returns AreaType
+label 9C13 GetAreaPointer
+note  9C13 AreaPointer = AreaPointers[WorldAreaOffsets[WorldNumber] + AreaNumber]
+label 9C22 GetAreaDataPointers
+note  9C22 Looks up the enemy and area data for AreaPointer, then unpacks the
+note  9C22 area header:
+note  9C22   byte 1: 7-6 timer setting, 5-3 entrance, 2-0 foreground (4-7: backdrop)
+note  9C22   byte 2: 7-6 style (3: alternate terrain), 5-4 scenery, 3-0 terrain
+
+label 9CB4 WorldAreaOffsets     ; first AreaPointers entry for each world
+label 9CBC AreaPointers
+note  9CBC Worlds 1, 2, 4 and 7 have five areas: before level 2 comes a short
+note  9CBC intro area, the same entry (ground area 9) in all four. Several
+note  9CBC levels share their area data: 2-2/7-2, 2-3/7-3, 1-3/5-3, 1-4/6-4
+note  9CBC and 2-4/5-4.
+comment 9CBC world 1
+comment 9CC1 world 2
+comment 9CC6 world 3
+comment 9CCA world 4
+comment 9CCF world 5
+comment 9CD3 world 6
+comment 9CD7 world 7
+comment 9CDC world 8
+label 9CE0 EnemyDataTypeOffsets ; per AreaType: first entry in the enemy tables
+label 9CE4 EnemyDataPtrLo
+label 9D06 EnemyDataPtrHi
+splitptr 9CE4 9D06 34
+label 9D28 AreaDataTypeOffsets  ; per AreaType: first entry in the area tables
+label 9D2C AreaDataPtrLo
+label 9D4E AreaDataPtrHi
+splitptr 9D2C 9D4E 34
+
+# One label per data block, named by area type and index within that type.
+label AE06 AreaData_Water0
+label AE45 AreaData_Water1
+label AEC0 AreaData_Water2
+label A46B AreaData_Ground0
+label A4CE AreaData_Ground1
+label A537 AreaData_Ground2
+label A58A AreaData_Ground3
+label A619 AreaData_Ground4
+label A68E AreaData_Ground5
+label A6F3 AreaData_Ground6
+label A748 AreaData_Ground7
+label A7CD AreaData_Ground8
+label A832 AreaData_Ground9
+label A83B AreaData_Ground10
+label A87A AreaData_Ground11
+label A88F AreaData_Ground12
+label A8F6 AreaData_Ground13
+label A95B AreaData_Ground14
+label A9CE AreaData_Ground15
+label A9FF AreaData_Ground16
+label AA92 AreaData_Ground17
+label AB05 AreaData_Ground18
+label AB7E AreaData_Ground19
+label ABD7 AreaData_Ground20
+label AC02 AreaData_Ground21
+label AC35 AreaData_Underground0
+label ACD8 AreaData_Underground1
+label AD79 AreaData_Underground2
+label A1AF AreaData_Castle0
+label A210 AreaData_Castle1
+label A28F AreaData_Castle2
+label A302 AreaData_Castle3
+label A36F AreaData_Castle4
+label A3FA AreaData_Castle5
+label 9D70 EnemyData_Castle0
+label 9D97 EnemyData_Castle1
+label 9DB0 EnemyData_Castle2
+label 9DDF EnemyData_Castle3
+label 9E0A EnemyData_Castle4
+label 9E1F EnemyData_Castle5
+label 9E59 EnemyData_Ground0
+label 9E7E EnemyData_Ground1
+label 9E9B EnemyData_Ground2
+label 9EA9 EnemyData_Ground3
+label 9ED0 EnemyData_Ground4
+label 9F01 EnemyData_Ground5
+label 9F1F EnemyData_Ground6
+label 9F3C EnemyData_Ground7
+label 9F51 EnemyData_Ground8
+label 9F7B EnemyData_Ground9
+label 9F7C EnemyData_Ground10
+label 9FA0 EnemyData_Ground11
+label 9FA9 EnemyData_Ground12
+label 9FCE EnemyData_Ground13
+label 9FF1 EnemyData_Ground14
+label 9FFA EnemyData_Ground15
+label 9FFB EnemyData_Ground16
+label A035 EnemyData_Ground17
+label A060 EnemyData_Ground18
+label A08E EnemyData_Ground19
+label A0AA EnemyData_Ground20
+label A0B3 EnemyData_Ground21
+label A0D8 EnemyData_Underground0
+label A105 EnemyData_Underground1
+label A133 EnemyData_Underground2
+label A160 EnemyData_Water0
+label A171 EnemyData_Water1
+label A19B EnemyData_Water2

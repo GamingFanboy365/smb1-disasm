@@ -61,3 +61,8 @@ clean:
 .PHONY: test
 test:
 	$(PYTHON) tests/selftest.py
+
+# Recount annotation coverage and write the ratings into README.md.
+.PHONY: progress
+progress:
+	$(PYTHON) tools/progress.py $(ROM) --readme

@@ -58,7 +58,7 @@ label 0748 CoinTally           ; coins picked up; checked for the hidden 1-up
 label 074E AreaType            ; 0 water, 1 ground, 2 underground, 3 castle
 label 0753 CurrentPlayer       ; 0 Mario, 1 Luigi
 label 0754 PlayerIsSmall       ; 0 big, nonzero small
-label 0756 PlayerPowerState    ; 0 small (damage is fatal), 2 fire
+label 0756 PlayerPowerState    ; 0 small, 1 super, 2 fire
 label 0757 NewLevelFlag        ; set when a level starts; area setup resets the timer then clears it
 label 075A Lives               ; displayed as value + 1
 label 075C LevelNumber         ; 0-based level within the world
@@ -68,7 +68,7 @@ label 077A TwoPlayerGame       ; nonzero in a 2-player game
 label 0783 RunTimer            ; one of the FrameTimers: run speed lingers while nonzero
 label 07F8 GameTimer           ; 3 decimal digits, hundreds first
 
-label 0039 PowerUpKind         ; 0-3, picks tiles and palette
+label 0039 PowerUpKind         ; 0 mushroom, 1 flower, 2 star, 3 extra life
 label 0110 ScorePopupKind      ; per slot: 0 none, 1-$0A points, $0B extra life
 label 0117 ScorePopupX
 label 011E ScorePopupY         ; rises until it reaches $18
@@ -90,3 +90,12 @@ label 06DB SpringLaunchSpeed   ; vertical speed given when leaving a springboard
 label 0709 JumpGravity         ; picked from JumpGravityTable when a jump starts
 label 070A FallGravity         ; picked from FallGravityTable; area start sets $28
 label 079E InjuryTimer         ; interval timer set to 8 when the player shrinks
+
+label 00FC MusicRequest        ; $40 time running out, $80 game over
+label 06CC HarderEnemies       ; set from world 5 level 3 on, and throughout the second quest
+label 075E Coins               ; 100 gives an extra life and wraps to 0
+label 076A SecondQuest         ; copied from SecondQuestUnlocked when a game starts
+label 0787 GameTimerTick       ; frames until the timer next counts down (reloads with 24)
+label 079F StarTimer           ; interval timer; a star sets 35 ticks, about 12 seconds
+label 07FC SecondQuestUnlocked ; set by pressing B at the end of the game
+label 07FD ContinueWorld       ; world reached at game over; A + Start on the title resumes there

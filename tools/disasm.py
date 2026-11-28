@@ -85,6 +85,7 @@ class Annotations:
         words      <start> <end>          emit inclusive range as .word pointers
         jumpengine <addr>                 JSR to here is followed by a pointer table
         jumptable  <jsr-addr> <count>     fix the entry count of one such table
+        splitptr   <lo> <hi> <count>      parallel tables of pointer low / high bytes
     """
 
     def __init__(self):
@@ -96,6 +97,7 @@ class Annotations:
         self.words = []
         self.jumpengines = set()
         self.jumptables = {}
+        self.splitptrs = []
 
     def load(self, path):
         for lineno, raw in enumerate(pathlib.Path(path).read_text().splitlines(), 1):
@@ -130,6 +132,9 @@ class Annotations:
                     (self.data if kind == "data" else self.words).append((a, b))
                 elif kind == "jumpengine":
                     self.jumpengines.add(parse_addr(parts[1]))
+                elif kind == "splitptr":
+                    lo, rest = parts[1], parts[2].split()
+                    self.splitptrs.append((parse_addr(lo), parse_addr(rest[0]), int(rest[1], 0)))
                 elif kind == "jumptable":
                     self.jumptables[parse_addr(parts[1])] = int(parts[2].split()[0])
                 else:
@@ -159,6 +164,7 @@ class Disassembler:
         self.tables = {}        # jsr addr -> list of target addresses
         self.table_done = set()
         self.word_slots = {}    # addr -> target, for every emitted .word
+        self.byte_ptrs = {}     # addr -> ("<" or ">", target) for split pointer tables
         self.warnings = []
 
     def b(self, addr):
@@ -173,7 +179,8 @@ class Disassembler:
 
     def is_data(self, addr):
         return in_ranges(addr, self.ann.data) or in_ranges(addr, self.ann.words) \
-            or addr >= VECTORS or addr in self.word_slots or (addr - 1) in self.word_slots
+            or addr >= VECTORS or addr in self.word_slots or (addr - 1) in self.word_slots \
+            or addr in self.byte_ptrs
 
     # ---- tracing -------------------------------------------------------
     def trace(self, entries):
@@ -234,6 +241,11 @@ class Disassembler:
                 self.word_slots[slot] = self.w(slot)
         for slot in range(VECTORS, 0x10000, 2):
             self.word_slots[slot] = self.w(slot)
+        for lo, hi, count in self.ann.splitptrs:
+            for i in range(count):
+                target = self.b(lo + i) | (self.b(hi + i) << 8)
+                self.byte_ptrs[lo + i] = ("<", target)
+                self.byte_ptrs[hi + i] = (">", target)
         self.trace(entries)
         # Grow inline jump tables one entry at a time, re-tracing in between so
         # that newly found code can terminate other tables.
@@ -285,6 +297,7 @@ class Disassembler:
         wanted = set(self.code_targets) | self.jsr_targets | self.data_refs
         wanted |= {a for a in self.ann.labels if self.in_rom(a)}
         wanted |= {t for t in self.word_slots.values() if self.in_rom(t)}
+        wanted |= {t for _, t in self.byte_ptrs.values() if self.in_rom(t)}
         wanted |= {a for a in self.ann.notes if self.in_rom(a)}
         irq = self.w(0xFFFE)
         if self.in_rom(irq):
@@ -415,6 +428,13 @@ class Disassembler:
                 p(f"    {'.word ' + ref:<36} ; {addr:04X}" + (f"  {cmt}" if cmt else ""))
                 addr += 2
                 continue
+            if addr in self.byte_ptrs:
+                flush()
+                op, target = self.byte_ptrs[addr]
+                ref = self.rom_ref(target) if self.in_rom(target) else f"${target:04X}"
+                p(f"    {f'.byte {op}({ref})':<36} ; {addr:04X}" + (f"  {cmt}" if cmt else ""))
+                addr += 1
+                continue
             if addr in self.insn:
                 # Overlapping code, e.g. a BIT abs opcode used to skip 2 bytes.
                 flush()
@@ -432,7 +452,8 @@ class Disassembler:
                 continue
             pending.append(addr)
             addr += 1
-            if len(pending) == 16 or addr in self.insn or addr in self.word_slots:
+            if len(pending) == 16 or addr in self.insn or addr in self.word_slots \
+                    or addr in self.byte_ptrs:
                 flush()
         flush()
         return "\n".join(out) + "\n"
