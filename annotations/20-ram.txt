@@ -128,3 +128,13 @@ label 00B5 PlayerYHigh         ; 1 while on screen; per slot after it for enemie
 label 00B6 EnemyYHigh
 label 0499 PlayerBoundBox      ; bounding box kind: 0 big, 1 small, 2 crouching
 label 049A EnemyBoundBox
+
+label 00A0 EnemyYSpeed
+label 071C ScreenLeftX         ; X of the screen's left edge
+label 03AD PlayerRelX          ; screen-relative positions: 0 player, 1 enemy, more after
+label 03AE EnemyRelX
+label 03B8 PlayerRelY
+label 03B9 EnemyRelY
+label 03D0 PlayerOffscreen     ; offscreen flags: horizontal in the high nibble, vertical low
+label 03D1 EnemyOffscreen
+label 0134 ScoreToAdd          ; pending points, one decimal digit per byte

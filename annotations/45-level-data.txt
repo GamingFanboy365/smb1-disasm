@@ -135,6 +135,7 @@ note  9B7D keeps whatever is there if that is $17, $1A or $C1 and up, or $54
 note  9B7D when the new block is $50; anything else is overwritten.
 
 label 0725 ColumnPage            ; page of the column being built
+label 0726 ColumnInPage          ; 0-15: which column of that page
 label 072A ObjectPage            ; page the next area object belongs to
 label 072C AreaDataOffset
 label 0723 ScrollLock            ; toggled by scroll-stop objects, set at the flagpole

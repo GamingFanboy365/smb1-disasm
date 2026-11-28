@@ -180,3 +180,20 @@ note  B4A0 Records the starting height and picks a jump from PlayerSpeedAbs:
 note  B4A0 bands below 9, $10, $19, $1C and above (entries 0-4 of the gravity
 note  B4A0 and JumpSpeedTable); swimming uses entry 5, or 6 in a whirlpool.
 comment B620 PlayerSpeedAbs = |PlayerXSpeed|
+
+# ---- Common helpers --------------------------------------------------------
+label F171 StoreRelativePosition ; object X - ScreenLeftX and its Y, into the Rel arrays
+label F152 GetEnemyRelativePos
+label F180 GetPlayerOffscreen
+label F1AF GetEnemyOffscreen
+label DA11 SpawnScorePopup     ; A = kind, at the enemy's position
+label E143 EnemyMinusPlayerX   ; low byte in $00, page difference in A (sign = side)
+label C363 StopEnemyVertical
+label C998 EraseEnemy          ; clears every field of slot X
+label E5C1 SetSpritePairY
+label 8F5F AddToScore
+note  8F5F Adds ScoreToAdd into the score digits at TopScore+Y (Y picks the
+note  8F5F player), one decimal digit at a time with carries. Not on the title.
+label 9BBB GetObjectRowLength  ; $07 = row, Y = length nibble of the area object
+label 9BAF StartObjectColumns  ; first column of an object: remember its length (carry set)
+label 9BCB ObjectPixelX        ; column within the page * 16
