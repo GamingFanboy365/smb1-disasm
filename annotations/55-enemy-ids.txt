@@ -1,0 +1,58 @@
+# Enemy ids, their setup (RunEnemySetup) and per-frame (RunEnemyBehaviour)
+# handlers. Each name below is backed by the code noted beside it.
+
+note  C27F Enemy ids identified so far:
+note  C27F   $00 Koopa Troopa, green          $01 Koopa Troopa, red, walks off ledges
+note  C27F   $02 Buzzy Beetle                 $03 Koopa Troopa, red, turns at ledges
+note  C27F   $05 Hammer Bro                   $06 Goomba
+note  C27F   $07 Blooper                      $0D Piranha Plant
+note  C27F   $0E $10 Koopa Paratroopa, green  $0F Koopa Paratroopa, red
+note  C27F   $11 Lakitu                       $12 Spiny
+note  C27F   $15 Bowser's flame               $16 firework
+note  C27F   $1B-$1F fire bars                $2D Bowser
+note  C27F   $2E power-up                     $31 level-end sequence
+note  C27F   $32 springboard
+note  C27F Colours come from EnemyAttributes (palette 1 is green, 2 red in every
+note  C27F area palette); a stomped Paratroopa becomes id AND 1, so red $0F
+note  C27F becomes $01, the red Koopa that walks off ledges.
+
+label E840 EnemyGfxOffset        ; per id: offset into EnemyTiles
+label E85B EnemyAttributes       ; per id: sprite palette, $20 = behind background
+
+label 06CB SpawnRequest          ; id the spawner keeps producing; 0 = none
+label C7A0 Setup_SpawnRequest
+note  C7A0 Ids $12 and $14-$17 placed in level data don't appear themselves:
+note  C7A0 they start SpawnRequest with their own id.
+label C3A4 Spawn_Lakitu
+note  C3A4 Request $12 creates a Lakitu (id $11). The Lakitu keeps the request
+note  C3A4 alive and clears it when defeated, so a defeated Lakitu comes back.
+
+label CA77 Behaviour_Walker      ; ids $00-$04, $06 and $12
+label C30E Setup_ShellWalker     ; ids $00-$02: starting speed
+label C31E Setup_RedKoopa        ; id $03
+comment DFF7 no floor below: id $03 turns around (E0E2), others walk off
+label C2F1 Setup_Goomba
+label C328 Setup_HammerBro
+label C9D8 Behaviour_HammerBro   ; throws hammers via SpawnHammer
+label C342 Setup_Blooper
+label C787 Setup_PiranhaPlant
+label D3B0 Behaviour_PiranhaPlant
+comment D3CF stays in its pipe while the player is within 32 pixels
+label C7D1 Setup_Paratroopa0E
+label CAF9 Behaviour_Paratroopa0E
+label C34A Setup_Paratroopa0F
+label CAFF Behaviour_Paratroopa0F
+label C33D Setup_Paratroopa10
+label CB25 Behaviour_Paratroopa10
+label C385 Setup_Lakitu
+label CF28 Behaviour_Lakitu
+comment CF40 keep requesting Lakitu (SpawnRequest $12)
+label C549 Setup_Bowser
+label D065 Behaviour_Bowser
+comment D176 breathe fire: request flames (id $15)
+label C935 Behaviour_BowserFlame
+label D295 Behaviour_Firework    ; three 8-frame animation steps
+label BC60 Setup_PowerUp         ; always slot 5
+label BC85 Behaviour_PowerUp
+label B8BA Behaviour_Springboard
+label C947 Behaviour_FireBar     ; ids $1B-$22

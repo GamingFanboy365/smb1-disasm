@@ -93,7 +93,7 @@ label DCF2 StopRisingPlayer
 comment DCDA in water areas a block above is never hit, only bumped against
 comment DCF2 vertical speed 1, so the player starts falling at once
 
-label CB89 EnemyBehaviour07
+label CB89 Behaviour_Blooper
 comment CC29 sinks toward the player only while EnemyY + 16 is above PlayerY
 label CEDF EnemyBehaviour14
 note  CEDF Moves horizontally, then compares its height with a target from the
@@ -105,11 +105,6 @@ comment F533 the coin sound's second note
 comment F58A SfxQueue2 bit 0: coin
 comment 8107 TimerDivider reload: interval timers tick every 21 frames
 
-note  C27F Enemy ids confirmed so far: $02 Buzzy Beetle, $05 Hammer Bro (throws
-note  C27F hammers, 1000 for a stomp), $06 Goomba (swapped for $02 in the second
-note  C27F quest), $07 Blooper (1000 for a stomp), $09 and up winged (a stomp leaves
-note  C27F id AND 1), $12 hurts the player when stomped, $31 level-end sequence,
-note  C27F $32 springboard.
 comment C1FD second quest: Goombas are created as Buzzy Beetles
 comment C310 second quest: faster starting speed for ids $00-$02
 comment C728 second quest: group spawns use id $02 instead of $06
@@ -127,8 +122,13 @@ label 84B7 ScorePopupPoints     ; kinds 1-$0A: 100 200 400 500 800 1000 2000 400
 note  D820 Mushroom and flower are handled alike: small becomes super, super
 note  D820 becomes fire. Blocks pick which one to release by the player's size
 note  D820 (see $BC6B), so in normal play a small player never meets a flower.
-comment D816 star: 35 interval ticks of invincibility
+comment D816 star: 35 interval ticks (715-735 frames, about 12 seconds)
+comment D7F2 enemy contact: no damage while StarTimer runs
+comment D88A ...and the enemy is defeated instead
+comment AF41 4 ticks before the star ends, its music gives way to the area music
+comment AF52 the star flashing slows down in its last 8 ticks
 
 comment 82E0 A held with Start: begin at ContinueWorld instead of world 1
 comment 8487 B in the ending unlocks the second quest
 comment 9254 remember the world for continuing
+comment 9194 a new level also ends any star
