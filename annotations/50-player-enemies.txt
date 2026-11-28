@@ -226,3 +226,15 @@ label BD84 PlaceBumpAtPlayer   ; bump object at the player's column
 label BE70 UpdateBlockBump     ; bump or shatter pieces for one slot
 label C047 UpdateEnemySlot     ; active: run its behaviour; empty: maybe load the next enemy
 label B855 UpdateFlagpoleFlag  ; the flag slides down with the player; the score rises
+label D6D9 FireballEnemyCollision
+note  D6D9 Lifts are skipped, and so are Goombas already flattened. A hit makes
+note  D6D9 the fireball explode and the enemy go through FireballHitEnemy.
+label D73E FireballHitEnemy
+comment D75C Bowser: one hit fewer
+comment C56B Bowser takes five fireball hits
+label DA33 EnemyEnemyCollision
+note  DA33 Ids below $15 except Lakitu and the Piranha Plant. If either enemy is
+note  DA33 a moving shell (state bit 7) the other is knocked out; otherwise both
+note  DA33 turn around, once per contact (EnemyTouching remembers the pair).
+label DA25 SlotBits            ; one bit per enemy slot
+label DA2C SlotMasks           ; the same bits inverted

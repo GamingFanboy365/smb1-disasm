@@ -144,3 +144,6 @@ label 071D ScreenRightX
 label 0026 BlockBumpState      ; 2 slots: 0 none, $11 bump, $12 brick shattering (big player, plain brick)
 label 03EE BlockBumpSlot
 label 079D MultiCoinTimer      ; interval timer started by a multi-coin brick's first hit
+label 0024 FireballState       ; 2 fireballs; $80 = exploding
+label 0483 BowserHits          ; fireball hits left (5 to start)
+label 0491 EnemyTouching       ; per enemy: bits of the slots it is already touching
