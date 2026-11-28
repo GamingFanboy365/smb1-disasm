@@ -58,7 +58,8 @@ def roundtrip(rom_bytes, ann_dir, work):
     run(["ca65", "--bin-include-dir", str(out), "-o", str(out / "chr.o"), str(ROOT / "src/chr.s")])
     run(["ld65", "-C", str(ROOT / "src/nrom.cfg"), "-o", str(out / "out.nes"),
          str(out / "header.o"), str(out / "prg.o"), str(out / "chr.o")])
-    return (out / "out.nes").read_bytes() == rom_bytes
+    # Same rule as `make verify`: PRG+CHR must match; the header is ours.
+    return (out / "out.nes").read_bytes()[16:] == rom_bytes[16:]
 
 
 def main():
