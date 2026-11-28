@@ -243,3 +243,25 @@ comment D8D3 touching a stunned enemy kicks it: state bit 7, speed $30 that way
 comment DD44 landed: snap to the block grid, stop falling, StompChain back to 0
 comment CAC8 recovery timer up: walk again (faster in the second quest)
 comment CAEB a stomped Goomba is removed instead of getting up
+
+label B0E6 AutoControlPlayer   ; A = buttons to press, then normal play (cutscene walks)
+label BFD7 MoveObjectY         ; generic vertical move with gravity
+label BF63 ApplyEnemyGravity
+label F091 AdjustGfxForSmall   ; Y + 8 when the player is small
+label E5B5 SetSixSpritesY
+label E5BB SetFourSpritesY
+label E5BE SetThreeSpritesY
+label EBB7 HideSpritePairAt    ; A = offset: moves two sprites off screen
+label E87D DrawEnemy
+label E29C BuildBoundBox       ; from the object's screen-relative position
+label F1F6 GetOffscreenX       ; horizontal offscreen bits against both screen edges
+label DFA1 IsCoinMetatile      ; carry set (and coin sound) for $C2/$C3
+label D92C HurtPlayer          ; ignored while InjuryTimer runs
+label D931 DamagePlayer        ; shrink (with InjuryTimer 8) or die when small
+label D795 DefeatEnemy         ; e.g. on touching it with a star: kick sound and points
+label C871 ShiftEnemyX
+label C26C InitEnemy           ; ids below $15 start 8 pixels lower; then RunEnemySetup
+label C346 SetBoundBox9
+label BC27 AddScoreForPlayer   ; ScoreToAdd into the current player's score, then redraw
+label 9BAC BeginObject         ; row/length, then StartObjectColumns
+label 9BD3 ObjectPixelY        ; row * 16 + $20
