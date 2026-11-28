@@ -70,3 +70,38 @@ label C459 LongFireBarSetup
 label C45C FireBarSetup         ; ids $1B-$1F
 label C44F FireBarSpinSpeed     ; indexed by id-$1B
 label C454 FireBarSpinDirection ; $10 reverses the rotation
+
+label 994A FindFreeEnemySlot
+note  994A Returns the first slot 0-4 with EnemyActive clear, carry clear. If
+note  994A all five are busy it returns X = 5 with carry set.
+label 9AD3 AreaObj_Springboard  ; creates object $32 and its two block pieces
+comment 9AD9 carry from FindFreeEnemySlot is not checked: a full set of slots puts the spring in slot 5
+comment BC60 the power-up always uses slot 5 ($14 = EnemyActive+5)
+
+comment 9136 starting fall gravity for a new area
+label B424 JumpGravityTable     ; indexed by horizontal speed band when a jump starts
+label B42B FallGravityTable
+label B432 JumpSpeedTable       ; initial PlayerYSpeed
+comment B8EF a well-timed A press makes the spring launch stronger
+comment B8F8 launch from the springboard; gravity is left as it was
+
+label D8F9 StompOrHurtTest
+note  D8F9 Falling onto an enemy always stomps it. Otherwise, for ids $07 and
+note  D8F9 up, it still counts as a stomp when PlayerY + 12 is above the enemy.
+comment D93E $08 shifted left: $10 for SfxQueue1
+
+label DCF2 StopRisingPlayer
+comment DCDA in water areas a block above is never hit, only bumped against
+comment DCF2 vertical speed 1, so the player starts falling at once
+
+label CB89 EnemyBehaviour07
+comment CC29 sinks toward the player only while EnemyY + 16 is above PlayerY
+label CEDF EnemyBehaviour14
+note  CEDF Moves horizontally, then compares its height with a target from the
+note  CEDF table at $CED5 (picked by $0434 / 16); within 8 pixels, $0434 moves on.
+label C905 EnemyBehaviourById   ; ids below $15, one entry per id
+
+label F518 Sfx_Coin
+comment F533 the coin sound's second note
+comment F58A SfxQueue2 bit 0: coin
+comment 8107 TimerDivider reload: interval timers tick every 21 frames

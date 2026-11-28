@@ -79,3 +79,14 @@ label 06D5 PlayerGfxOffset     ; offset into PlayerTiles for this frame
 label 06D7 FireworksCount      ; 1, 3 or 6 from the timer's last digit at level end; $FF none
 label 06E4 PlayerOamOffset
 label 0746 LevelEndStep        ; level-end sequence step; 5 moves on to the next level
+
+# Object arrays: slot 0 is the player where noted, enemies use X = 0-5 offsets
+label 000F EnemyActive         ; nonzero while the slot is in use (slots 0-4; 5 is the power-up)
+label 0016 EnemyId             ; per slot
+label 009F PlayerYSpeed        ; negative = moving up
+label 00CE PlayerY
+label 00CF EnemyY              ; per slot
+label 06DB SpringLaunchSpeed   ; vertical speed given when leaving a springboard
+label 0709 JumpGravity         ; picked from JumpGravityTable when a jump starts
+label 070A FallGravity         ; picked from FallGravityTable; area start sets $28
+label 079E InjuryTimer         ; interval timer set to 8 when the player shrinks
