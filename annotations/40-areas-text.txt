@@ -71,3 +71,20 @@ label 8B10 MetatilesPal0
 label 8BAC MetatilesPal1
 label 8C64 MetatilesPal2
 label 8C8C MetatilesPal3
+
+# ---- Screen setup steps (ScreenSetupTasks, one per frame) ----------------
+label 073C ScreenTask
+label 07A0 ScreenTimer         ; interval timer: how long the intermediate screen stays
+label 071E ColumnsToBuild
+label 858B Screen_Clear        ; step 0: also the black palette outside the title
+label 859B Screen_LivesIconPalette ; step 1: small player's colours on black
+label 8652 Screen_StatusBarText    ; step 2
+label 865A Screen_StatusBarNumbers ; step 3: score, and the world at PPU $2073
+label 8693 Screen_TimeUp           ; step 4: only when the timer ran out
+label 889D Screen_Wait             ; steps 5 and 7: 7 interval ticks (about 2.4 s)
+label 86A8 Screen_IntermediateText ; step 6: world and lives, or GAME OVER
+label 86E6 Screen_BuildArea        ; step 8: the area's first columns
+label 85E3 Screen_BackdropPatch    ; step 10
+label 8643 Screen_StylePalette     ; step 11: palette patch for AreaStyle 1
+label 8732 Screen_TitleExtras      ; step 13
+label 8749 Screen_Finish           ; step 14: on to the mode's next task

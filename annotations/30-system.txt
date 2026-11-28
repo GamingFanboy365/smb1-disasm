@@ -101,3 +101,18 @@ note  836B Feeds Joypad1 from DemoButtons, each held for its DemoDurations
 note  836B count of frames. A duration of 0 ends the demo (carry set).
 label 8340 DemoButtons         ; read from $833F + step (steps start at 1)
 label 8355 DemoDurations       ; read from $8354 + step
+
+# ---- Victory mode (GameMode 2) -------------------------------------------
+label 83A0 RunVictoryTasks
+label 0368 BowserSlot
+label 0719 VictoryMessageStep
+label 0749 VictoryMessageTimer ; +4 per frame: a new message every 64 frames
+label 07A1 VictoryTimer
+label CFEC Victory_WaitForBowser ; task 0: until Bowser has dropped off screen
+label 83B0 Victory_CastleTune    ; task 1
+label 83BD Victory_WalkIn        ; task 2: walk right to X $60 on the target page
+label 83F6 Victory_Messages      ; task 3
+note  83F6 Shows VramBuffer 12 + step: THANK YOU MARIO or LUIGI, then BUT OUR
+note  83F6 PRINCESS IS IN ANOTHER CASTLE; in world 8 instead the quest-over
+note  83F6 lines through SELECT A WORLD, with the ending tune from the first.
+label 8461 Victory_NextWorld     ; task 4: worlds 1-7 go on to the next world
