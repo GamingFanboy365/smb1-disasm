@@ -110,3 +110,21 @@ label 0086 PlayerX
 label 0087 EnemyX
 label 06CD PendingSpawner      ; spawner id queued by a level object
 label 06BC MultiCoinCount
+
+# Player input and movement
+label 000A ABButtons           ; this frame's A/B bits (from Joypad1)
+label 000B UpDownButtons
+label 000C LeftRightButtons
+label 000D PrevABButtons       ; last frame's A/B, for detecting a new press
+label 0033 PlayerFacing        ; 1 right, 2 left (sprite flip)
+label 0045 PlayerMoveDir       ; direction of movement, from the speed's sign
+label 0057 PlayerXSpeed
+label 0700 PlayerSpeedAbs      ; |PlayerXSpeed|, picks the jump and acceleration bands
+label 0706 JumpCutRise         ; rise needed before releasing A cuts the jump (1)
+label 0707 JumpStartYHigh
+label 0708 JumpStartY
+label 0714 Crouching           ; big player on the ground holding Down
+label 00B5 PlayerYHigh         ; 1 while on screen; per slot after it for enemies
+label 00B6 EnemyYHigh
+label 0499 PlayerBoundBox      ; bounding box kind: 0 big, 1 small, 2 crouching
+label 049A EnemyBoundBox

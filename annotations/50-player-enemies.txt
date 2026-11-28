@@ -161,3 +161,22 @@ label B245 Engine_Shrink
 label B269 Engine_Dying
 label B27D Engine_FireFlowerFlash
 label D948 SetEngineState      ; A = state, Y = PlayerState; also freezes timers (TimerFreeze $FF)
+
+comment B104 split the controller into A/B, up/down and left/right
+comment B119 holding Down on the ground cancels left/right
+label B329 PlayerMovement
+note  B329 Sets Crouching, handles jump and climb input, then moves the player
+note  B329 by PlayerState: 0 on the ground, 1 jumping, 2 falling, 3 climbing.
+label B35A Move_OnGround
+label B376 Move_Jumping
+note  B376 While rising, gravity stays at JumpGravity only as long as A is held
+note  B376 continuously; once released (after rising JumpCutRise) it switches to
+note  B376 FallGravity, which is what makes short and long jumps.
+label B36D Move_Falling
+label B3CF Move_Climbing
+label B450 ClimbAndJumpInput
+label B4A0 StartJump
+note  B4A0 Records the starting height and picks a jump from PlayerSpeedAbs:
+note  B4A0 bands below 9, $10, $19, $1C and above (entries 0-4 of the gravity
+note  B4A0 and JumpSpeedTable); swimming uses entry 5, or 6 in a whirlpool.
+comment B620 PlayerSpeedAbs = |PlayerXSpeed|
