@@ -102,7 +102,6 @@ label C905 EnemyBehaviourById   ; ids below $15, one entry per id
 
 label F518 Sfx_Coin
 comment F533 the coin sound's second note
-comment F58A SfxQueue2 bit 0: coin
 comment 8107 TimerDivider reload: interval timers tick every 21 frames
 
 comment C1FD second quest: Goombas are created as Buzzy Beetles

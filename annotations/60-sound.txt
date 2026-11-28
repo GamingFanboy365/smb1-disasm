@@ -1,0 +1,47 @@
+# Sound engine: effect queues and their routines. Music is still to do.
+
+label 00FD NoiseSfxQueue       ; $01 bricks shattering (also the bridge collapsing), $02 Bowser's flame
+label 00F1 Square1SfxPlaying   ; effect bit currently sounding on each channel
+label 00F2 Square2SfxPlaying
+label 00F3 NoiseSfxPlaying
+label 07B2 PauseChimePlaying
+label 07BB PauseChimeTimer
+label 07C6 SoundPaused
+
+note  F2D0 Order each frame: the pause chime (which suspends everything else),
+note  F2D0 or square 1 effects, square 2 effects, noise effects and music.
+note  F2D0 All request queues are cleared at the end.
+comment F2D9 $FF to $4017 every frame: APU frame interrupt off
+comment F30D pause chime: four notes over $2A frames on square 1
+
+label F41B Square1Sfx
+label F57C Square2Sfx
+label F667 NoiseSfx
+label F694 MusicEngine
+
+label F3CD Sfx_SmallJump
+label F3D1 Sfx_BigJump
+label F3FF Sfx_Bump
+label F45B Sfx_Stomp
+label F47D Sfx_Kick
+label F4B6 Sfx_Pipe
+label F3F9 Sfx_Fireball
+label F3BF Sfx_Flagpole
+
+label F5C8 Sfx_BowserFalls
+label F5FC Sfx_PowerUpAppears
+label F600 Sfx_VineAppears
+label F53A Sfx_Blast
+label F51E Sfx_TimerTick        ; shares the coin routine with a shorter run
+label F552 Sfx_PowerUpCollected
+label F5E2 Sfx_ExtraLife
+
+label F63B Sfx_BrickShatter
+label F680 Sfx_BowserFlame
+
+label 90E7 AreaMusicByType       ; per AreaType, then $10 sky (AltTerrainFlag), $20 entrances 6-7
+comment 9113 the area's tune
+comment 83B6 castle cleared tune
+comment 8438 world 8: final ending tune
+comment B2DA bottom of the flagpole: level clear tune
+comment D81B star tune

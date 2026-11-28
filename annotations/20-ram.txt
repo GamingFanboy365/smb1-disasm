@@ -39,8 +39,8 @@ label 07E3 Player2Score        ; 6 digits
 label 07FF WarmBootMarker      ; $A5 once initialised; with a sane TopScore, reset keeps it
 
 # Sound requests
-label 00FE SfxQueue2           ; $01 coin, $10 timer tally tick, $40 extra life
-label 00FF SfxQueue1           ; jump: $01 big, $80 small; $04 stomp (also used while swimming)
+label 00FE SfxQueue2           ; square 2: $01 coin, $02 power-up appears, $04 vine appears, $08 blast, $10 timer tick, $20 power-up collected, $40 extra life, $80 Bowser falls
+label 00FF SfxQueue1           ; square 1: $01 big jump, $02 bump, $04 stomp or swim, $08 kick, $10 pipe or shrink, $20 fireball, $40 flagpole, $80 small jump
 
 # Pending block changes: two slots, applied by ApplyBlockUpdates
 label 03E4 BlockUpdateOffset   ; offset of the metatile within the $05xx block buffer
@@ -91,8 +91,8 @@ label 0709 JumpGravity         ; picked from JumpGravityTable when a jump starts
 label 070A FallGravity         ; picked from FallGravityTable; area start sets $28
 label 079E InjuryTimer         ; interval timer set to 8 when the player shrinks
 
-label 00FC MusicRequest        ; event tunes: $01 death, $40 timer at 100 (area tune resumes after), $80 flagpole and game over
-label 00FB AreaMusicRequest
+label 00FC MusicRequest        ; event tunes: $01 death, $02 game over, $04 final ending, $08 castle cleared, $20 level clear, $40 hurry up (area tune resumes after), $80 stop
+label 00FB AreaMusicRequest    ; $01 ground, $02 water, $04 underground, $08 castle, $10 sky, $20 entrances 6-7, $40 star
 label 000E EngineState         ; 1 leaving by vine, 4 flagpole slide, 8 normal play, $0A shrinking, $0B dying
 label 001D PlayerState         ; 3 = climbing
 label 010F FlagpoleScoreBand   ; 0-4, from the height the flagpole was grabbed at
