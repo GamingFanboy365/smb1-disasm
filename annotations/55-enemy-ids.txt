@@ -86,10 +86,10 @@ label B9BC FireCannons
 note  B9BC Outside water areas, picks one of up to six cannons at random
 note  B9BC (more often with HarderEnemies) and, when its timer is up, fires a
 note  B9BC Bullet Bill (id $33) from just above it.
-label 046B CannonPage            ; 6 entries, filled by the cannon level objects
-label 0471 CannonX
-label 0477 CannonY
-label 047D CannonTimer
+label 046B CannonWhirlpoolPage   ; cannons outside water areas, whirlpools in them
+label 0471 CannonWhirlpoolX
+label 0477 CannonYWhirlpoolWidth
+label 047D CannonTimer           ; in water areas, entry 0 is set while in a whirlpool
 label BA33 Behaviour_CannonBullet ; heads toward the player's side
 label BA31 CannonBulletSpeeds
 

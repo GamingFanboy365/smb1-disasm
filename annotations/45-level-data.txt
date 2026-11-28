@@ -165,3 +165,29 @@ label 9A59 AreaObj_BlockColumn   ; index 6
 label 99EE CoinMetatiles         ; per AreaType: $C3 in water, else $C2
 label 9A29 BrickMetatiles        ; per AreaType, then the cloud $88 for AltTerrainFlag
 label 9A25 SolidBlockMetatiles   ; per AreaType: coral $69, $61, $61, castle $62
+
+label 9740 AreaObj_Platform      ; index 1: kind depends on AreaStyle
+label 974C AreaObj_TreePlatform  ; style 0: top $16-$18 over trunk $4C
+label 9778 AreaObj_MushroomPlatform ; style 1: top $19-$1B
+label 9A69 AreaObj_Cannon        ; style 2: head $64, base $65; adds a cannon entry
+label 9A3E AreaObj_BlockRow      ; index 3
+label 9B41 AreaObj_Whirlpool     ; index 8: water areas only
+label 97BA AreaObj_PulleyTop     ; index 9: wheel ends $42/$43 and line $41 on row 0
+label 97B7 PulleyTopMetatiles
+label 9806 AreaObj_Castle        ; index $12, columns from CastleMetatiles
+label 97CF CastleMetatiles
+label 9B0E AreaObj_ContentBlock  ; indexes $16-$18
+label 9B14 AreaObj_MultiCoinBrick ; index $1D: also resets MultiCoinCount
+label 9B19 AreaObj_ContentBrick  ; indexes $1A-$1C, $1E
+label BDE8 ContentBlockMetatiles
+note  BDE8 By object kind: $C1 ? block (item), $C0 ? block (coin), $5F and $60
+note  BDE8 hidden blocks (the second is the 1-up, see AreaObj_HiddenOneUpBlock),
+note  BDE8 then bricks with contents $55-$59, or $5A-$5E outside ground areas.
+label 9A19 AreaObj_UsedBlock     ; index $20: $C4
+label 9A09 AreaObj_Axe           ; index $24: $C5 on row 6, plus its palette
+label 9A0E AreaObj_Chain         ; index $25: $0C on row 7
+label 9A01 AreaObj_BowserBridge  ; index $26: $89 on row 8, 13 columns
+label 99F9 CastlePieceRows       ; for indexes $22+y
+label 99FC CastlePieceMetatiles
+label 972B AreaObj_QueueSpawner  ; indexes $2A-$2C: ids $14, $17, $18 (unless present)
+label 96C5 AreaObj_SceneryChange ; index $2E: new terrain pattern and scenery

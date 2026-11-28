@@ -132,3 +132,8 @@ comment 82E0 A held with Start: begin at ContinueWorld instead of world 1
 comment 8487 B in the ending unlocks the second quest
 comment 9254 remember the world for continuing
 comment 9194 a new level also ends any star
+
+label B7B8 ApplyWhirlpools
+note  B7B8 Water areas: inside a whirlpool's span the player is pulled toward
+note  B7B8 its centre every other frame, and swimming uses its own gravity entry.
+comment B4DE in a whirlpool: gravity table entry 6

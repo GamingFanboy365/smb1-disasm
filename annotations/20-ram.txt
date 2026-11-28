@@ -103,3 +103,10 @@ label 0787 GameTimerTick       ; frames until the timer next counts down (reload
 label 079F StarTimer           ; interval timer; a star sets 35 ticks, about 12 seconds
 label 07FC SecondQuestUnlocked ; set by pressing B at the end of the game
 label 07FD ContinueWorld       ; world reached at game over; A + Start on the title resumes there
+
+label 006D PlayerPage          ; object arrays: slot 0 is the player
+label 006E EnemyPage
+label 0086 PlayerX
+label 0087 EnemyX
+label 06CD PendingSpawner      ; spawner id queued by a level object
+label 06BC MultiCoinCount
