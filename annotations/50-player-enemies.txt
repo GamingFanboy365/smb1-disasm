@@ -212,3 +212,15 @@ label D67A EraseIfOffscreen
 note  D67A Erases an enemy more than $48 pixels beyond either screen edge
 note  D67A ($10 on the left for Hammer Bros and Piranha Plants); the leaping
 note  D67A Cheep Cheep is left alone.
+
+label DC64 PlayerBlockCollision
+label BCED HitBlockFromBelow
+note  BCED Starts a bump in BlockBumpSlot. A block with contents becomes a used
+note  BCED block ($C4), except a multi-coin brick: its first hit starts an
+note  BCED 11-tick MultiCoinTimer (about 3.9 s); while that runs each hit leaves
+note  BCED the brick and gives a coin, and the first hit after it turns used.
+label BDF6 IsContentBlock      ; carry set if A is in ContentBlockMetatiles, Y = index
+label BE02 BreakBrick          ; shatter sound; the player keeps a small upward speed
+label BD9B BumpBrick           ; small player: bump sound, the brick stays
+label BD84 PlaceBumpAtPlayer   ; bump object at the player's column
+label BE70 UpdateBlockBump     ; bump or shatter pieces for one slot

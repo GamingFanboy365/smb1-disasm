@@ -141,3 +141,6 @@ label 0134 ScoreToAdd          ; pending points, one decimal digit per byte
 label 071A ScreenLeftPage
 label 071B ScreenRightPage
 label 071D ScreenRightX
+label 0026 BlockBumpState      ; 2 slots: 0 none, $11 bump, $12 brick shattering (big player, plain brick)
+label 03EE BlockBumpSlot
+label 079D MultiCoinTimer      ; interval timer started by a multi-coin brick's first hit
