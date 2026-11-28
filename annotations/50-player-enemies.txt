@@ -18,3 +18,55 @@ note  C2F0 by other code. The others have no setup code at all.
 label C88F RunEnemyBehaviour
 note  C88F Ids below $15 all share entry 0; higher ids use entry id-$14.
 label C8D6 EnemyBehaviourNone   ; entries for ids $17-$1A, $23, $30 and $33
+
+label 849F ScorePopupTiles      ; 2 tiles per ScorePopupKind; entry 0 unused
+label 84B7 ScorePopupPoints     ; per kind: high nibble digit position, low nibble amount
+label 84C3 UpdateScorePopup
+note  84C3 Moves and draws one floating score; on its first frame adds the
+note  84C3 points, or an extra life for kind $0B.
+
+label D2D9 LevelEndSequence
+note  D2D9 Per-frame handler of object id $31, run by LevelEndStep:
+note  D2D9 1 note fireworks from the timer's last digit, 2 tally the timer into
+note  D2D9 the score, 3 raise the castle flag, then fireworks if any.
+label D2F2 LevelEnd_CheckFireworks
+label D312 LevelEnd_TallyTimer
+label D34E LevelEnd_RaiseFlag
+label D2CD CastleFlagYOffsets
+label D2D1 CastleFlagXOffsets
+label D2D5 CastleFlagTiles
+label D365 DrawCastleFlag       ; 4 sprites, drawn behind the background
+
+label BA94 SpawnHammer
+note  BA94 Starts a hammer in a free slot if one is available (carry set if so).
+comment D124 from world 6 on, this enemy throws hammers too
+label E4DC DrawHammer           ; 4 frames from FrameCounter; 2 and 3 are 0 and 1 flipped
+label E4D0 HammerTilesA
+label E4D4 HammerTilesB
+label E4D8 HammerAttributes
+
+label E6D2 DrawPowerUp
+label E6BE PowerUpTiles         ; 4 per PowerUpKind
+label E6CE PowerUpPalettes
+label EBD1 DrawBumpedBlock
+label EBCD BumpedBlockTiles
+comment EBFB outside ground areas both top tiles become $86
+label E73E EnemyTiles
+label EBAA DrawEnemyTileRow     ; X = offset into EnemyTiles
+label EBB2 DrawSpritePair       ; $00 = left tile, A = right tile
+label EE17 PlayerTiles          ; 2 tiles per row, indexed by PlayerGfxOffset
+label EFBE DrawPlayer
+
+label E1C8 FireballBounce
+note  E1C8 A falling fireball that reaches solid ground is sent back up and
+note  E1C8 snapped to the 8-pixel grid.
+
+label D969 StompEnemy
+note  D969 Sorted by enemy id: $12 hurts the player; $14 $08 $33 $0C $05 $11 $07
+note  D969 are defeated outright; other ids from $09 up become id AND 1; the
+note  D969 rest go on at $D9D4.
+
+label C459 LongFireBarSetup
+label C45C FireBarSetup         ; ids $1B-$1F
+label C44F FireBarSpinSpeed     ; indexed by id-$1B
+label C454 FireBarSpinDirection ; $10 reverses the rotation

@@ -53,3 +53,21 @@ note  9B01 set, clearing the flag.
 comment 9C76 bits 7-6 of the first header byte: timer setting
 label   912D TimerHundreds      ; indexed by AreaTimerSetting 1-3
 comment 917D only when a level starts, so bonus rooms keep the running timer
+
+label 89C3 PaletteCycleColours  ; 6 shades stepped through by PaletteCycleStep
+label 89C9 PaletteCycleHeader   ; PPU write header for $3F0C
+label 89D1 PaletteCycleBase     ; 4 colours per AreaType
+label 89E1 CyclePalette
+note  89E1 Every 8th frame, rewrites background palette 3 for the area with
+note  89E1 its second colour taken from PaletteCycleColours.
+
+label 88A5 RenderMetatileColumn
+note  88A5 Turns MetatileColumn into tiles in VramBuf2. Bits 7-6 of each block
+note  88A5 number choose one of four tables (and its palette); each block has
+note  88A5 four tiles, two per 8-pixel column.
+label 8B08 MetatilePtrLo
+label 8B0C MetatilePtrHi
+label 8B10 MetatilesPal0
+label 8BAC MetatilesPal1
+label 8C64 MetatilesPal2
+label 8C8C MetatilesPal3
