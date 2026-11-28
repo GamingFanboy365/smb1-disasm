@@ -91,7 +91,11 @@ label 0709 JumpGravity         ; picked from JumpGravityTable when a jump starts
 label 070A FallGravity         ; picked from FallGravityTable; area start sets $28
 label 079E InjuryTimer         ; interval timer set to 8 when the player shrinks
 
-label 00FC MusicRequest        ; $40 time running out, $80 game over
+label 00FC MusicRequest        ; event tunes: $01 death, $40 timer at 100 (area tune resumes after), $80 flagpole and game over
+label 00FB AreaMusicRequest
+label 000E EngineState         ; 1 leaving by vine, 4 flagpole slide, 8 normal play, $0A shrinking, $0B dying
+label 001D PlayerState         ; 3 = climbing
+label 010F FlagpoleScoreBand   ; 0-4, from the height the flagpole was grabbed at
 label 06CC HarderEnemies       ; set from world 5 level 3 on, and throughout the second quest
 label 075E Coins               ; 100 gives an extra life and wraps to 0
 label 076A SecondQuest         ; copied from SecondQuestUnlocked when a game starts

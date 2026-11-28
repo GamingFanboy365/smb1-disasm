@@ -14,7 +14,8 @@ note  C27F   $14 Cheep Cheep that leaps out   $15 Bowser's flame
 note  C27F   $16 firework                     $17 starts a stream of $0A/$0B
 note  C27F   $1B-$1F fire bars                $2D Bowser
 note  C27F   $2E power-up                     $2F vine
-note  C27F   $31 level-end sequence           $32 springboard
+note  C27F   $30 flagpole flag                $31 level-end sequence
+note  C27F   $32 springboard
 note  C27F   $33 Bullet Bill fired by a cannon
 note  C27F Colours come from EnemyAttributes (palette 1 is green, 2 red in every
 note  C27F area palette); a stomped Paratroopa becomes id AND 1, so red $0F
@@ -94,4 +95,11 @@ label BA31 CannonBulletSpeeds
 
 label B91E Setup_Vine
 label B94B Behaviour_Vine
-comment B9B3 the vine grows: metatile $26 goes into the column above
+comment B9B3 once $20 tall: empty cells get metatile $26, invisible and climbable
+
+label DE39 TouchClimbable
+note  DE39 Metatiles $24 (flagpole top), $25 (pole) and $26 (invisible vine
+note  DE39 cell) can be climbed. Grabbing the flagpole starts the flag sequence
+note  DE39 and scores by height (FlagpoleScoreBand, from the table at $DE29);
+note  DE39 a vine cell near the top of the screen takes the player out of the area.
+comment DE7A vine cell above PlayerY $20: leave the area upward

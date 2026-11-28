@@ -115,3 +115,43 @@ label A133 EnemyData_Underground2
 label A160 EnemyData_Water0
 label A171 EnemyData_Water1
 label A19B EnemyData_Water2
+
+# ---- Area objects -------------------------------------------------------
+label 9508 ProcessAreaObjects    ; up to three objects in progress, slots 2-0
+label 9595 RunAreaObject
+note  9595 Area data is a list of 2-byte objects ended by $FD. Byte 1: bits
+note  9595 7-4 column within the page, bits 3-0 row. Byte 2: bit 7 moves on to
+note  9595 the next page; the rest depends on the row:
+note  9595   rows 0-11: bits 6-4 type 1-7 (index 1-7), bits 3-0 length;
+note  9595              type 0 is a single object, index $16 + bits 3-0
+note  9595   row 12:    index $08 + bits 6-4      row 15: index $10 + bits 6-4
+note  9595   row 13:    bit 6 set: index $22 + bits 5-0;
+note  9595              bit 6 clear: jump to page bits 4-0 (no object)
+note  9595   row 14:    index $2E
+note  9595 The index selects a handler from the table after the JSR below.
+label 9B7D FillMetatileRun
+note  9B7D Writes metatile A into MetatileColumn from row X for Y+1 rows. It
+note  9B7D keeps whatever is there if that is $17, $1A or $C1 and up, or $54
+note  9B7D when the new block is $50; anything else is overwritten.
+
+label 0725 ColumnPage            ; page of the column being built
+label 072A ObjectPage            ; page the next area object belongs to
+label 072C AreaDataOffset
+label 0723 ScrollLock            ; toggled by scroll-stop objects, set at the flagpole
+label 06D6 WarpZoneSet           ; 4, 5 or 6: also the text shown
+label 0734 StaircaseStep
+
+label 9957 AreaObj_Pool          ; index $0D: surface $86 on row 10, $87 below
+label 9979 AreaObj_BridgeRow6    ; index $0A: railing $0B over deck $63
+label 997C AreaObj_BridgeRow7    ; index $0B
+label 997F AreaObj_BridgeRow9    ; index $0C
+label 9968 AreaObj_QBlockRow3    ; index $0E: a run of ? blocks ($C0)
+label 996B AreaObj_QBlockRow7    ; index $0F
+label 9AB7 AreaObj_Staircase     ; index $13: columns of $61 blocks
+label 9AA5 StaircaseHeights
+label 9AAE StaircaseTopRows
+label 999E AreaObj_Flagpole      ; index $23
+note  999E Top $24 on row 0, pole $25 on rows 1-9, base block $61 on row 10,
+note  999E and the flag (enemy id $30) in slot 5.
+label 96F2 AreaObj_WarpZone      ; index $27: picks the warp set and shows its text
+label 970D AreaObj_ScrollStop    ; indexes $28 and $29: both toggle ScrollLock
