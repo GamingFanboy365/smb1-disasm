@@ -224,3 +224,5 @@ label BE02 BreakBrick          ; shatter sound; the player keeps a small upward 
 label BD9B BumpBrick           ; small player: bump sound, the brick stays
 label BD84 PlaceBumpAtPlayer   ; bump object at the player's column
 label BE70 UpdateBlockBump     ; bump or shatter pieces for one slot
+label C047 UpdateEnemySlot     ; active: run its behaviour; empty: maybe load the next enemy
+label B855 UpdateFlagpoleFlag  ; the flag slides down with the player; the score rises

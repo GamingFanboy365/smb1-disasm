@@ -192,3 +192,18 @@ label 99F9 CastlePieceRows       ; for indexes $22+y
 label 99FC CastlePieceMetatiles
 label 972B AreaObj_QueueSpawner  ; indexes $2A-$2C: ids $14, $17, $18 (unless present)
 label 96C5 AreaObj_SceneryChange ; index $2E: new terrain pattern and scenery
+
+label 0745 LoopCommand         ; set by the row-13 object $4B (index $2D)
+label 06D9 LoopPassedCount     ; world 7: checkpoints passed at the right height
+label 06DA LoopCheckedCount
+label 9645 AreaObj_LoopCommand ; index $2D: nothing to draw, the decoder set LoopCommand
+label C0CC CheckMazeLoop
+note  C0CC With LoopCommand set, at the start of each page listed for the world
+note  C0CC (LoopWorlds/LoopPages), the player must be on the ground at LoopHeights;
+note  C0CC otherwise everything moves back four pages. World 7 instead counts its
+note  C0CC checkpoints and loops unless all three were passed correctly. World 8's
+note  C0CC height $F0 can't be met on foot: only a pipe gets past those pages.
+label C06B LoopWorlds          ; 0-based: worlds 4, 7 and 8
+label C076 LoopPages
+label C081 LoopHeights
+label C08C LoopBackFourPages
