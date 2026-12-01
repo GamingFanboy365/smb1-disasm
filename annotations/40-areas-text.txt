@@ -61,10 +61,12 @@ label 89E1 CyclePalette
 note  89E1 Every 8th frame, rewrites background palette 3 for the area with
 note  89E1 its second colour taken from PaletteCycleColours.
 
-label 88A5 RenderMetatileColumn
-note  88A5 Turns MetatileColumn into tiles in VramBuf2. Bits 7-6 of each block
-note  88A5 number choose one of four tables (and its palette); each block has
-note  88A5 four tiles, two per 8-pixel column.
+label 88A5 StartScreenTimer      ; ScreenTimer = 7, on to the next screen step
+label 88AE RenderMetatileColumn
+note  88AE Turns MetatileColumn into tiles in VramBuf2, as one vertical PPU
+note  88AE string at the column's nametable address. Bits 7-6 of each block
+note  88AE number choose one of four tables (and its palette); each block has
+note  88AE four tiles, two per 8-pixel column.
 label 8B08 MetatilePtrLo
 label 8B0C MetatilePtrHi
 label 8B10 MetatilesPal0

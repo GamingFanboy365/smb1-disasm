@@ -116,3 +116,10 @@ note  83F6 Shows VramBuffer 12 + step: THANK YOU MARIO or LUIGI, then BUT OUR
 note  83F6 PRINCESS IS IN ANOTHER CASTLE; in world 8 instead the quest-over
 note  83F6 lines through SELECT A WORLD, with the ending tune from the first.
 label 8461 Victory_NextWorld     ; task 4: worlds 1-7 go on to the next world
+
+label 0761 OtherPlayerStats      ; 7 bytes swapped with Lives.. when the turn changes
+label 9282 SwapPlayers
+note  9282 In a two-player game, if the other player still has lives, swaps
+note  9282 the seven bytes of per-player state and the current player (carry
+note  9282 clear). Carry set when there is no one to switch to.
+label 9248 EndOfTurn             ; stop the music; switch player, or save ContinueWorld

@@ -217,3 +217,17 @@ label 9882 AreaObj_LPipe         ; index $22: side pipe at row 10, vertical pipe
 label 98DD PipeMetatiles          ; pipe tops and shafts, shared by both pipe objects
 label 99D0 AreaObj_RopeFullHeight ; index $10: the pulley rope line ($40) on every row
 label 99D7 AreaObj_Rope          ; index $11
+
+# ---- Area parser: one step per frame, 8 steps per cycle ------------------
+label 071F AreaParserStep        ; counts 8 down to 0
+label 0720 ColumnNametableHi     ; PPU address of the column being drawn
+label 0721 ColumnNametableLo
+label 06A0 NametableColumn       ; 0-31
+label 92B0 RunAreaParser
+note  92B0 Steps per cycle (the counter runs down): build, render, render, advance;
+note  92B0 twice. At the
+note  92B0 end of each cycle the column's attribute bytes are written.
+label 92C8 AreaParserTask
+label 92DB AdvanceColumn         ; ColumnInPage / ColumnPage / NametableColumn
+label 93FC BuildColumn           ; area objects, then scenery and terrain into MetatileColumn
+label 896A WriteColumnAttributes
