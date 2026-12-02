@@ -325,3 +325,14 @@ label EEE9 PlayerGfxHandler      ; skips drawing every other frame while InjuryT
 label EFEC PickPlayerAnimation   ; by PlayerState (and swimming)
 label EFA4 DrawLivesIcon         ; the player beside the lives count on the world screen
 label E4AE StackSixSpritesY      ; A = top; each next sprite 8 pixels lower
+label B58F GroundTurning
+note  B58F Picks PlayerAnimSpeed from the speed (PlayerAnimSpeeds). Pressing
+note  B58F against the direction of movement below speed $0B turns the player
+note  B58F around on the spot.
+label B58C PlayerAnimSpeeds      ; 2 running fast, 4, 7 slow
+label B5CC ApplyHorizontalAccel
+note  B5CC Adds or subtracts PlayerAccel to the speed (with its fraction) toward
+note  B5CC the held direction, clamped to MaxSpeedLeft/Right; with no direction
+note  B5CC held the same amount brings the speed back toward 0.
+label B447 AccelerationTable
+comment B585 pushing against the movement direction: acceleration doubled
