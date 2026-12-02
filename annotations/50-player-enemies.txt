@@ -479,3 +479,39 @@ label 0781 PlayerAnimTimer       ; frames left in the current animation frame
 label 0711 FireThrowPose         ; PlayerAnimSpeed at a throw: show the throwing pose
 label 0782 JumpTimer             ; $20 at each jump or swim stroke
 label 0755 PlayerScreenX         ; PlayerRelX kept for the scroll code
+
+# Lifts and enemy pairs
+label D541 RopeVramAddress       ; nametable address above a balance lift (A bit 7: 8 pixels lower)
+label D5B1 StopLiftPair          ; lift X and its partner Y
+label D598 BreakBalanceLifts     ; points at the player; EnemyMoveDir 1 makes both fall from then on
+label D5BB FallBalanceLifts
+label BF6B MoveEnemyYFall20      ; gravity 3, limit $20 (falling balance lifts)
+label BF88 MoveEnemyYFall7F      ; gravity 2, limit $7F (lift that drops when stood on)
+label BFA4 MoveBrickPieceY       ; gravity $50, limit 8
+label BFAD MoveObjectYDown       ; A = limit, Temp0 = gravity; no upward pull
+label BFB4 LiftAccelDown         ; gravity 5 ($09 for id $29), limit 3
+label BFB7 LiftAccelUp           ; the same with an upward pull of $0A
+note  BFD7 Temp0 is added to the Y speed fraction each frame, up to Temp2. With A
+note  BFD7 nonzero Temp1 is then taken off again, down to -Temp2.
+label D655 MoveLiftPair          ; and carry the player standing on either half
+label DB5F CheckLandOnLift
+label DB7B LiftPairCollision     ; both halves: the box is moved $80 down for the second
+label DC19 StandPlayerOnPairHalf ; Y = 1 or 2: the half $80 lower or the upper one
+comment DC1D reads $DC17/$DC18 ($80, $00): the byte after the RTS is the table
+label DC52 GetCurrentBoundBoxIndex ; GetBoundBoxIndex for ObjectSlot
+label DAB4 ResolveEnemyPair      ; a moving shell defeats the other (combo points), else both turn
+label DB1C ReverseIfWalker       ; negate X speed and flip the direction for walking ids
+label 0125 ShellCombo            ; per slot: enemies its shell has hit, for the points step
+label DF4B StopPlayerAtSide      ; Temp0 = 1 or 2: push out 1 pixel, stop, mask that direction
+label 0785 SideStopTimer         ; $10 after StopPlayerAtSide; no scrolling while nonzero
+note  D432 Balance lifts: a lift pulled up to Y $2D stops there, unless the player
+note  D432 is standing on its partner. Then the rope gives way, points are awarded
+note  D432 and both lifts fall until they leave the bottom of the screen.
+label D432 Lift_Balance          ; id $24
+label D5D3 Lift_UpDown           ; id $25: swings between its start and a turning point
+label D64F Lift_Vertical         ; ids $26/$27: steady speed
+label D607 Lift_LeftRight        ; id $28
+label D631 Lift_Drop             ; id $29: falls while stood on
+label D63D Lift_GoesRight        ; id $2A: moves right once stood on
+label CB47 UpdateSwingSpeed      ; A = top speed; every 4 frames up to it and back to 0; phase in EnemyYSpeed
+label CB66 MoveBySwing           ; phase bit 1 picks the direction; Temp0 = distance moved
