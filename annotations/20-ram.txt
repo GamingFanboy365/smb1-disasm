@@ -248,3 +248,46 @@ label 06CF BowserPartSlot      ; slot of Bowser's second half
 label 0713 FlagpoleSfx         ; slide sound held until the flag moves
 label 0752 AreaTransition      ; 0 level start (world screen shown), 1 down a pipe, 2 vine or side pipe
 label 075B RestartPage         ; page to start from after losing a life (0, or the halfway page)
+
+# Brick pieces: a shattered brick uses block object X and X+2
+label 0400 PlayerXFraction       ; object layout: EnemyXFraction is +1
+label 0060 BlockObjXSpeed        ; PlayerXSpeed $57 + 9
+label 0062 BrickPieceXSpeed      ; the second pair of pieces (+2)
+label 0078 BrickPiecePage
+label 0091 BrickPieceX
+label 00AA BrickPieceYSpeed
+label 00D9 BrickPieceY
+label 043C BlockObjYSpeedFraction
+label 043E BrickPieceYSpeedFraction
+label 03F1 BrickCenterX          ; X of the brick; the pieces spread out from it
+
+# Sprite rotation and other counters
+label 06E0 OamRotateIndex        ; 0-2, which step is added this frame
+label 06E1 OamRotateSteps        ; three amounts added to the OAM offsets in turn
+array 06E1 06E3
+array 06E4 06F2
+label 06EE BubbleOamOffset
+label 0035 VictoryBusy           ; nonzero while the walk or the scroll still has to go
+label 0768 VictoryScrollFraction ; $80 per frame: the screen moves 1.5 pixels
+label 03A0 BalanceLiftWaiting    ; slot of a balance lift waiting for its partner, $FF none
+label 06D3 GroupLeft             ; enemies still to place for a group entry
+label 06CE FireballThrows        ; bit 0 picks the fireball slot for the next throw
+label 0703 TopSpeedFlag          ; set while PlayerSpeedAbs is $1C or more
+label 0712 PitTuneSent           ; the death tune for a fall off the bottom was requested
+label 0716 EntranceWalking       ; player-block collision is off while set
+label 0769 SkipLivesScreen       ; leaving an entrance area: no lives screen for the next area
+label 0764 OtherHiddenOneUp      ; the other player's copies (OtherPlayerStats + 3, 5, 6)
+label 0766 OtherWorldNumber
+label 0767 OtherAreaNumber
+label 0500 BlockBuffer           ; see BlockBufferColumnPtr
+array 0500 069F
+array 0730 0732
+label 04A0 FireballBoundBox      ; PlayerBoundBox + 7
+label 04A2 MiscBoundBox          ; PlayerBoundBox + 9, indexed by misc slot
+label 0784 BlockHitTimer         ; $10 after a block is hit: no other block can be hit meanwhile
+label 0786 SpringboardTimer
+label 07BE RisingSfxStep         ; frame count of the power-up and vine effects (note = step / 2)
+label 07C0 DmcLevel              ; up to $30 during ground and water tunes, else back to 0; to DMC_RAW
+label 010E FlagpoleScoreYFraction
+label 0133 ScoreToAddCarry       ; the byte before ScoreToAdd: with the same X, the next digit up
+array 00F5 00F6
