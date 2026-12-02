@@ -105,7 +105,8 @@ competition edition as a standalone cartridge image. The script keeps no
 game data: it only knows where SMB1 sits in each release and which few
 bytes each release changed. [docs/mappers.md](docs/mappers.md) explains the
 boards and the conversion. [docs/fds.md](docs/fds.md) covers the Famicom Disk
-System version and its BIOS.
+System version and its BIOS. [docs/engine.md](docs/engine.md) is an overview
+of how the game itself is organised.
 
 ### Supported dump
 
