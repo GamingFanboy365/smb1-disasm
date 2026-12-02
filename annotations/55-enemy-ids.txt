@@ -277,3 +277,16 @@ label D9F6 HurtByEnemy           ; an enemy moving left is turned first
 label E9CA CheckEnemyFrame
 label EA29 AnimateUnlessFrozen   ; next frame (X + 6) unless DrawState bit 7 or 5 is set, or TimerFreeze
 label EA37 ApplyDefeatedFlip     ; DrawState bit 5 and draw id 4 or more: upside down, first frame
+
+note  C882 Several per-slot bytes mean something else for some ids:
+note  C882   EnemyXFraction  start Y of the red Paratroopa ($0F) and the up-down
+note  C882                   lift ($25), which creep back down to it
+note  C882   EnemyYSpeed     fire bar angle (0-$1F); firework frame countdown;
+note  C882                   swing phase for UpdateSwingSpeed (Paratroopa $10,
+note  C882                   side-to-side lifts)
+note  C882   EnemyXSpeed     firework frame number
+note  C882   EnemyState      for a balance lift ($24): the partner lift's slot
+note  C882   EnemyCounter    Hammer Bro throw countdown; for lifts, the slot the
+note  C882                   player stands on ($FF none)
+note  C882   EnemyAuxDir     fire bar spin direction, lift direction; in victory
+note  C882                   mode the page to walk to

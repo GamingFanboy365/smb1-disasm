@@ -5,7 +5,6 @@
 Every subroutine, entry point, data table and RAM address the code uses
 now has a name (see the progress table in the README). Still open:
 
-- The per-slot meaning of a few reused enemy bytes
 - Local branch labels (`loc_XXXX`) inside routines are left unnamed on
   purpose; name them where it helps reading
 - More block comments on the larger routines: player physics, the area
