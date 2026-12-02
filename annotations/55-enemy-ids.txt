@@ -12,11 +12,14 @@ note  C27F   $0E $10 Koopa Paratroopa, green  $0F Koopa Paratroopa, red
 note  C27F   $11 Lakitu                       $12 Spiny
 note  C27F   $14 Cheep Cheep that leaps out   $15 Bowser's flame
 note  C27F   $16 firework                     $17 starts a stream of $0A/$0B
-note  C27F   $1B-$1F fire bars                $2D Bowser
+note  C27F   $18 ends spawning: Lakitus switch to state 1 (no more Spinies,
+note  C27F       speed $10) and SpawnRequest is cleared; area object $2C queues it
+note  C27F   $1B-$1E fire bars, $1F long fire bar ($20-$22 share the handler
+note  C27F       but have no setup)               $2D Bowser
 note  C27F   $2E power-up                     $2F vine
 note  C27F   $30 flagpole flag                $31 level-end sequence
 note  C27F   $32 springboard
-note  C27F   $33 Bullet Bill fired by a cannon
+note  C27F   $33 Bullet Bill fired by a cannon $34 warp zone trigger
 note  C27F   $24-$2C lifts; $24 is a linked pair (balance lifts)
 note  C27F Colours come from EnemyAttributes (palette 1 is green, 2 red in every
 note  C27F area palette); a stomped Paratroopa becomes id AND 1, so red $0F
