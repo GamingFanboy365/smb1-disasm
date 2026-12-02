@@ -239,3 +239,13 @@ label D9F1 BouncePlayerUp        ; PlayerYSpeed -4
 label D9FF ReverseThenHurt
 label DAAA NextEnemyPair
 label DB36 ReverseEnemy          ; negate X speed, flip EnemyMoveDir
+label C4A4 LeapingCheepDelays    ; SpawnerTimer, picked at random
+label C498 LeapingCheepXSpeeds
+label C488 LeapingCheepStartX    ; distance from the player, to either side
+label C59D BowserFlameHeights    ; target Y, one of four at random
+label C5A1 FlameDriftSpeeds      ; Y speed fraction toward the target: up, down
+label C631 FireworkXOffsets      ; by FireworksCount + the counting slot's state
+label C637 FireworkY
+label C68A BitMasks              ; 1 << index
+label C692 SpawnRowHeights       ; eight heights at random, none repeated until all are used
+label 06DD SpawnRowsUsed         ; one bit per entry of SpawnRowHeights

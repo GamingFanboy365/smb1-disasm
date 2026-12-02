@@ -273,3 +273,15 @@ label 9A20 PlaceOneMetatile      ; one metatile A at row X
 label 9A44 BeginSingleBlock      ; metatile on the stack: BeginObject, then PlacePulledMetatile
 label 9A48 PlacePulledMetatile   ; one metatile, pulled from the stack, at row Temp7
 label 9B2C PlaceContentBlock     ; metatile from ContentBlockMetatiles, one per column
+
+label 92FA SceneryColumns        ; per BackgroundScenery: 3 pages x 16 columns; row (high) and piece (low), 0 none
+label 938A SceneryMetatiles      ; 3 per piece, drawn downward from its row (stops at row $0B)
+label 93AD ForegroundOffsets     ; per ForegroundPattern: start in ForegroundColumns
+label 93B1 ForegroundColumns     ; 13 rows per pattern; 0 leaves the row alone
+label 93D8 TerrainMetatiles      ; per AreaType; water in world 8 uses $62, AltTerrainFlag $88
+label 93DC TerrainBits           ; 2 bytes per TerrainPattern, one bit per row from the top
+label 9504 FirstCollidable       ; per metatile palette: lower numbers go into the block buffer as 0
+comment 9423 reads $92F7-$92F9 by BackgroundScenery 1-3: page offsets into SceneryColumns
+note  9504 Scenery that the player passes in front of is left out of the block
+note  9504 buffer: below $10, $51, $88 or $C0 (by the metatile's top two bits)
+note  9504 the cell is stored as empty.

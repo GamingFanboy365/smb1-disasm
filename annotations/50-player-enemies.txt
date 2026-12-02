@@ -590,3 +590,45 @@ label F1BA OffscreenBitsAtOffset ; object X + A, bit set Y
 label F1C0 StoreOffscreenBits    ; for object X into set Y
 label F239 GetOffscreenY         ; vertical bits against the top and bottom
 label F282 DrawSpritePairBody    ; Temp3 bit 1 (facing left) swaps the tiles and sets the H flip
+label 9B3D WhirlpoolMetatiles    ; per AreaType: $87 in water, nothing elsewhere
+label B687 FireballXSpeeds       ; by PlayerFacing
+label 005E FireballXSpeed        ; PlayerXSpeed $57 + 7
+label B3C7 ClimbShiftX           ; side-to-side on a vine, by direction and facing
+label B3CB ClimbShiftPage
+label 0789 ClimbSideTimer        ; $18 frames between side steps on a vine
+label BCEB HeadCellYOffsets      ; from PlayerY to the row of the block hit, by size
+label C3E6 ThrowSpiny            ; from Lakitu's position, 8 pixels up, at speed -3
+label C398 SpinyThrowParams      ; 3 rows of 4; a random column goes to Temp3, Temp2, Temp1
+array C398 C3A3
+label CD2A FireBarQuadrants      ; sign bits for X and Y, by angle / 8
+label CFDD BridgeTileAddresses   ; nametable low bytes of the bridge pieces, in collapse order
+label 0369 BridgeCollapseStep
+label D736 BowserRevealIds       ; per world: what Bowser turns into when beaten with fireballs
+label D892 LateKickScores        ; score kinds for kicking a shell with EnemyTimer 0-2
+label DC62 HeadProbeMinY         ; head checks only below this, by size (crouching counts as small)
+label E3AD PlayerProbeSets       ; first probe offset: big, big swimming, small or crouching
+label DE25 VineSnapX             ; by PlayerFacing 1/2: X within the vine's column
+label DE27 VineSnapPage
+comment DEAA reads $DE25/$DE26: the bytes after the JMP are VineSnapX
+label E876 WalkAnimMasks         ; FrameCounter bits that switch the walking frame
+label E878 SpringboardGfx        ; draw id by OnSpringboard step
+label BF9F FallLimits            ; speed limits for MoveBrickPieceY (entry 1 used)
+label F1E3 OffscreenXBits        ; horizontal bit patterns by edge distance index
+label F1F3 OffscreenXFar         ; index when fully past an edge
+label F1F4 OffscreenXNear        ; index when inside: no bits
+label F22B OffscreenYBits        ; vertical bit patterns by edge distance index
+label F234 OffscreenYFar
+label F235 OffscreenYNear
+label F237 ScreenYEdges          ; low bytes of the two vertical limits the Y is measured against
+label F1A5 ObjectKindOffsets     ; fireballs +7, bubbles +$16, misc +$0D
+label E1FD BoundBoxOffsets       ; 4 per kind: left, top, right, bottom from the relative position
+array E1FD E22C
+label DFB9 NoFloorStates         ; new EnemyState for a walker whose floor ends, by old state
+label DFBF BounceXSpeeds         ; BounceEnemy: away from the player
+label E433 VineSegmentYOffsets
+label E541 FlagScoreTiles        ; two per FlagpoleScoreBand
+array E541 E54A
+label E682 SpinningCoinTiles
+label EEE7 SwimFootTiles         ; the kicking frame of the swimming feet, big and small
+label EF9E LivesIconSetup        ; Temp2-Temp7 for drawing the world screen's player
+array EE17 EEE6

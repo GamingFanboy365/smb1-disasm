@@ -157,3 +157,5 @@ label 9224 GameOver_Init         ; game over task 0: the game over tune, renderi
 label 9237 GameOver_Wait         ; game over task 2: Start or the screen timer ends the turn
 label 9264 StartPlayerTurn       ; area pointer, small player, back to in-game mode
 label AF67 LatchButtons          ; remember A/B for edge detection; left/right cleared
+label 8FBC InitialOamOffsets     ; copied to PlayerOamOffset onward at each area start
+label 8FCB Sprite0Setup          ; Y, tile, attributes, X of the status bar's split sprite
