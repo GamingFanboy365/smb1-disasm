@@ -11,6 +11,7 @@ Four counts, each "named by hand / total":
                branch targets are left out: they stay as local labels)
   data blocks  ROM data addresses that code or pointer tables refer to
   RAM          distinct RAM addresses ($0000-$07FF) used by the code
+               (not the operand of a BIT that skips over code)
 The overall rating is their plain average.
 """
 
@@ -43,9 +44,11 @@ def measure(rom):
     code = {a for a in code if a in dis.insn} - subs
     data = {a for a in dis.labels if a not in dis.insn}
     ram = set()
-    for mnem, mode, op, length in dis.insn.values():
+    for addr, (mnem, mode, op, length) in dis.insn.items():
         if op is None or mode in ("imm", "rel"):
             continue
+        if addr + 1 in dis.insn:
+            continue  # a BIT used to skip code: its "operand" is an instruction
         if op < 0x800:
             ram.add(op)
 

@@ -632,3 +632,9 @@ label E682 SpinningCoinTiles
 label EEE7 SwimFootTiles         ; the kicking frame of the swimming feet, big and small
 label EF9E LivesIconSetup        ; Temp2-Temp7 for drawing the world screen's player
 array EE17 EEE6
+label B20B CountSidePipeTimer    ; Y = AreaTransition to use once PipeEntryTimer runs out
+label B315 NextArea              ; AreaNumber + 1, load it, restart page 0, music stop
+label B7A4 Behaviour_WarpTrigger  ; id $34: when PlayerY AND PlayerYHigh is 0, clears ScrollLock, WarpZoneSet + 1, erases itself
+label B839 StorePageThenPull     ; then the whirlpool's downward pull on the player
+label B8D9 SquashSpringboard
+label BF4D FallPlayer            ; JumpGravity, limit 4; not while on a springboard
