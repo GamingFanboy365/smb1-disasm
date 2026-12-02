@@ -180,3 +180,20 @@ label DA05 FaceTowardPlayer
 label DC54 GetBoundBoxIndex      ; Y = slot * 4 + 4 into BoundBoxes
 label DFC1 EnemyFloorCollision
 label C8D7 DrawEnemyFull         ; offscreen bits, relative position, draw
+
+label C812 Setup_LiftUpDown      ; id $25: turning point $40 below (or above, low on screen)
+label C83F Setup_LiftRising      ; id $26
+label C845 Setup_LiftSinking     ; id $27
+label C80B Setup_LiftSideways    ; ids $28 and $2A: X speed 0
+label C803 Setup_LiftDrop        ; id $29
+label C84B Setup_LiftPairUp      ; id $2B
+label C857 Setup_LiftPairDown    ; id $2C
+label C82B SetLiftSize           ; bound box 6, or 5 in castles and with HarderEnemies
+label C38A InitNewLakitu         ; LakituMissingCount 0, starting speed as for Paratroopa $10, bound box 3
+label D1BC DrawBowserHalf        ; counts BowserDrawHalf; while alive the half can touch the player
+label 036A BowserDrawHalf        ; 1 while the front half is drawn, 2 for the rear
+label D1D9 NextFlameDelay        ; steps through eight delays ($BF or $40)
+label D1D1 FlameDelays
+label 0367 FlameDelayIndex
+label D7C4 HammerPlayerCollision ; every other frame; on contact it bounces back once and hurts
+label 06BE HammerHitFlag         ; per misc slot: set while touching the player

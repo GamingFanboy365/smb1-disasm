@@ -527,3 +527,14 @@ label 06FF PlayerMovedX          ; pixels MovePlayerX moved the player this fram
 label 03A1 LiftCarriedX          ; pixels a lift carried the player this frame
 label 0775 ScrollAmount          ; pixels scrolled this frame; some objects move with it
 label 073D ScrollSinceRender     ; pixels scrolled since the area parser last started
+
+# Hammers and coins as misc objects
+label BAC3 MoveHammer            ; above $02: held over the thrower; $02: thrown; $01: flying
+label BA92 HammerXSpeeds         ; by the thrower's EnemyMoveDir
+label 06AE HammerOwner           ; per misc slot: the thrower's enemy slot
+label BB84 FindFreeMiscSlot      ; Y = 8, 7 or 6 (8 again if all busy), also in MiscSlotFound
+label 06B7 MiscSlotFound
+label BB51 PopCoinAboveBlock     ; coin out of the cell above a bumped block; counts it
+label BE1F CollectCoinOnBlock    ; a coin ($C2) sitting on a bumped block is removed and popped
+label 03EA BumpCellPage          ; page of the bumped block, for the popped coin
+label BC36 PrintNumbersBlanked   ; PrintNumbers, with a leading 0 drawn as a blank

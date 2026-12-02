@@ -237,6 +237,7 @@ label 00A8 BlockObjYSpeed
 label 00AC MiscYSpeed
 label 0064 MiscXSpeed          ; PlayerXSpeed $57 + $0D
 array 00E7 00EA
+array 00B6 00BB
 label 0758 VineEntryFlag       ; entered by vine: start the area climbing
 label 07BF NoiseSfxTimer
 label 010D FlagpoleScoreY      ; the rising flagpole score
