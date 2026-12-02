@@ -1,0 +1,11 @@
+The '''Blooper''' is a squid that swims in the underwater levels, pushing upward in strokes and sinking between them.
+
+* It keeps changing course toward Mario: some Bloopers head straight for him, others copy the way he is moving.
+* It never swims higher than the top area of the screen.
+* Under water it cannot be stomped. Fireballs or a Starman defeat it for 200 points.
+* The program would give 1000 points for stomping a Blooper, but since Bloopers only appear under water, that never happens in normal play.
+
+== See also ==
+* [[Blooper/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

@@ -1,0 +1,9 @@
+The '''Springboard''' (jumping board) is a spring that bounces Mario high into the air.
+
+* Landing on it squashes it and launches Mario upward.
+* Pressing A just as it is fully squashed gives a much bigger launch.
+
+== See also ==
+* [[Springboard/Technical]]
+
+[[Category:Super Mario Bros. objects]]

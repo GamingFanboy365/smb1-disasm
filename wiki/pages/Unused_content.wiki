@@ -1,0 +1,27 @@
+Things in the ''[[Super Mario Bros.]]'' program that the finished game never uses.
+
+== Enemies ==
+* '''Id $04''' uses the green [[Koopa Troopa]]'s graphics and walking routine, but has no setup.
+* '''Id $09''' uses the green [[Koopa Paratroopa]]'s graphics but has neither a setup nor a behaviour. Stomping it turns it into id $01, the red Koopa that walks off ledges, because a stomped winged enemy keeps only the lowest bit of its id.
+* '''Id $13''' has $FF for both its graphics offset and palette.
+* '''Ids $19 and $1A''' have graphics offsets ($F6, $FC) and the red palette, but no setup or behaviour.
+* '''Fire Bar $1E''' has a full entry in the fire bar tables (fast, turning the other way), but no level uses it.
+* '''Ids $20-$22''' run the Fire Bar behaviour but have no setup.
+* '''Id $23''' does nothing.
+* '''Enemy groups $3D and $3E''' would place two or three green Koopa Troopas higher up; only the lower Koopa groups and the Goomba groups are used.
+
+== Level objects ==
+* '''Area object $15''' would draw a column of metatile $6D. That metatile is past the scenery threshold, so Mario could climb it like a vine. No level uses it.
+* '''Scroll stop objects''': indexes $28 and $29 run the same code; only $29 appears in the levels.
+* '''Timer setting 3''' in an area header would start the timer at 200. No area uses it.
+
+== Data and variables ==
+* The hidden 1-up coin table has a value for world 8 (99 coins), which could only matter for a world 9.
+* RAM $03F0 counts every block redraw, and $06C9 is set at every area start; neither is ever read.
+* Stomping a [[Blooper]] is set to give 1000 points, but Bloopers only appear under water, where nothing can be stomped.
+
+== See also ==
+* [[Unused content/Technical]]
+* [[Glitches]]
+
+[[Category:Super Mario Bros.]]

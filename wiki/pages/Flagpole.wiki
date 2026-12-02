@@ -1,0 +1,28 @@
+The '''Flagpole''' marks the end of every level except the castles. Mario jumps onto the pole, slides down while the enemy flag comes down with him, and walks into the castle.
+
+== Points ==
+The higher Mario grabs the pole, the more points he gets:
+
+{| class="wikitable"
+! Grab height !! Points
+|-
+| top || 5000
+|-
+| upper || 2000
+|-
+| middle || 800
+|-
+| lower || 400
+|-
+| bottom || 100
+|}
+
+After he walks into the castle, the time left is counted down into the score at 50 points per unit, and a flag rises over the castle.
+
+== Fireworks ==
+If the last digit of the timer is 1, 3 or 6 when Mario grabs the pole, that many fireworks go off over the castle, each worth 500 points.
+
+== See also ==
+* [[Flagpole/Technical]]
+
+[[Category:Super Mario Bros. objects]]

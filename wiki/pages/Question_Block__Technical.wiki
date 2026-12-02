@@ -1,0 +1,36 @@
+Technical details for [[Question Block|? blocks]], hidden blocks and [[Brick Block|bricks]].
+
+== Metatiles ==
+<code>ContentBlockMetatiles</code> ($BDE8) lists the blocks with contents, in this order:
+
+{| class="wikitable"
+! Metatile !! Block !! Gives
+|-
+| $C1 || ? block || power-up (mushroom or flower)
+|-
+| $C0 || ? block || coin
+|-
+| $5F || hidden || coin
+|-
+| $60 || hidden || 1-up
+|-
+| $55 / $5A || brick || power-up
+|-
+| $56 / $5B || brick || vine
+|-
+| $57 / $5C || brick || star
+|-
+| $58 / $5D || brick || multi-coin
+|-
+| $59 / $5E || brick || 1-up
+|}
+The second brick of each pair is used outside ground areas. An emptied block becomes $C4 (used). The handlers are <code>ReleaseMushroomOrFlower</code>, <code>ReleaseCoin</code>, <code>ReleaseStar</code>, <code>ReleaseVine</code> and <code>ReleaseOneUp</code>, picked through a jump table at $BDBD.
+
+== Hitting ==
+* <code>HitBlockFromBelow</code> starts a bump object (block objects at object 9 and up, two slots taken in turn through <code>BlockBumpSlot</code>). <code>BlockHitTimer</code> ($0784, $10 frames) prevents a second block hit meanwhile.
+* While the block is bumped its cell holds metatile $23. A walking enemy (ids $00-$06, $12) whose floor probe finds $23 gets score kind 1 (100). A Goomba goes through <code>DefeatEnemy</code>; the others through <code>KnockEnemyOver</code>/<code>BounceEnemy</code>: wings removed, a hop, and state 2. On landing state 2 becomes 3 with <code>EnemyTimer</code> $10 (0 for a Spiny), the upside-down state that can be kicked.
+* A small player (<code>BumpBrick</code>) only bumps a plain brick. A big one breaks it (<code>BreakBrick</code>): 50 points, four pieces (<code>SpawnBrickPieces</code>), and the player's vertical speed is set to -2.
+* Hidden blocks ($5F/$60) are ignored by side and floor checks (<code>IsHiddenBlock</code>), so they can only be found from below.
+* Metatiles from <code>FirstUnhittableMetatile</code> up to <code>FirstSceneryMetatile</code> (used blocks, stair blocks, pipes) just stop the player's rise.
+
+[[Category:Super Mario Bros. technical]]

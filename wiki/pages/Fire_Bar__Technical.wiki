@@ -1,0 +1,24 @@
+Technical details for the [[Fire Bar]].
+
+{| class="wikitable"
+! Id !! Speed !! Direction !! Used
+|-
+| $1B || $28 || $00 || most castles
+|-
+| $1C || $38 || $00 || 5-4 only (hard-only entry)
+|-
+| $1D || $28 || $10 || most castles
+|-
+| $1E || $38 || $10 || never
+|-
+| $1F || $28 (long) || $00 || 5-4 only (hard-only entry)
+|}
+Speeds and directions come from <code>FireBarSpinSpeed</code> ($C44F) and <code>FireBarSpinDirection</code> ($C454), indexed by id - $1B. Ids $20-$22 share the behaviour (<code>Behaviour_FireBar</code>) but have no setup and no table entries.
+
+* The angle has 32 steps and is kept in <code>EnemyYSpeed</code>. <code>MoveLift</code> adds <code>FireBarSpeed</code> ($0388) to it each frame, in the direction from <code>EnemyAuxDir</code>.
+* <code>FireBarBallOffset</code> ($CE8E) gives each ball's X/Y distance from the centre (<code>FireBarDistances</code>, one row per ball in <code>FireBarBallRows</code>) and the signs for the quadrant (<code>FireBarQuadrants</code>).
+* Short bars draw 6 balls, long bars 12. From the seventh ball on, a long bar uses the sprites of the slot in <code>BowserPartSlot</code>. Long bars skip angles 8 and $18.
+* <code>FireBarHitCheck</code> ($CE08) hurts the player when a ball is within 8 pixels. For a big player it also checks points $0C and $18 lower (<code>FireBarPlayerHeights</code>). It is skipped while <code>StarTimer</code> or <code>TimerFreeze</code> runs.
+* Balls more than $58 pixels to the side of the centre are hidden.
+
+[[Category:Super Mario Bros. technical]]

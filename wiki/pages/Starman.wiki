@@ -1,0 +1,11 @@
+The '''Starman''' makes [[Mario]] invincible for about twelve seconds. It comes out of certain blocks.
+
+* It bounces along to the right in high hops.
+* Touching it is worth 1000 points and starts the star music.
+* While it lasts, Mario flashes and any enemy he touches is knocked away. The usual points apply: 200 for most enemies, 100 for a [[Goomba]], 1000 for a [[Hammer Bro]]. Fire Bars cannot hurt him.
+* Pits still lose a life.
+
+== See also ==
+* [[Magic Mushroom/Technical]]
+
+[[Category:Super Mario Bros. items]]

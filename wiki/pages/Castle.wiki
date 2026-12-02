@@ -1,0 +1,22 @@
+The '''castle''' levels are the fourth level of every [[World|world]]. They are dark, narrow corridors over pits of lava, and each one ends on a bridge where [[Bowser]] (or, in worlds 1-7, an impostor) waits.
+
+== Hazards ==
+* [[Fire Bar|Fire Bars]] spinning around blocks.
+* [[Podoboo|Podoboos]] leaping out of the lava (in every castle except 1-4).
+* Lava pits, which work like any other pit.
+* Lifts are shorter in castles.
+
+== Mazes ==
+The castles of 4-4, 7-4 and 8-4 loop. Taking the wrong route sends Mario back to an earlier part of the castle until he finds the right path. In 7-4 several sections must all be passed the right way; parts of 8-4 can only be passed through pipes.
+
+== The end ==
+Touching the axe at the end of the bridge collapses the bridge and drops Bowser into the lava. Five fireballs also defeat him. Mario then walks on to the [[Mushroom Retainer]], or to [[Princess Toadstool]] in 8-4.
+
+== Castle buildings ==
+Outdoor levels end at a castle building behind the [[Flagpole]], which Mario walks into.
+
+== See also ==
+* [[World/Technical]] for the maze check
+* [[Bowser/Technical]]
+
+[[Category:Super Mario Bros. levels]]

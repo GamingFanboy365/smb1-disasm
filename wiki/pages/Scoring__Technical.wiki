@@ -1,0 +1,11 @@
+Technical details for [[Scoring]].
+
+* Scores are six decimal digits, one per byte, most significant first: <code>TopScore</code> $07D7, <code>Player1Score</code> $07DD, <code>Player2Score</code> $07E3. The last digit is tens, and the status bar adds a fixed 0 after it.
+* Points to add go into <code>ScoreToAdd</code> ($0134-$0139, same digit order). <code>AddToScore</code> ($8F5F) adds them digit by digit with carries; <code>UpdateTopScore</code> keeps the top score.
+* Floating scores: <code>SpawnScorePopup</code> sets <code>ScorePopupKind</code>. On the popup's first frame, <code>UpdateScorePopup</code> adds the points from <code>ScorePopupPoints</code>: each entry is a digit position (high nibble) and value (low nibble). Kinds 1-$0A are 100, 200, 400, 500, 800, 1000, 2000, 4000, 5000, 8000. Kind $0B and above becomes $0B, an extra life.
+* Stomp chain: walkers get kind <code>StompChain</code> + <code>StompGrace</code>. <code>StompChain</code> rises with each stomp and goes back to 0 on landing. Fixed stomp kinds come from <code>StompScoreKinds</code>: 2 for Bullet Bills, Podoboo and leaping Cheep Cheeps, 6 for Hammer Bros and Bloopers, 5 for Lakitu. These don't change the chain.
+* Shell chain: <code>ShellCombo</code> ($0125 + slot) + 4.
+* <code>DefeatEnemy</code>: kind 2, or 1 for a Goomba and 6 for a Hammer Bro.
+* <code>CollectCoin</code> adds 2 in the hundreds position; <code>BreakBrick</code> adds 5 tens; the timer tally adds 5 tens per unit; a firework 5 hundreds.
+
+[[Category:Super Mario Bros. technical]]

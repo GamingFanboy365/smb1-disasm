@@ -1,0 +1,10 @@
+Technical details for the [[Piranha Plant]].
+
+* Enemy id '''$0D'''. It is not placed by enemy data. <code>AreaObj_Pipe</code> ($98E5) creates one on the first column of every vertical pipe object (area object indexes 0 and 7) when <code>FindFreeEnemySlot</code> finds a free slot. It is skipped when <code>AreaNumber</code> and <code>WorldNumber</code> are both 0 (World 1-1).
+* Setup <code>Setup_PiranhaPlant</code> ($C787), behaviour <code>Behaviour_PiranhaPlant</code> ($D3B0). It moves only every other frame and turns at the top and bottom of its travel. Before rising it checks the horizontal distance to the player and stays down while that is $20 pixels or less.
+* While it waits in the pipe, <code>DrawEnemy</code> does not draw it.
+* Contact goes straight to <code>HurtPlayer</code> (id $0D at $D8AB), so it can never be stomped.
+* <code>EnemyEnemyCollision</code> skips id $0D, so shells never hit it.
+* <code>DefeatEnemy</code> moves it down $18 pixels first, then knocks it over for score kind 2 (200).
+
+[[Category:Super Mario Bros. technical]]

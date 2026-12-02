@@ -1,0 +1,15 @@
+The '''Koopa Paratroopa''' is a winged [[Koopa Troopa]]. Stomping it takes away its wings and leaves an ordinary Koopa Troopa.
+
+== Kinds ==
+* '''Green, hopping''': bounces along the ground.
+* '''Green, flying''': flies back and forth in the air, bobbing gently.
+* '''Red''': flies slowly up and down.
+
+== Defeating it ==
+* A stomp removes the wings for 400 points. A green one becomes a green Koopa; a red one becomes a red Koopa that walks off ledges.
+* Fireballs, a Starman, a shell or a block hit knock it out entirely for 200 points.
+
+== See also ==
+* [[Koopa Paratroopa/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

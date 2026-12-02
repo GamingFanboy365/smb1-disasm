@@ -1,0 +1,44 @@
+''[[Super Mario Bros.]]'' was released on several cartridges and on disk. This page lists the differences found by comparing each release's program with the retail cartridge.
+
+{| class="wikitable"
+! Release !! Differences in the Super Mario Bros. program
+|-
+| Retail cartridge (Japan and North America) || the reference version
+|-
+| ''Super Mario Bros. / Duck Hunt'' || identical, apart from the start-up code that switches to the game menu, and one background tile replaced, with the title screen changed to use an identical spare tile
+|-
+| ''Super Mario Bros. / Duck Hunt / World Class Track Meet'' (both revisions) || identical, apart from a start-up instruction placed in six unused bytes that resets the cartridge's memory controller
+|-
+| Europe || timing retuned for 50 Hz televisions, plus several fixes (see below)
+|-
+| 25th Anniversary (Australian download) || the European program, with new ? block graphics
+|-
+| ''Nintendo World Championships 1990'' || competition version (see below)
+|-
+| Famicom Disk System (Japan) || the program rearranged to run from the disk adapter's memory
+|}
+
+== European version ==
+Besides speeds, timers, gravity and music retuned for the slower 50 Hz frame rate:
+* A block was added above the exit pipe in all three underwater areas.
+* The first two Koopa Paratroopas in 8-2 start in different places.
+* The springboard can no longer take the power-up slot (see [[Glitches]]).
+* Bloopers sink 4 pixels lower.
+* Whether touching an enemy from above counts as a stomp depends on the enemy.
+* Mario falls harder at the start of an area, and springboard launches set their own gravity.
+* The leaping Cheep Cheep's movement is simpler.
+* After bumping into something overhead under water, Mario's vertical speed is set to 0 instead of starting him downward.
+* The coin sound's second note is slightly higher.
+
+== Nintendo World Championships 1990 ==
+* Mario starts with 99 lives, the counter shows two digits, and extra lives stop at 99.
+* The game cannot be paused.
+* Reaching 50 coins starts the end of the run, handled by the competition cartridge's own code.
+* The title screen starts the game by itself after a countdown.
+
+The repository's <code>tools/byor.py</code> can turn the multi-game cartridges back into the retail game.
+
+== See also ==
+* [[History]]
+
+[[Category:Super Mario Bros.]]

@@ -1,0 +1,18 @@
+Technical details for the [[Bullet Bill]].
+
+{| class="wikitable"
+! Id !! Kind !! Notes
+|-
+| $08 || flying in from the right || <code>Behaviour_BulletBill</code> ($CC36): constant X speed $E8 (-1.5 pixels per frame), no gravity
+|-
+| $33 || fired by a cannon || <code>Behaviour_CannonBullet</code> ($BA33), drawn with the id $08 graphics
+|}
+
+* Id $08 comes from the id $17 spawner outside water areas (area object $2B). It only creates one when no other id $08 is active.
+* Cannons: <code>AreaObj_Cannon</code> (area style 2) adds an entry to the cannon list (<code>CannonWhirlpoolPage</code>/<code>X</code>/<code>Y</code>, up to six). <code>FireCannons</code> ($B9BC) picks one at random each frame with mask <code>CannonFireMasks</code> ($0F, or $07 with <code>HarderEnemies</code>), counts its <code>CannonTimer</code> down and fires when it is 0. The timer is then reset to $0E.
+* A new id $33 picks its direction from the player's side, at speed $18 or $E8 (<code>CannonBulletSpeeds</code>). It is erased at once if the player is within $28 pixels horizontally, or if it is off screen. It stays behind the background while <code>EnemyFrameTimer</code> runs, as it comes out of the barrel.
+* <code>FireballHitEnemy</code> ignores id $08 and everything from $15 up, which includes $33.
+* Stomp score kind 2 (200) for both ids.
+* <code>EnemyEnemyCollision</code> skips ids $15 and up, so cannon Bullet Bills ($33) are never hit by shells.
+
+[[Category:Super Mario Bros. technical]]

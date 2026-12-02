@@ -1,0 +1,7 @@
+Technical details for the [[Springboard]].
+
+* Area object <code>AreaObj_Springboard</code> ($9AD3) creates enemy id '''$32''' and its two block cells (metatiles $67/$68, <code>IsSpringboardMetatile</code>).
+* Landing on it (<code>CheckSpringboard</code>, $DEC4) sets <code>OnSpringboard</code> ($070E), <code>JumpGravity</code> $70 and <code>SpringLaunchSpeed</code> ($06DB) $F9 (-7 pixels per frame).
+* <code>Behaviour_Springboard</code> ($B8BA) steps the squash with <code>SpringboardSquash</code>, moving the player down with it. A new A press at the right step changes the launch speed to $F4 (-12). The launch then sets <code>PlayerYSpeed</code> and leaves gravity as it was. <code>DrawEnemy</code> picks the frame from <code>SpringboardGfx</code>.
+
+[[Category:Super Mario Bros. technical]]

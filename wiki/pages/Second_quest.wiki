@@ -1,0 +1,16 @@
+The '''second quest''' is the harder game offered after rescuing [[Princess Toadstool]] in 8-4.
+
+== Unlocking ==
+After the princess's message, pressing B returns to the title screen with the second quest unlocked. From then on, B on the title screen picks the starting world.
+
+== What changes ==
+* Every [[Goomba]] is replaced by a [[Buzzy Beetle]].
+* Walking enemies start out faster, and Koopas and Beetles come out of their shells sooner.
+* All the "harder game" changes of the later worlds apply from 1-1 on: extra enemies, shorter lifts, more frequent hammers and cannon fire, faster flames. Levels that are reused later in the normal game (1-3, 1-4, 2-2, 2-3, 2-4) are therefore played in their harder form.
+
+Points and Mario's abilities are the same as in the first quest. Continuing after a game over keeps the second quest.
+
+== See also ==
+* [[Second quest/Technical]]
+
+[[Category:Super Mario Bros.]]

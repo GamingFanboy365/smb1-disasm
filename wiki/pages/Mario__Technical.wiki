@@ -1,0 +1,69 @@
+Technical details for [[Mario]] (object 0). Luigi uses the same code; see [[Luigi/Technical]].
+
+== State ==
+{| class="wikitable"
+! RAM !! Name !! Meaning
+|-
+| $0756 || <code>PlayerPowerState</code> || 0 small, 1 super, 2 fire
+|-
+| $0754 || <code>PlayerIsSmall</code> || size used for drawing and collision
+|-
+| $1D || <code>PlayerState</code> || 0 on the ground, 1 jumping/swimming, 2 falling, 3 climbing
+|-
+| $0714 || <code>Crouching</code> || big player on the ground holding Down
+|-
+| $079E || <code>InjuryTimer</code> || interval timer; 8 ticks (168 frames) after shrinking
+|-
+| $079F || <code>StarTimer</code> || interval timer; 35 ticks from a star
+|-
+| $0700 || <code>PlayerSpeedAbs</code> || absolute horizontal speed
+|}
+
+== Horizontal movement ==
+Speeds are one byte: high nibble whole pixels, low nibble sixteenths. <code>ChooseSpeedLimits</code> ($B51C) picks a limit set: running, walking or water.
+
+{| class="wikitable"
+! Set !! Max speed !! Pixels/frame
+|-
+| running || $28 || 2.5
+|-
+| walking || $18 || 1.5
+|-
+| water || $10 || 1.0
+|-
+| entrance walk || $0C || 0.75
+|}
+Holding B sets <code>RunTimer</code> ($0783) to 10 frames, which keeps the running limit briefly after B is released. <code>GroundTurning</code> ($B58F) turns the player around on the spot when pushing against the movement below speed $0B, and picks the walking animation speed (2, 4 or 7 frames per step).
+
+== Jumping ==
+<code>StartJump</code> ($B4A0) picks one of seven entries from the speed when the jump starts:
+
+{| class="wikitable"
+! Band !! PlayerSpeedAbs !! Start speed !! Rising gravity !! Falling gravity
+|-
+| 0 || below $09 || -4 || $20 || $70
+|-
+| 1 || $09-$0F || -4 || $20 || $70
+|-
+| 2 || $10-$18 || -4 || $1E || $60
+|-
+| 3 || $19-$1B || -5 || $28 || $90
+|-
+| 4 || $1C and up || -5 || $28 || $90
+|-
+| swim || || -1.5 || $0D || $0A
+|-
+| whirlpool || || -1 || $04 || $09
+|}
+Gravity is added to a 1/256 fraction of the vertical speed each frame, and the player falls at most 4 pixels per frame. The lighter rising gravity applies only while A stays held during the rise, which is what makes short and long jumps.
+
+== Damage ==
+<code>HurtPlayer</code> ($D92C) does nothing while <code>InjuryTimer</code> runs. Otherwise <code>DamagePlayer</code> sets the power state to 0 (small) with the shrinking animation, or starts the death if the player was already small. Enemy contact is ignored while <code>StarTimer</code> runs.
+
+== Fireballs ==
+<code>PlayerFireballs</code> ($B624) needs fire power and a new B press, the player on screen, not crouching and not climbing. Bit 0 of <code>FireballThrows</code> ($06CE) picks which of the two slots to use, and the throw only happens if that slot is free. A fireball starts at speed 4 downward and $40/$C0 sideways (<code>FireballXSpeeds</code>), bounces off floors (<code>FireballBounce</code>) and bursts on walls.
+
+== Restarting ==
+After a lost life the level restarts at <code>RestartPage</code>: 0, or the area's halfway page from <code>HalfwayPages</code> if the player had scrolled at least that far.
+
+[[Category:Super Mario Bros. technical]]

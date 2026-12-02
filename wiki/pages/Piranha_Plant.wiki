@@ -1,0 +1,12 @@
+The '''Piranha Plant''' is a biting plant that lives in pipes. It rises out of its pipe, waits, and sinks back down, over and over.
+
+* It will not come up while Mario stands on its pipe or right next to it (within two blocks either side).
+* Touching it always hurts; it cannot be stomped.
+* Fireballs or a Starman defeat it for 200 points; kicked shells do not touch it.
+* Every vertical pipe in the game gets a Piranha Plant if there is room for one more enemy, except in World 1-1, which has none.
+
+== See also ==
+* [[Piranha Plant/Technical]]
+* [[Pipe]]
+
+[[Category:Super Mario Bros. enemies]]

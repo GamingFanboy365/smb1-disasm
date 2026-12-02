@@ -1,0 +1,52 @@
+'''Scoring''' in ''[[Super Mario Bros.]]''. Each player has their own score; the highest is kept as the top score shown on the title screen.
+
+== Basic values ==
+{| class="wikitable"
+! Action !! Points
+|-
+| [[Coin]] || 200
+|-
+| Breaking a [[Brick Block|brick]] || 50
+|-
+| [[Magic Mushroom]], [[Fire Flower]], [[Starman]] || 1000
+|-
+| [[Flagpole]] || 100 to 5000 by height
+|-
+| Each unit of time left at the flagpole || 50
+|-
+| Each firework || 500
+|-
+| Defeating [[Bowser]] with fireballs || 5000
+|-
+| Breaking the rope of a pair of balance [[Lift|lifts]] || 1000
+|}
+
+== Enemies ==
+{| class="wikitable"
+! Enemy !! Stomp !! Fireball or Starman
+|-
+| [[Goomba]] || 100 (chain) || 100
+|-
+| [[Koopa Troopa]], [[Buzzy Beetle]] || 100 (chain) || 200
+|-
+| [[Koopa Paratroopa]] || 400 || 200
+|-
+| [[Hammer Bro]] || 1000 || 1000
+|-
+| [[Lakitu]] || 800 || 200
+|-
+| [[Bullet Bill]], leaping [[Cheep Cheep]] || 200 || 200 (Bullet Bills ignore fireballs)
+|-
+| others || cannot be stomped || 200
+|}
+Hitting the block an enemy stands on is worth 100 points; only a Goomba is defeated that way, while Koopas and Buzzy Beetles are flipped onto their backs.
+
+== Chains ==
+* '''Stomps''': each stomp of a walking enemy before Mario lands again is worth more: 100, 200, 400, 500, 800, 1000, 2000, 4000, 5000, 8000, then an extra life for each further stomp.
+* '''Shells''': each enemy hit by the same kicked shell: 500, 800, 1000, 2000, 4000, 5000, 8000, then an extra life each.
+* '''Kicking''' a shell is worth 400, raised by the current stomp chain, and more if done just before the Koopa climbs out.
+
+== See also ==
+* [[Scoring/Technical]]
+
+[[Category:Super Mario Bros.]]

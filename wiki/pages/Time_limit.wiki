@@ -1,0 +1,12 @@
+Every level has a '''time limit''' shown in the top right corner. It starts at 400 or 300 depending on the level (see [[World]]).
+
+* The timer counts in its own units, much faster than seconds: one unit passes every 24 frames, so 400 units last 160 real seconds.
+* When it drops to 100, the "hurry up" tune plays and the music then continues faster.
+* At 0, "TIME UP" appears and Mario loses a life.
+* When Mario grabs the [[Flagpole]], each unit left is worth 50 points.
+* The timer stops during the short scenes, such as walking into a pipe, and while Mario grows, shrinks or dies.
+
+== Technical ==
+<code>GameTimer</code> ($07F8) holds three decimal digits. <code>UpdateGameTimer</code> ($B74F) counts one unit every 24 frames, requests the hurry-up music at 100 (later area tunes then use the faster note lengths, <code>TempoBoost</code>) and sets <code>TimeUpFlag</code> at 0. <code>SetEngineState</code> freezes the timers during animations (<code>TimerFreeze</code>).
+
+[[Category:Super Mario Bros.]]

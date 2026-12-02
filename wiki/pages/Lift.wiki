@@ -1,0 +1,14 @@
+'''Lifts''' are thin moving platforms, mostly over pits.
+
+== Kinds ==
+* Lifts that move up and down between two points, or side to side.
+* Lifts that rise or sink steadily. Some come in pairs, one above the other.
+* Lifts that only start moving once Mario stands on them: some drop, others move to the right.
+* '''Balance lifts''': two lifts hanging from a pulley. Standing on one makes it sink and the other rise. If a lift is pulled all the way up while Mario stands on the other one, the rope snaps, both lifts fall, and Mario gets points.
+
+Most lifts are drawn six tiles long; in castles, from 5-3 on and in the [[Second quest]] they are four tiles long.
+
+== See also ==
+* [[Lift/Technical]]
+
+[[Category:Super Mario Bros. objects]]

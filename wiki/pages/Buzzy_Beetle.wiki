@@ -1,0 +1,13 @@
+The '''Buzzy Beetle''' is a small black beetle that walks like a [[Goomba]] but has a hard shell.
+
+* Fireballs do nothing to it.
+* A stomp knocks it into its shell, which can be kicked like a [[Koopa Troopa]] shell, with the same rising points for each enemy it hits.
+* A Starman or a shell defeat it for 200 points.
+* Hitting the block it stands on from below flips it over for 100 points, leaving a shell that can be kicked.
+
+It first appears in world 4. In the [[Second quest]] it takes the place of every Goomba.
+
+== See also ==
+* [[Buzzy Beetle/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

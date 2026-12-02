@@ -1,0 +1,40 @@
+'''Bowser''', king of the Koopa, waits on a bridge over lava at the end of every [[Castle]]. In worlds 1 to 7 the Bowser there is an impostor; the real one is in 8-4.
+
+== Behaviour ==
+* Paces back and forth around his spot on the bridge and jumps from time to time.
+* In worlds 1-5 and 8 he breathes flames that fly across the screen at one of several heights.
+* From world 6 on he also throws hammers.
+* If Mario slips past him, he turns and follows.
+
+== Defeating him ==
+* '''The axe''': touching the axe at the end of the bridge makes the bridge collapse piece by piece, and Bowser falls into the lava.
+* '''Fireballs''': five fireball hits knock him off the bridge for 5000 points. In worlds 1-7 this reveals what the impostor really was:
+
+{| class="wikitable"
+! World !! Impostor
+|-
+| 1 || [[Goomba]]
+|-
+| 2 || green [[Koopa Troopa]]
+|-
+| 3 || [[Buzzy Beetle]]
+|-
+| 4 || [[Spiny]]
+|-
+| 5 || [[Lakitu]]
+|-
+| 6 || [[Blooper]]
+|-
+| 7 || [[Hammer Bro]]
+|-
+| 8 || the real Bowser
+|}
+
+* Touching him while invincible from a Starman also knocks him off, for 200 points.
+
+After Bowser falls, Mario walks on to the [[Mushroom Retainer]] or, in 8-4, [[Princess Toadstool]].
+
+== See also ==
+* [[Bowser/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

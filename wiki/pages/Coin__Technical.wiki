@@ -1,0 +1,10 @@
+Technical details for [[Coin|coins]].
+
+* <code>CollectCoin</code> ($BBFE) adds 1 to the player's coin digits and to <code>Coins</code> ($075E), and adds 200 points (2 in <code>ScoreToAdd</code>+4). At 100, <code>Coins</code> goes back to 0 and <code>Lives</code> goes up, with the extra-life sound.
+* Coins in the level are metatile $C2, or $C3 in water areas (<code>CoinMetatiles</code>). Touching one (<code>TouchCoin</code>, $DE05) clears the cell and counts it in <code>CoinTally</code> ($0748).
+* A coin from a block is a misc object: <code>ReleaseCoin</code> takes a slot with <code>FindFreeMiscSlot</code>, and <code>LaunchCoin</code> sends it up at speed -5. <code>DrawBlockCoin</code> shows it spinning and then its points rising.
+* Multi-coin bricks (area object index $1D) start the 11-tick <code>MultiCoinTimer</code> ($079D, about 3.9 s) on the first hit. While it runs, every hit leaves the brick in place and gives a coin; the first hit after it ends turns the brick into a used block.
+* <code>CollectCoinOnBlock</code> ($BE1F): when a block is bumped, a coin in the cell above it is removed and launched as if from the block.
+* <code>CoinTally</code> is cleared whenever an area is loaded. On leaving a world's third level it is compared with <code>HiddenOneUpCoinTargets</code>: 21, 35, 22, 27, 23, 24, 35 and 99 coins for worlds 1-8. The world 8 value can never matter.
+
+[[Category:Super Mario Bros. technical]]

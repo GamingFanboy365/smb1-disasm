@@ -1,0 +1,16 @@
+The '''Bullet Bill''' is a living missile that flies straight across the screen.
+
+== Where they come from ==
+* '''Cannons''' in 5-1, 5-2, 7-1, 8-2 and 8-3 fire Bullet Bills toward Mario's side. A cannon will not fire while Mario stands on it or within about two and a half blocks of it.
+* In some levels Bullet Bills also fly in from the right one after another.
+
+== Defeating it ==
+* Fireballs have no effect.
+* A stomp is worth 200 points, and a Starman also knocks it down. Kicked shells hit the ones that fly in from the right, but not those fired by cannons.
+
+From 5-3 on, and in the [[Second quest]], cannons fire more often.
+
+== See also ==
+* [[Bullet Bill/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

@@ -1,0 +1,19 @@
+Technical details for the [[Koopa Troopa]].
+
+{| class="wikitable"
+! Id !! What !! Notes
+|-
+| $00 || green || walks off ledges
+|-
+| $01 || red, walks off ledges || what a stomped red Paratroopa becomes
+|-
+| $03 || red || <code>Setup_RedKoopa</code> sets state 1; turns around at a ledge (<code>EnemyNoFloor</code>, $E0E2)
+|}
+
+* Setup <code>Setup_ShellWalker</code> ($C30E): speed $F8, or $F4 in the second quest, moving left, bound box 3. Behaviour <code>Behaviour_Walker</code> ($CA77).
+* A stomp (<code>StompEnemy</code>) sets state 4 and starts <code>EnemyTimer</code> from <code>StompRecoveryTimes</code>: $10 interval ticks (336 frames), or $0B (231) in the second quest.
+* Touching a stunned shell kicks it: state bit 7, speed $30 or $D0 (<code>KickSpeeds</code>), score kind 3 + <code>StompChain</code>. If <code>EnemyTimer</code> is 0, 1 or 2, <code>LateKickScores</code> gives kinds $0A, $06 or $04 (8000, 1000 or 500) instead.
+* A moving shell turns at walls with the bump sound (<code>TurnEnemyAround</code>). Hitting another enemy goes through <code>ResolveEnemyPair</code> ($DAB4): the other enemy is defeated and the shell's <code>ShellCombo</code> ($0125 + slot) counter gives score kind combo + 4, then counts up. Kinds $0B and above become an extra life each (<code>UpdateScorePopup</code>).
+* Two enemies that meet when neither is a moving shell both turn around (<code>ReverseIfWalker</code>).
+
+[[Category:Super Mario Bros. technical]]

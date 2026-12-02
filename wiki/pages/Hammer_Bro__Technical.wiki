@@ -1,0 +1,12 @@
+Technical details for the [[Hammer Bro]].
+
+* Enemy id '''$05'''. Setup <code>Setup_HammerBro</code> ($C328), behaviour <code>Behaviour_HammerBro</code> ($C9D8).
+* Throws through <code>SpawnHammer</code> ($BA94) into a misc object slot (<code>HammerSlots</code> by its own slot). The countdown is <code>EnemyCounter</code> ($03A2), reloaded from <code>HammerBroThrowDelay</code>: $30 frames, or $1C with <code>HarderEnemies</code>.
+* Hops every 192-255 frames (<code>HammerBroJumpTimer</code>, $3C): a high jump at speed $FA or a low one at $FD, picked from its height and a random bit.
+* Walks at speed 4 either way, switching every 64 frames (<code>HammerBroWalk</code>), and always faces the player.
+* <code>EnemyTimer</code> starts at <code>HammerBroChaseDelay</code>: $80 interval ticks (about 45 s), or $50 with <code>HarderEnemies</code>. Once it runs out, the Hammer Bro walks toward a player on its left.
+* Hammers: <code>MoveHammer</code> ($BAC3) holds the hammer over its head first, then throws it at Y speed -2 and X speed $10/$F0 by the thrower's direction, after which it flies under gravity. <code>HammerPlayerCollision</code> checks every other frame, bounces the hammer back once and hurts the player (unless a star is active).
+* Stomp and <code>DefeatEnemy</code> both award score kind 6 (1000).
+* Shell bug: the Hammer Bro sets bit 3 of <code>EnemyState</code> during its throwing cycle. <code>ResolveEnemyPair</code> ($DAB4) treats a state of 6 or more as a shell-like state and leaves a Hammer Bro in that state alone, so a moving shell passes through it. When the shell does hit, the Hammer Bro gets the shell's combo points rather than 1000.
+
+[[Category:Super Mario Bros. technical]]

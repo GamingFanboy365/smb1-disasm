@@ -1,0 +1,19 @@
+A '''Warp Zone''' is a hidden room with pipes that send Mario straight to a later world. When it is reached, a banner shows which world each pipe leads to.
+
+{| class="wikitable"
+! Where !! Pipes lead to
+|-
+| World 1-2, past the end of the level || worlds 4, 3 and 2
+|-
+| World 4-2, a bonus area above ground || world 5
+|-
+| World 4-2, past the end of the level || worlds 8, 7 and 6
+|}
+
+Warping starts the destination world from its first level, and switches on the hidden 1-up block there (see [[1-up Mushroom]]).
+
+== See also ==
+* [[Warp Zone/Technical]]
+* [[Glitches]] (the minus world)
+
+[[Category:Super Mario Bros. objects]]

@@ -1,0 +1,11 @@
+The '''Brick Block''' is the ordinary breakable block.
+
+* Super and Fiery Mario smash a plain brick when they hit it from below, for 50 points. The pieces fly apart and fall away.
+* Small Mario only bumps it; the brick stays.
+* Some bricks hide something, whatever Mario's size: a power-up, a [[Starman]], a [[Vine]], a [[1-up Mushroom]] or several coins (a multi-coin brick, see [[Coin]]). Once emptied they become used blocks.
+* As with [[Question Block|? blocks]], hitting a brick bumps any enemy standing on it.
+
+== See also ==
+* [[Question Block/Technical]]
+
+[[Category:Super Mario Bros. objects]]

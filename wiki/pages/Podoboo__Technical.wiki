@@ -1,0 +1,8 @@
+Technical details for the [[Podoboo]].
+
+* Enemy id '''$0C'''. <code>Setup_Podoboo</code> ($C2F7) parks it below the screen (<code>EnemyYHigh</code> 2) and sets bound box 9. <code>Behaviour_Podoboo</code> ($C9B0) waits for its random <code>EnemyTimer</code>, then jumps at speed $F9 and falls back under gravity.
+* While falling it is drawn flipped vertically (<code>DrawEnemy</code>).
+* Contact goes straight to <code>HurtPlayer</code> (id $0C at $D8AF), and <code>FireballHitEnemy</code> skips it.
+* Several Podoboo entries in the castle data carry the hard-only bit, so they only appear with <code>HarderEnemies</code>. 1-4 and 6-4 share one castle, and only 6-4 has its Podoboos. 2-4 and 5-4 share another, and 5-4 has extra ones.
+
+[[Category:Super Mario Bros. technical]]

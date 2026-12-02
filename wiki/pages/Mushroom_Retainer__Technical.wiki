@@ -1,0 +1,8 @@
+Technical details for the [[Mushroom Retainer]] and [[Princess Toadstool]].
+
+* Both are enemy id '''$35'''. Every castle's enemy list places one a page after [[Bowser]].
+* Id $35 has no setup and no behaviour beyond being drawn (<code>DrawEnemyFull</code>). <code>DrawEnemy</code> draws it as draw id $15, facing right. In worlds 1-7 it uses the tiles at <code>EnemyTiles</code> + $A2, and in world 8 the princess tiles.
+* After the axe is touched, victory mode (<code>GameMode</code> 2) walks the player to X $60 on the target page and then shows the messages (<code>Victory_Messages</code>), one every 64 frames. In worlds 1-7 these are THANK YOU MARIO! (or LUIGI) and BUT OUR PRINCESS IS IN ANOTHER CASTLE!. In world 8 the final message set and the ending tune play instead.
+* Worlds 1-7 move on to the next world 126 frames after the last message. After world 8 the game waits for B, which unlocks the [[Second quest]].
+
+[[Category:Super Mario Bros. technical]]

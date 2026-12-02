@@ -1,0 +1,10 @@
+The '''Magic Mushroom''' turns small [[Mario]] into Super Mario. It comes out of some [[Question Block|? blocks]] and bricks.
+
+* It rises slowly out of the block, then slides off to the right, turning back when it hits a wall and falling off ledges.
+* Touching it is worth 1000 points.
+* If Mario is already Super or Fiery, the same block gives a [[Fire Flower]] instead.
+
+== See also ==
+* [[Magic Mushroom/Technical]] (shared with the other power-ups)
+
+[[Category:Super Mario Bros. items]]

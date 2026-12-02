@@ -1,0 +1,9 @@
+Technical details for the [[Vine]].
+
+* Enemy id '''$2F''', always in slot 5 when released from a block (<code>ReleaseVine</code> calls <code>Setup_Vine</code> with X = 5). <code>VineState</code> ($0398) counts segments; <code>VineSlots</code> ($039A) keeps their slots and <code>VineStartY</code> ($039D) the starting height.
+* <code>Behaviour_Vine</code> ($B94B) grows the vine one pixel every 4 frames up to <code>VineHeights</code> ($30 or $60) and draws it in six-sprite segments (<code>DrawVineSegment</code>). Once it is $20 tall it writes the invisible climbable metatile $26 into empty cells.
+* Climbable metatiles: <code>TouchClimbable</code> ($DE39) handles $24 and $25 (the flagpole) and $26 (vine cells). Any other metatile that is solid but at or past <code>FirstSceneryMetatile</code> also starts climbing (<code>StartClimbing</code>).
+* Climbing: <code>PlayerState</code> 3, speeds from <code>ClimbSpeeds</code>. A side step every $18 frames moves the player by <code>ClimbShiftX</code>.
+* A vine cell above <code>PlayerY</code> $20 sets <code>EngineState</code> 1 and leaves the area upward. Entering an area with <code>VineEntryFlag</code> set starts the player climbing up from the bottom.
+
+[[Category:Super Mario Bros. technical]]

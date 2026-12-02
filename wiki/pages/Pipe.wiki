@@ -1,0 +1,12 @@
+'''Pipes''' are the green tubes found throughout the game.
+
+* '''Vertical pipes''' stand on the ground. Most are just obstacles, but some can be entered by standing on top and pressing Down; these lead to bonus rooms or back out of them.
+* Outside World 1-1, a [[Piranha Plant]] lives in every vertical pipe whenever there is room for one more enemy.
+* '''Side pipes''' stick out of walls. Walking into one on the ground, facing right, takes Mario through it. Underwater levels end with one.
+* '''L-shaped pipes''' appear in the short scenes before underground and underwater levels: Mario walks into them on his own.
+* In the [[Warp Zone|Warp Zones]], pipes take Mario to later worlds.
+
+== See also ==
+* [[Pipe/Technical]]
+
+[[Category:Super Mario Bros. objects]]

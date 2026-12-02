@@ -1,0 +1,11 @@
+Technical details for [[Bowser]].
+
+* Enemy id '''$2D''', drawn in two halves. <code>Setup_Bowser</code> ($C549) takes a second slot with <code>AllocPartnerSlot</code> (kept in <code>BowserPartSlot</code>, $06CF), sets <code>BowserHomeX</code> and gives him 5 hits (<code>BowserHits</code>, $0483).
+* <code>Behaviour_Bowser</code> ($D065): every 4 frames he steps around <code>BowserHomeX</code> within a random range from <code>BowserRandomTimes</code> ($11, $21, $31 or $41). He jumps (speed -2) when <code>EnemyFrameTimer</code> counts down to 1, and after landing takes a new random delay from the same table. From world 6 he tries <code>SpawnHammer</code> every 4 frames. If the player gets past him he turns and follows to X $C8.
+* Flames (<code>BowserFlameCheck</code>, $D149) only in worlds 1-5 and 8. <code>BowserFlameTimer</code> sets the gap between them and is shorter with <code>HarderEnemies</code>. Each flame is id $15. It aims for one of four heights (<code>BowserFlameHeights</code>), drifts toward it, and travels at speed $40 per frame in 1/256 pixels, or $60 with <code>HarderEnemies</code>.
+* Fireballs: <code>FireballHitEnemy</code> counts <code>BowserHits</code> down. At 0 he stops, falls at speed -2 and is changed to <code>BowserRevealIds</code>[world] ($06, $00, $02, $12, $11, $07, $05, $2D), with score kind 9 (5000).
+* The axe (<code>TouchAxe</code>, $DE0E) switches to victory mode. The bridge is removed one piece at a time from <code>BridgeTileAddresses</code> (<code>BridgeCollapseStep</code>, $0369), and Bowser falls. Once he is below Y $E0, every enemy slot is cleared and spawning stops.
+* Each half is drawn by <code>DrawBowserHalf</code>; the rear half follows 16 pixels behind and 8 lower. While his state is 0 a half can touch the player, and with a Starman active that goes through <code>DefeatEnemy</code> (score kind 2).
+* The '''castle''' version of the bridge and the axe are area objects $26 and $24.
+
+[[Category:Super Mario Bros. technical]]

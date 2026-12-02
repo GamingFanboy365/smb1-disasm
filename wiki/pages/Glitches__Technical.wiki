@@ -1,0 +1,9 @@
+Technical notes for [[Glitches]].
+
+* '''Spiny eggs''': <code>ThrowSpiny</code> ($C3E6) leaves the egg's computed speed in A, then calls <code>SetBoundBox9</code> → <code>SetBoxFacingLeft</code> → <code>StopEnemyVertical</code>, which ends with <code>lda #$00</code>. The following <code>sta EnemyXSpeed,x</code> ($C439) therefore always stores 0. Storing the speed before the call would keep it.
+* '''Hammer Bro and shells''': <code>Behaviour_HammerBro</code> ORs $08 into <code>EnemyState</code>. <code>ResolveEnemyPair</code> ($DAB4) tests "state 6 or more" for a shell and returns at once when that enemy is a Hammer Bro (id $05), in both directions. When it is hit, the score comes from <code>ShellCombo</code> + 4.
+* '''Springboard slot''': <code>AreaObj_Springboard</code> ($9AD3) calls <code>FindFreeEnemySlot</code>, which returns X = 5 with carry set when slots 0-4 are busy, and ignores the carry. Slot 5 is also used by <code>Setup_PowerUp</code>, the flagpole flag and <code>Setup_Vine</code>.
+* '''Minus world''': <code>WarpZoneNumbers</code> ($87F2) row for set 5 is $24, 5, $24. With the player left of X $60 or right of X $A0, <code>CheckPipeEntry</code> sets <code>WorldNumber</code> to $24 - 1 = $23 and reads <code>WorldAreaOffsets</code> past its end. Enemy id $34 (<code>Behaviour_WarpTrigger</code>), placed in 1-2 and 4-2, adds 1 to <code>WarpZoneSet</code>.
+* '''Lives''': <code>Engine_LifeLost</code> does <code>dec Lives</code> / <code>bpl</code>; a count of $81 or more (129 extra lives) comes out negative and goes to game over. Extra lives are added with a plain <code>inc Lives</code>.
+
+[[Category:Super Mario Bros. technical]]

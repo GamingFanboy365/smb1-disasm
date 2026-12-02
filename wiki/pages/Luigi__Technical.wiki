@@ -1,0 +1,10 @@
+Technical details for [[Luigi]].
+
+* <code>CurrentPlayer</code> ($0753) is 0 for Mario and 1 for Luigi; <code>TwoPlayerGame</code> ($077A) is nonzero in a two-player game.
+* <code>Mode_InGameMain</code> reads controller 2 for Luigi.
+* <code>SwapPlayers</code> ($9282) exchanges seven bytes of per-player state, <code>Lives</code> through <code>AreaNumber</code> ($075A-$0760), with <code>OtherPlayerStats</code> ($0761-$0767). It is skipped when the other player has no lives left.
+* Each player has a separate score (<code>Player1Score</code> $07DD, <code>Player2Score</code> $07E3) and coin digits.
+* <code>WritePlayerPalette</code> ($85F1) uses the Luigi colours for player 2, but the fire colours for either player with fire power, so both look the same when fiery.
+* The name LUIGI is written over MARIO in the status bar for player 2 (<code>LuigiName</code>), and the castle message has a Luigi version (<code>TextThankYouLuigi</code>).
+
+[[Category:Super Mario Bros. technical]]

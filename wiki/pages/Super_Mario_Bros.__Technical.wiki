@@ -1,0 +1,53 @@
+Technical overview of the ''[[Super Mario Bros.]]'' program (NROM-256: 32 KiB of program at $8000-$FFFF and 8 KiB of graphics).
+
+== The frame ==
+After power-on, <code>Reset</code> waits for the PPU, clears RAM (keeping the top score on a warm boot) and idles. All game logic runs in the vertical-blank interrupt, <code>Nmi</code>, in this order:
+# sprite DMA from $0200 and one queued VRAM buffer
+# the sound engine
+# controllers, frame timers ($0780-$0794, every frame), interval timers ($0795-$07A3, every 21 frames) and the random generator
+# the sprite-0 split that keeps the status bar still
+# one step of the current game mode, unless paused
+
+== Modes ==
+<code>GameMode</code> ($0770): 0 title, 1 in game, 2 victory, 3 game over. Each mode runs a list of tasks indexed by <code>GameModeTask</code> ($0772). During play, <code>EngineState</code> ($0E) selects what the player is doing:
+
+{| class="wikitable"
+! Value !! Meaning
+|-
+| 0 || entering an area
+|-
+| 1 || climbing out on a vine
+|-
+| 2 || into a pipe sideways
+|-
+| 3 || down a pipe
+|-
+| 4 || flagpole slide
+|-
+| 5 || walking into the castle
+|-
+| 6 || life lost
+|-
+| 7 || entrance animation
+|-
+| 8 || normal play
+|-
+| 9 / $0A || growing / shrinking
+|-
+| $0B || dying
+|-
+| $0C || fire flower flash
+|}
+
+== Objects ==
+All moving things share one set of arrays, indexed by object number: 0 the player, 1-6 the six enemy slots (slot 5 doubles as the power-up/flag/vine slot), 7-8 fireballs, 9-12 block objects (bumped blocks and brick pieces), 13-21 misc objects (hammers, popped coins), 22-24 air bubbles. Field bases are the player's: <code>PlayerX</code> $86, <code>PlayerPage</code> $6D, <code>PlayerY</code> $CE, <code>PlayerYHigh</code> $B5, <code>PlayerXSpeed</code> $57, <code>PlayerYSpeed</code> $9F.
+
+== Levels ==
+Each area is a two-byte header, a list of two-byte objects ended by $FD, and a separate enemy list ended by $FF. Columns are built one at a time as the screen scrolls, and a two-screen block buffer at $0500 holds the solid cells that collisions read. See [[World/Technical]].
+
+== See also ==
+* [[Mario/Technical]] for movement
+* [[Scoring/Technical]]
+* <code>docs/engine.md</code> in the repository
+
+[[Category:Super Mario Bros. technical]]

@@ -1,0 +1,18 @@
+The '''Hammer Bro''' is a helmeted turtle that throws hammers in arcs. Hammer Bros usually come in pairs and hop between the rows of blocks they stand on.
+
+== Behaviour ==
+* Paces back and forth on its platform, always facing Mario.
+* Throws a hammer every 48 frames while on screen (more often from 5-3 on and in the [[Second quest]]).
+* Every few seconds it jumps, either up to the row above or down to the one below.
+* If Mario hangs back for a long time (about 45 seconds), it starts walking toward him.
+
+== Defeating it ==
+* A stomp or a fireball is worth 1000 points.
+* A kicked shell often passes straight through a Hammer Bro, and when it does hit, it only scores the shell's combo points (500 for the first enemy).
+
+Hammer Bros appear in 3-1, 5-2, 7-1, 8-3 and 8-4. From world 6 on, the [[Bowser]] at the end of each castle throws hammers too.
+
+== See also ==
+* [[Hammer Bro/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

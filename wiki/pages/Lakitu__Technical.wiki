@@ -1,0 +1,11 @@
+Technical details for [[Lakitu]].
+
+* Enemy id '''$11'''. Setup <code>Setup_Lakitu</code> ($C385), behaviour <code>Behaviour_Lakitu</code> ($CF28).
+* While its state is 0, it keeps <code>SpawnRequest</code> ($06CB) at $12. This makes the spawner (<code>Spawn_Lakitu</code>, $C3A4) run every 128 frames. The spawner throws a Spiny (<code>ThrowSpiny</code>, $C3E6) when <code>PlayerY</code> is $2C or more and Lakitu's state is 0.
+* Lakitu's speed comes from <code>ChooseLakituSpeed</code> and the distance thresholds in <code>LakituDistances</code>.
+* When no Lakitu is found, <code>LakituMissingCount</code> ($06D1) counts the checks. After seven checks in a row (7 x 128 frames, about 15 s), <code>InitNewLakitu</code> places a new one.
+* Enemy id $18 (<code>SetLakituStates</code>), queued by area object $2C, sets every Lakitu to state 1 and clears <code>SpawnRequest</code>. In state 1 Lakitu no longer requests spawns and drifts at speed $10.
+* <code>EnemyEnemyCollision</code> ($DA33) skips id $11, so shells never hit Lakitu.
+* Points: a stomp gives score kind 5 (800, from <code>StompScoreKinds</code>); <code>DefeatEnemy</code> gives kind 2 (200).
+
+[[Category:Super Mario Bros. technical]]

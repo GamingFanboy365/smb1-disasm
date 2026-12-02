@@ -35,14 +35,12 @@ Tooling still needed:
 - Address-mapped annotations per release, so retail names carry over
 - Generating disassemblies of the non-retail releases
 
-## Wiki articles (later, once there is enough material)
+## Wiki articles
 
-Articles generated from this project's own findings, in MediaWiki wikitext,
-covering SMB1 and its releases. Two tiers per topic, e.g. per enemy:
+`wiki/` holds MediaWiki pages written from this project's findings, a general
+and a technical page per subject (see `wiki/README.md`). Still to do:
 
-- **Technical:** ids, RAM, routines, tables and behaviour, with addresses
-- **General:** what a player would look up in a game wiki: appearance,
-  behaviour, points, where it shows up
-
-Everything stated must be checkable against the code here, and articles
-point only into this project.
+- Pages for the remaining objects (bridges and the axe, whirlpools, air
+  bubbles, scenery) and for each level
+- Pages for the other releases once their differences are annotated
+- Keep the technical pages in step when annotations change

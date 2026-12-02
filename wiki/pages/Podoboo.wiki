@@ -1,0 +1,12 @@
+The '''Podoboo''' is a fireball that leaps up out of the lava in castles and falls back down.
+
+* It waits below the screen for a random moment, then jumps straight up and drops back.
+* It cannot be stomped, and fireballs pass through it.
+* A Starman defeats it for 200 points.
+
+Every castle except 1-4 has Podoboos. 6-4 uses the same castle as 1-4 with Podoboos added, and 5-4 has more than 2-4, whose castle it shares.
+
+== See also ==
+* [[Podoboo/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

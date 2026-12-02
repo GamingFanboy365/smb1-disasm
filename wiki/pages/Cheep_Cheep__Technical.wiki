@@ -1,0 +1,19 @@
+Technical details for the [[Cheep Cheep]].
+
+{| class="wikitable"
+! Id !! Kind !! Notes
+|-
+| $0A || swimming, green palette || speed $40/256 of a pixel per frame (<code>CheepCheepSpeeds</code>)
+|-
+| $0B || swimming, red palette || speed $80/256
+|-
+| $14 || leaping || <code>Behaviour_LeapingCheepCheep</code> ($CEDF)
+|}
+
+* Swimming ones (<code>Behaviour_CheepCheep</code>, $CC4A) drift left. In enemy slots 2 and up they also wander to within 15 pixels above or below where they started; in slots 0 and 1 they swim straight.
+* They usually come from a spawner rather than the enemy list. Area object $2B queues id $17, whose spawner (<code>Spawn_SwimmingCheepCheep</code>, $C69C) creates $0A or $0B at the right edge, at one of eight heights from <code>SpawnRowHeights</code>, using each height once before repeating (<code>SpawnRowsUsed</code>). Outside water areas the same spawner sends [[Bullet Bill|Bullet Bills]] instead.
+* Area object $2A queues id $14. <code>Spawn_LeapingCheepCheep</code> ($C4A8) waits a random <code>LeapingCheepDelays</code> time, then places a leaping Cheep Cheep below the screen. It starts at <code>LeapingCheepStartX</code> from the player and moves at a speed from <code>LeapingCheepXSpeeds</code>. <code>HarderEnemies</code> allows one more at a time.
+* In water areas every contact with an enemy hurts the player (the check at $D8BB), so nothing can be stomped there, and <code>EnemyEnemyCollision</code> is skipped altogether.
+* Stomping a leaping Cheep Cheep gives score kind 2 (200).
+
+[[Category:Super Mario Bros. technical]]

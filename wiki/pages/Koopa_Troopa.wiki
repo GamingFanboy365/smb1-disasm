@@ -1,0 +1,20 @@
+The '''Koopa Troopa''' is a turtle that walks back and forth. A stomp knocks it into its shell, which Mario can then kick across the ground.
+
+== Kinds ==
+* '''Green''': walks off the edges of platforms.
+* '''Red''': turns around at the edge of a platform. (A red one that lost its wings, from a red [[Koopa Paratroopa]], walks off edges instead.)
+
+== The shell ==
+* Stomping a Koopa makes it hide in its shell. After a while it climbs back out and walks again (sooner in the [[Second quest]]).
+* Touching or jumping on a still shell kicks it. It slides at 3 pixels per frame, knocks out every enemy it hits and bounces back off walls with a thud. A moving shell can also hurt Mario.
+* Each enemy hit by the same shell scores more than the last: 500, 800, 1000, 2000, 4000, 5000, 8000, then an extra life for every further hit.
+* Kicking the shell is worth 400 points (more if Mario has stomped several enemies in a row), and more still just before the Koopa climbs out.
+
+== Defeating it ==
+Fireballs, a Starman or another shell knock it off the screen for 200 points. Hitting the block it stands on from below flips it onto its back for 100 points; it can then be kicked like a stomped shell, until it rights itself.
+
+== See also ==
+* [[Koopa Troopa/Technical]]
+* [[Koopa Paratroopa]], [[Buzzy Beetle]]
+
+[[Category:Super Mario Bros. enemies]]

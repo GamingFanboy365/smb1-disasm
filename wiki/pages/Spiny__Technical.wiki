@@ -1,0 +1,7 @@
+Technical details for the [[Spiny]].
+
+* Enemy id '''$12'''. The level data never places it directly. <code>Lakitu</code> keeps <code>SpawnRequest</code> at $12, and <code>ThrowSpiny</code> ($C3E6) creates the egg 8 pixels above Lakitu, thrown up at speed -3 (state 5), and gravity brings it down. After landing it walks with <code>Behaviour_Walker</code>.
+* <code>StompEnemy</code> ($D969) sends id $12 straight to <code>HurtPlayer</code>.
+* '''Egg speed bug''': <code>ThrowSpiny</code> works out a sideways speed for the egg, from the player's speed, a random bit and three values picked from <code>SpinyThrowParams</code>. It then calls <code>SetBoundBox9</code> before storing it. That routine ends in <code>StopEnemyVertical</code>, which leaves 0 in A, so the egg's X speed is always stored as 0 and the egg drops straight down.
+
+[[Category:Super Mario Bros. technical]]

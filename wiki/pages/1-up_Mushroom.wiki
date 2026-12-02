@@ -1,0 +1,29 @@
+The '''1-up Mushroom''' gives Mario an extra life. It behaves like the [[Magic Mushroom]], sliding away to the right after rising from its block.
+
+1-up Mushrooms come out of certain blocks. Every first level (1-1 to 8-1) has one special hidden block that only appears when Mario collected enough [[Coin|coins]] in the third level of the previous world:
+
+{| class="wikitable"
+! Coins in level !! Block appears in
+|-
+| 21 in 1-3 || 2-1
+|-
+| 35 in 2-3 || 3-1
+|-
+| 22 in 3-3 || 4-1
+|-
+| 27 in 4-3 || 5-1
+|-
+| 23 in 5-3 || 6-1
+|-
+| 24 in 6-3 || 7-1
+|-
+| 35 in 7-3 || 8-1
+|}
+The count only covers the last part of the level, because it restarts whenever a new area loads (for example after a bonus room). A new game starts with the block switched on for 1-1.
+
+Long chains of stomps or shell hits also give extra lives (see [[Scoring]]), as do every 100 coins.
+
+== See also ==
+* [[Magic Mushroom/Technical]]
+
+[[Category:Super Mario Bros. items]]

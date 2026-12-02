@@ -1,0 +1,8 @@
+Technical details for the [[Blooper]].
+
+* Enemy id '''$07'''. Setup <code>Setup_Blooper</code> ($C342): X speed 0, bound box 9. Movement: <code>BlooperPulse</code> ($CBDF).
+* It re-aims at random: one frame in 64, or one in 4 with <code>HarderEnemies</code> (<code>BlooperAimMasks</code>). In an odd enemy slot it takes the player's direction of movement; in an even slot it heads toward the player. It never rises above Y $20.
+* <code>StompScoreKinds</code> gives a stomped Blooper score kind 6 (1000). In water areas contact always hurts the player, and Bloopers only appear in water areas, so this is never seen.
+* <code>BounceEnemy</code> uses a smaller hop for id $07 (speed -1) when it is knocked out.
+
+[[Category:Super Mario Bros. technical]]

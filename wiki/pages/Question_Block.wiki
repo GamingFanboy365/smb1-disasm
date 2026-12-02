@@ -1,0 +1,18 @@
+The '''? Block''' is a flashing block that gives something when Mario hits it from below. Once emptied it becomes a plain used block.
+
+== Contents ==
+* Most give a [[Coin]].
+* Some give a power-up: a [[Magic Mushroom]] for small Mario, or a [[Fire Flower]] if he is already big.
+
+== Hidden blocks ==
+Some blocks are invisible until Mario jumps into the spot where they are. Hidden blocks hold a coin or a [[1-up Mushroom]]. One hidden 1-up block in each first level only appears if enough coins were collected in the previous world (see [[1-up Mushroom]]).
+
+== Hitting blocks ==
+* Small or big, Mario can open any block with contents.
+* An enemy standing on a block when it is hit from below hops up for 100 points. A [[Goomba]] is defeated; Koopas and Buzzy Beetles land on their backs and can be kicked; Paratroopas lose their wings. A coin sitting on top is collected.
+
+== See also ==
+* [[Brick Block]]
+* [[Question Block/Technical]]
+
+[[Category:Super Mario Bros. objects]]

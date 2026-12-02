@@ -1,0 +1,8 @@
+'''Luigi''' is [[Mario]]'s brother and the second player's character in a two-player game of ''[[Super Mario Bros.]]''. He plays exactly like Mario; only his colours and name differ. As Fiery Luigi he wears the same colours as Fiery Mario.
+
+The two players take turns: when one loses a life, the other plays next, each keeping their own lives, coins, score and progress. Luigi is played on the second controller. Castle captives thank him by name when he finishes a castle.
+
+== See also ==
+* [[Luigi/Technical]]
+
+[[Category:Super Mario Bros. characters]]

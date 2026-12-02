@@ -1,0 +1,14 @@
+The '''Spiny''' is a red, spiked shell creature hatched from the eggs [[Lakitu]] throws.
+
+* The egg is tossed a little way up, falls straight down and hatches into a Spiny when it lands.
+* A Spiny walks back and forth like a [[Goomba]].
+* It cannot be stomped: jumping on it hurts Mario.
+* Fireballs, a Starman or a kicked shell defeat it for 200 points.
+* Hitting the block under it makes it hop for 100 points, but it lands on its feet again and still cannot be touched.
+
+Spinies only appear where there is a Lakitu (4-1, 6-1, 8-2).
+
+== See also ==
+* [[Spiny/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

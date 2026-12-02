@@ -106,7 +106,8 @@ game data: it only knows where SMB1 sits in each release and which few
 bytes each release changed. [docs/mappers.md](docs/mappers.md) explains the
 boards and the conversion. [docs/fds.md](docs/fds.md) covers the Famicom Disk
 System version and its BIOS. [docs/engine.md](docs/engine.md) is an overview
-of how the game itself is organised.
+of how the game itself is organised. [wiki/](wiki/README.md) has MediaWiki articles
+about the game, in a general and a technical version per subject.
 
 ### Supported dump
 

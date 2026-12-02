@@ -1,0 +1,14 @@
+'''Coins''' float in the air in many levels and are hidden in [[Question Block|? blocks]] and [[Brick Block|bricks]].
+
+* Each coin is worth 200 points.
+* Every 100 coins give an extra life, and the counter starts again from 0.
+* A coin knocked out of a block spins up out of it and is collected at once.
+* A '''multi-coin brick''' looks like an ordinary brick, but each hit gives a coin. The first hit starts a timer of about four seconds; once that runs out, the next hit is the last and the brick becomes used.
+* Hitting a block from below also collects a coin sitting on top of it.
+
+The coins collected in a world's third level also decide whether a hidden extra life appears in the next world (see [[1-up Mushroom]]).
+
+== See also ==
+* [[Coin/Technical]]
+
+[[Category:Super Mario Bros. items]]

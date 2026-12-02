@@ -1,0 +1,17 @@
+Technical details for the [[Koopa Paratroopa]].
+
+{| class="wikitable"
+! Id !! Kind !! Behaviour
+|-
+| $0E || green, hopping || <code>Behaviour_Paratroopa0E</code>: gravity plus sideways movement; <code>HopOnLanding</code> sends it up again at speed -3 each time it lands
+|-
+| $10 || green, flying || <code>Behaviour_Paratroopa10</code>: <code>UpdateSwingSpeed</code> with top speed $13 swings it back and forth, bobbing a pixel every 4 frames
+|-
+| $0F || red || <code>Behaviour_Paratroopa0F</code>: flies between two heights; its start height is kept in <code>EnemyXFraction</code>
+|}
+
+* A stomp on ids $0E-$10 (and the unused $09) sets the id to id AND 1, state 0, score kind 3 (400), and a new speed from <code>WinglessSpeeds</code> facing the player ($D9B3). So $0E and $10 become $00 (green Koopa) and $0F becomes $01 (red Koopa that walks off ledges).
+* Defeat by other means goes through <code>KnockEnemyOver</code>, which also strips the wings before the enemy falls.
+* The unused id $09 has the Paratroopa's graphics, no setup and no behaviour; see [[Unused content]].
+
+[[Category:Super Mario Bros. technical]]

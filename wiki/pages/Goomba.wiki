@@ -1,0 +1,17 @@
+The '''Goomba''' is the most common enemy in ''[[Super Mario Bros.]]'', a mushroom-like creature that walks slowly toward the left and falls off the edges of platforms.
+
+== Behaviour ==
+* Walks at half a pixel per frame and turns around when it bumps into a wall or another walking enemy.
+* Falls off ledges instead of turning back.
+* Often appears in rows of two or three.
+
+== Defeating it ==
+* '''Stomp''': it is flattened and disappears. The first stomp is worth 100 points, and further stomps before Mario lands are worth more (see [[Scoring]]).
+* '''Fireball''', '''Starman''', a kicked [[Koopa Troopa|shell]] or hitting the block it stands on all knock it off the screen. A fireball, star or block hit is worth 100 points; a shell gives its combo points.
+
+In the [[Second quest]] every Goomba is replaced by a [[Buzzy Beetle]].
+
+== See also ==
+* [[Goomba/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

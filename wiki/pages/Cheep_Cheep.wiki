@@ -1,0 +1,16 @@
+The '''Cheep Cheep''' is a fish. Most swim through the underwater levels; others leap out of the water over bridges.
+
+== Swimming Cheep Cheeps ==
+* Two kinds: a slow one (green) and a faster one (red), drifting toward the left.
+* Many wander up and down a little as they go, but some swim straight.
+* Under water Mario cannot stomp anything, so a Cheep Cheep can only be defeated with fireballs or a Starman, for 200 points.
+
+== Leaping Cheep Cheeps ==
+* In some outdoor levels a stream of red Cheep Cheeps jumps up from below the screen in arcs, aimed around Mario.
+* These can be stomped (200 points) or hit with fireballs.
+* From 5-3 on, and in the [[Second quest]], one more can be in the air at a time.
+
+== See also ==
+* [[Cheep Cheep/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

@@ -1,0 +1,8 @@
+Technical details for the [[Flagpole]].
+
+* Area object index $23 (<code>AreaObj_Flagpole</code>) draws the pole (top $24, pole $25, base block $61) and puts the flag, id '''$30''', in slot 5.
+* Touching $24/$25 (<code>TouchClimbable</code>) starts the slide (<code>EngineState</code> 4). It requests the flagpole music, sets <code>ScrollLock</code>, removes cannon Bullet Bills (id $33), records <code>FlagpoleGrabY</code> ($070F) and picks <code>FlagpoleScoreBand</code> from <code>FlagpoleHeights</code> ($DE29: edges $18, $22, $50, $68, $90). The flag carries the score (<code>DrawFlagpoleFlag</code>), from <code>FlagpoleScoreDigits</code> / <code>FlagpoleScorePlaces</code>: 5000, 2000, 800, 400, 100.
+* Id $31 (<code>LevelEndSequence</code>) runs the end steps (<code>LevelEndStep</code>). <code>LevelEnd_CheckFireworks</code> sets <code>FireworksCount</code> to the timer's last digit if it is 1, 3 or 6, and $FF otherwise. <code>LevelEnd_TallyTimer</code> moves the timer into the score, 50 points per unit. Then the castle flag rises, and the fireworks follow.
+* Each firework is id $16, from the spawner <code>Spawn_Firework</code> (one every $20 frames), at <code>FireworkXOffsets</code>/<code>FireworkY</code> around the castle. It animates in three 8-frame steps (<code>Behaviour_Firework</code>) and adds 500 points at the end.
+
+[[Category:Super Mario Bros. technical]]

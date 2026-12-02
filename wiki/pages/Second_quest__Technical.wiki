@@ -1,0 +1,9 @@
+Technical details for the [[Second quest]].
+
+* <code>SecondQuestUnlocked</code> ($07FC) is set by pressing B after the world 8 ending (<code>Victory_NextWorld</code>, $8461). <code>SecondQuest</code> ($076A) is copied from it when a game starts, and both survive a continue.
+* With the second quest unlocked, B on the title screen steps <code>SelectedWorld</code> ($076B) through the worlds (<code>WorldSelectText</code> shows it).
+* <code>CreateEnemy</code> turns id $06 into $02 (comment at $C1FD), and <code>SpawnEnemyGroup</code> uses $02 for the Goomba groups.
+* <code>Setup_ShellWalker</code> uses <code>WalkerStartSpeeds</code> entry 1 ($F4, -0.75 pixels per frame) instead of $F8. <code>StompRecoveryTimes</code> gives $0B interval ticks instead of $10.
+* <code>HarderEnemies</code> is set throughout (see [[World/Technical]]).
+
+[[Category:Super Mario Bros. technical]]

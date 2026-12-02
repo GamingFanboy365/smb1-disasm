@@ -1,0 +1,25 @@
+Technical details for [[Lift|lifts]].
+
+{| class="wikitable"
+! Id !! Setup !! Behaviour
+|-
+| $24 || <code>Setup_BalanceLift</code> || <code>Lift_Balance</code>: linked pair; the partner's slot is kept in <code>EnemyState</code>
+|-
+| $25 || <code>Setup_LiftUpDown</code> || <code>Lift_UpDown</code>: swings between its start and a turning point $40 away
+|-
+| $26 / $27 || <code>Setup_LiftRising</code> / <code>Setup_LiftSinking</code> || <code>Lift_Vertical</code>: steady speed
+|-
+| $28 || <code>Setup_LiftSideways</code> || <code>Lift_LeftRight</code>: <code>UpdateSwingSpeed</code> with top speed $0E
+|-
+| $29 || <code>Setup_LiftDrop</code> || <code>Lift_Drop</code>: falls while stood on (gravity 2)
+|-
+| $2A || <code>Setup_LiftSideways</code> || <code>Lift_GoesRight</code>: moves right at $10 once stood on
+|-
+| $2B / $2C || <code>Setup_LiftPairUp</code> / <code>Setup_LiftPairDown</code> || <code>MoveLiftPair</code>: two lifts $80 apart, drawn by <code>DrawLiftPair</code>
+|}
+
+* <code>SetLiftSize</code>: bound box 6 (six tiles), or 5 (four tiles) in castles and with <code>HarderEnemies</code>. <code>DrawLift</code> follows the same rule.
+* <code>EnemyCounter</code> holds the slot the player stands on ($FF none). <code>LandOnLift</code> puts the player on a lift when falling onto its top within 6 pixels, and stops the player's rise when hitting its underside. <code>CarryPlayerWithLift</code> moves the player with sideways lifts (<code>LiftCarriedX</code>).
+* Balance lifts: a lift pulled up to Y $2D stops there, unless the player stands on its partner. Then <code>BreakBalanceLifts</code> awards score kind 6 (1000) at the player and both fall (gravity 3, limit $20), and the rope is erased with <code>RopeVramAddress</code>.
+
+[[Category:Super Mario Bros. technical]]

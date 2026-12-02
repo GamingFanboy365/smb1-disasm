@@ -1,0 +1,8 @@
+A '''Mushroom Retainer''' waits at the end of each castle in worlds 1 to 7. After Mario defeats the castle's [[Bowser|fake Bowser]] and walks to the end of the room, the retainer thanks him and tells him that the princess is in another castle. The next world then begins.
+
+The final castle, 8-4, holds [[Princess Toadstool]] instead.
+
+== See also ==
+* [[Mushroom Retainer/Technical]]
+
+[[Category:Super Mario Bros. characters]]

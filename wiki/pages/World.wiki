@@ -1,0 +1,82 @@
+''[[Super Mario Bros.]]'' has eight '''worlds''' of four levels each, 32 levels in all. The fourth level of every world is a [[Castle]].
+
+== Levels ==
+{| class="wikitable"
+! Level !! Kind !! Time !! Notes
+|-
+| 1-1 || outdoor || 400 || no Piranha Plants; hidden 1-up block
+|-
+| 1-2 || underground || 400 || starts with a walk into a pipe; [[Warp Zone]] to worlds 2-4
+|-
+| 1-3 || outdoor (tree platforms) || 300 ||
+|-
+| 1-4 || castle || 300 ||
+|-
+| 2-1 || outdoor || 400 ||
+|-
+| 2-2 || underwater || 400 || starts with a walk into a pipe
+|-
+| 2-3 || outdoor || 300 || leaping Cheep Cheeps
+|-
+| 2-4 || castle || 300 ||
+|-
+| 3-1 || outdoor || 400 || first Hammer Bros
+|-
+| 3-2 || outdoor || 300 ||
+|-
+| 3-3 || outdoor || 300 ||
+|-
+| 3-4 || castle || 300 ||
+|-
+| 4-1 || outdoor || 400 || [[Lakitu]]
+|-
+| 4-2 || underground || 400 || two Warp Zones (to world 5, and to worlds 6-8)
+|-
+| 4-3 || outdoor (mushroom platforms) || 300 ||
+|-
+| 4-4 || castle || 400 || maze
+|-
+| 5-1 || outdoor || 300 || cannons
+|-
+| 5-2 || outdoor || 400 || cannons
+|-
+| 5-3 || outdoor || 300 || 1-3's layout, harder
+|-
+| 5-4 || castle || 300 || 2-4's layout, harder
+|-
+| 6-1 || outdoor || 400 || Lakitu
+|-
+| 6-2 || outdoor || 400 ||
+|-
+| 6-3 || outdoor || 300 || Bullet Bills flying in
+|-
+| 6-4 || castle || 300 || 1-4's layout, harder
+|-
+| 7-1 || outdoor || 400 || cannons
+|-
+| 7-2 || underwater || 400 || 2-2's layout, harder
+|-
+| 7-3 || outdoor || 300 || 2-3's layout, harder
+|-
+| 7-4 || castle || 400 || maze
+|-
+| 8-1 || outdoor || 300 ||
+|-
+| 8-2 || outdoor || 400 || cannons, Lakitu
+|-
+| 8-3 || outdoor || 300 || cannons
+|-
+| 8-4 || castle || 400 || maze; the real [[Bowser]]
+|}
+"Time" is the starting value of the [[Time limit]]. All the time limits together add up to 11,200 units.
+
+== Repeated layouts ==
+Five levels reuse an earlier level's layout: 5-3 (1-3), 5-4 (2-4), 6-4 (1-4), 7-2 (2-2) and 7-3 (2-3). They are harder the second time. From 5-3 on, extra enemies marked for the harder game appear, lifts are shorter, enemies throw and fire more often, and Bowser's flames come faster. The same changes apply to every level in the [[Second quest]].
+
+== Bonus areas ==
+Many levels have extra areas reached through pipes or by climbing a [[Vine]]: underground coin rooms, sky areas and the Warp Zones.
+
+== See also ==
+* [[World/Technical]]
+
+[[Category:Super Mario Bros. levels]]

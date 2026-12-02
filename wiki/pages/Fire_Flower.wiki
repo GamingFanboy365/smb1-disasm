@@ -1,0 +1,14 @@
+The '''Fire Flower''' turns Super Mario into Fiery Mario, who can throw fireballs with B. It appears from the same blocks as the [[Magic Mushroom]] when Mario is already big.
+
+* It stays where it appears.
+* Touching it is worth 1000 points. If small Mario somehow touches one, it works like a mushroom.
+* The change is shown with a short flashing animation.
+
+== Fireballs ==
+Fiery Mario's fireballs bounce along the ground, up to two at a time, and burst on walls. They defeat most enemies for 200 points (100 for a [[Goomba]], 1000 for a [[Hammer Bro]]). They have no effect on [[Buzzy Beetle|Buzzy Beetles]], [[Bullet Bill|Bullet Bills]], [[Podoboo|Podoboos]] or [[Fire Bar|Fire Bars]]. [[Bowser]] takes five hits.
+
+== See also ==
+* [[Magic Mushroom/Technical]]
+* [[Mario/Technical]] for throwing
+
+[[Category:Super Mario Bros. items]]

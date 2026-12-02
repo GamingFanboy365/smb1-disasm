@@ -1,0 +1,22 @@
+Programming mistakes and oddities in ''[[Super Mario Bros.]]'' that show up in play.
+
+== Spiny eggs fall straight down ==
+[[Lakitu]]'s egg-throwing routine works out a sideways speed for each egg from Mario's speed and a random value. A setup step called just before the speed is stored wipes it out, so every egg drops straight down.
+
+== Shells pass through Hammer Bros ==
+A [[Hammer Bro]] marks part of its state during its throwing cycle in a way that makes the enemy-collision routine take it for a shell, and that routine leaves it alone. A kicked shell therefore often goes straight through a Hammer Bro. When it does hit, the Hammer Bro is worth only the shell's combo points instead of its usual 1000.
+
+== The springboard can take the power-up slot ==
+When all five normal enemy slots are busy, the [[Springboard]] is still created, in the slot reserved for power-ups, the flag and vines. It can then clash with whatever uses that slot.
+
+== The minus world ==
+In each [[Warp Zone]] the program chooses the destination from a table using the warp set and which pipe Mario enters. The set used for 4-2's single-pipe area has a blank tile in its left and right places. Entering a warp pipe with that set while not over the middle pipe gives a world number the game does not have: the "minus world".
+
+== Too many lives ==
+The life counter is a single byte. If it goes past 128 extra lives, the next lost life is read as having none left, and the game ends.
+
+== See also ==
+* [[Glitches/Technical]]
+* [[Unused content]]
+
+[[Category:Super Mario Bros.]]

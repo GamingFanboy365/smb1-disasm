@@ -1,0 +1,26 @@
+'''''Super Mario Bros.''''' is a side-scrolling platform game for the Family Computer and the Nintendo Entertainment System, released in 1985. The player guides [[Mario]] (and, in a two-player game, [[Luigi]]) through eight worlds of four levels each to rescue [[Princess Toadstool]] from [[Bowser]].
+
+== Gameplay ==
+Each level is a course that scrolls to the right; the screen never scrolls back. Mario runs and jumps over pits and enemies, hits [[Question Block|? blocks]] and [[Brick Block|bricks]] from below to find [[Coin|coins]] and power-ups, and finishes ordinary levels by jumping onto the [[Flagpole]]. The fourth level of every world is a [[Castle]] that ends on a bridge over lava, guarded by Bowser or one of his impostors.
+
+Mario starts small. A [[Magic Mushroom]] makes him Super Mario, a [[Fire Flower]] then lets him throw fireballs, and a [[Starman]] makes him invincible for a short while. Getting hit as Super or Fiery Mario turns him back into small Mario; getting hit while small, falling into a pit or running out of time loses a life.
+
+Some pipes lead to bonus rooms full of coins, vines climb to coin areas in the sky, and the [[Warp Zone|Warp Zones]] let the player skip whole worlds.
+
+== Worlds ==
+There are eight [[World|worlds]]. Most levels are outdoors; two are underground (1-2 and 4-2) and two are underwater (2-2 and 7-2), and every x-4 level is a castle. See [[World]] for the full list.
+
+After the game is beaten, a harder [[Second quest]] can be played.
+
+== Two players ==
+Mario and Luigi take turns: the turn passes whenever the current player loses a life. Both play exactly alike.
+
+== See also ==
+* [[Super Mario Bros./Technical]]
+* [[Scoring]]
+* [[Unused content]]
+* [[Glitches]]
+* [[Releases]]
+* [[History]]
+
+[[Category:Super Mario Bros.]]

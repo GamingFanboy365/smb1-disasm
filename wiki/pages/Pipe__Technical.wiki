@@ -1,0 +1,9 @@
+Technical details for [[Pipe|pipes]].
+
+* Vertical pipes are area object indexes 0 and 7 (<code>AreaObj_Pipe</code>, $98E5), from row type 7. With bit 3 of the length byte set the top uses metatiles $11/$10, which can be entered; otherwise $13/$12, which cannot. Both kinds add a [[Piranha Plant]] (see there).
+* <code>CheckPipeEntry</code> ($DEE8): with Down held and the player over $11 and $10, it starts a 48-frame entry (<code>PipeEntryTimer</code> $30, <code>EngineState</code> 3).
+* Side pipes: <code>AreaObj_SidePipe</code> (index $14) draws mouth $1C/$1F, body $1D/$20 and joint $1E/$21. Index $1F draws only a mouth, $6B over $6C, with the second palette, and each water area has one. Walking right on the ground into the lower half ($1F or $6C) enters the pipe (comment at $DDC6). The upper half ($1C, $6B) is skipped by the upper side probe so that the lower one decides.
+* L-pipes: index $22 (<code>AreaObj_LPipe</code>) is a side pipe at row 10 with a vertical top at row 7. Entrance areas have the player walk into it automatically (<code>EngineState</code> 7).
+* After a side pipe, <code>PipeEntryTimer</code> runs from <code>SidePipeTimers</code> before the area changes (<code>CountSidePipeTimer</code>).
+
+[[Category:Super Mario Bros. technical]]

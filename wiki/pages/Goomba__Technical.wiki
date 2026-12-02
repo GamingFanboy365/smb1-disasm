@@ -1,0 +1,8 @@
+Technical details for the [[Goomba]].
+
+* Enemy id '''$06'''. Setup <code>Setup_Goomba</code> ($C2F1): the walker starting speed $F8 (-0.5 pixels per frame), or $F4 in the second quest, and bound box kind 9. Behaviour <code>Behaviour_Walker</code> ($CA77), shared with the Koopas, Buzzy Beetle and Spiny.
+* When an enemy is created in the second quest, id $06 is changed to $02 ([[Buzzy Beetle]]) (comment at $C1FD). Group entries $37-$3A make two or three Goombas in a row, or Buzzy Beetles in the second quest.
+* A stomp puts it in state 4 like the shell enemies, but <code>Behaviour_Walker</code> removes a flattened Goomba instead of letting it get up ($CAEB). A flattened Goomba cannot be kicked, and fireballs pass over it.
+* <code>DefeatEnemy</code> ($D795) awards score kind 1 (100 points) for a Goomba, where most enemies get kind 2 (200).
+
+[[Category:Super Mario Bros. technical]]

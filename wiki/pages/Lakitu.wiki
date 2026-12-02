@@ -1,0 +1,18 @@
+'''Lakitu''' rides a cloud high above the ground, following Mario and dropping [[Spiny|Spiny]] eggs on him.
+
+== Behaviour ==
+* Hovers near the top of the screen and adjusts its speed to stay close to Mario.
+* Throws Spiny eggs, which hatch into Spinies when they land. It only throws while Mario is low enough on the screen.
+* After Lakitu is defeated, a new one arrives a little later (about 15 seconds).
+* At certain points in a level Lakitu gives up: it stops throwing and drifts away.
+
+== Defeating it ==
+* A stomp is worth 800 points.
+* A fireball or Starman is worth 200 points. Shells never hit it.
+
+Lakitu appears in 4-1, 6-1 and 8-2.
+
+== See also ==
+* [[Lakitu/Technical]]
+
+[[Category:Super Mario Bros. enemies]]

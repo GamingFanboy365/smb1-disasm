@@ -1,0 +1,13 @@
+Technical details for the power-ups: [[Magic Mushroom]], [[Fire Flower]], [[Starman]] and [[1-up Mushroom]].
+
+* All are enemy id '''$2E''' in slot 5 (<code>SpawnPowerUpItem</code>, $BC49), starting 8 pixels above the block. <code>PowerUpKind</code> ($39): 0 mushroom, 1 flower, 2 star, 3 extra life.
+* Which one a block gives depends on the block. A power-up block asks for kind 0, and <code>Setup_PowerUp</code> then turns it into a flower for a Super or Fiery player (kind = power state, 2 shifted to 1). Star and extra-life blocks give kinds 2 and 3 directly (<code>ReleaseStar</code>, <code>ReleaseOneUp</code>).
+* Rising: 1 pixel every 4 frames, drawn behind the background (<code>PowerUpPriority</code> $20). After 17 steps it gets X speed $10 (1 pixel per frame) toward the right.
+* Movement after that: mushroom and 1-up use <code>Behaviour_Walker</code> with floor collision. The star uses <code>Behaviour_Paratroopa0E</code> and <code>HopOnLanding</code>, bouncing at speed -3. The flower does not move.
+* <code>CollectPowerUp</code> ($D800): erase, score kind 6 (1000) and the power-up sound, then:
+** star: <code>StarTimer</code> 35 interval ticks (715-735 frames, about 12 s), star music (area music request $40)
+** mushroom/flower: small becomes super (<code>EngineState</code> 9, growing) and super becomes fire (<code>EngineState</code> $0C, flashing). Fire stays fire.
+** 1-up: the score popup is set to kind $0B, which adds a life.
+* Hidden 1-up block: area object index $19 (<code>AreaObj_HiddenOneUpBlock</code>) places its block only while <code>HiddenOneUpFlag</code> ($075D) is set, and clears the flag. The flag is set at the start of a game (for both players) and when <code>CoinTally</code> reaches <code>HiddenOneUpCoinTargets</code>[world] on leaving a third level.
+
+[[Category:Super Mario Bros. technical]]

@@ -1,0 +1,10 @@
+Technical details for [[Warp Zone|Warp Zones]].
+
+* Area object index $27 (<code>AreaObj_WarpZone</code>, $96F2) sets <code>WarpZoneSet</code> ($06D6): 4 in world 1, 5 in a ground area of a later world, 6 otherwise. It writes the matching banner text, removes Piranha Plants (id $0D), and toggles <code>ScrollLock</code>.
+* Retail uses it in three areas: 1-2's underground area (set 4), a ground-type bonus area of 4-2 (set 5) and 4-2's underground area (set 6).
+* <code>CheckPipeEntry</code> picks the destination when a pipe is entered with <code>WarpZoneSet</code> nonzero. The row is (<code>WarpZoneSet</code> AND 3) x 4. The column comes from <code>PlayerX</code>: below $60, below $A0, or further right. The table <code>WarpZoneNumbers</code> ($87F2) holds the world numbers 4 3 2 / $24 5 $24 / 8 7 6, where $24 is the blank text tile.
+* The warp sets <code>WorldNumber</code>, area and level 0, stops the music and increments <code>HiddenOneUpFlag</code>.
+* The single-pipe row for set 5 has the blank tile $24 in its left and right columns. A warp through either of those would set <code>WorldNumber</code> to $23. See [[Glitches]].
+* Enemy id $34 (<code>Behaviour_WarpTrigger</code>), placed in 1-2 and 4-2, clears <code>ScrollLock</code>, increments <code>WarpZoneSet</code> and erases itself when <code>PlayerY</code> AND <code>PlayerYHigh</code> is 0.
+
+[[Category:Super Mario Bros. technical]]

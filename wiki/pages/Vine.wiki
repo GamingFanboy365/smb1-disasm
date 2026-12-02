@@ -1,0 +1,9 @@
+A '''Vine''' grows out of certain bricks when they are hit. Mario can climb it with Up and Down, and step from side to side around it.
+
+* Climbing to the top of the screen takes Mario to a bonus area in the sky.
+* When Mario arrives in an area by vine, he climbs up into it from the bottom of the screen.
+
+== See also ==
+* [[Vine/Technical]]
+
+[[Category:Super Mario Bros. objects]]

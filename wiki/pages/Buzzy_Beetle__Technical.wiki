@@ -1,0 +1,7 @@
+Technical details for the [[Buzzy Beetle]].
+
+* Enemy id '''$02'''. Setup <code>Setup_ShellWalker</code> (speed $F8, or $F4 in the second quest), behaviour <code>Behaviour_Walker</code>, the same as the Koopas.
+* <code>FireballHitEnemy</code> ($D73E) does nothing for id $02, so a fireball only bursts on it.
+* In the second quest <code>CreateEnemy</code> turns every Goomba (id $06) into id $02, and group entries $37-$3A create Buzzy Beetles.
+
+[[Category:Super Mario Bros. technical]]

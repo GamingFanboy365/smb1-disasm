@@ -1,0 +1,31 @@
+'''Mario''' is the hero of ''[[Super Mario Bros.]]'' and the character controlled by the first player. In a two-player game the second player controls [[Luigi]], who plays exactly the same way.
+
+== Forms ==
+{| class="wikitable"
+! Form !! How !! What changes
+|-
+| Small Mario || start of every life || one hit loses a life; cannot break bricks
+|-
+| Super Mario || [[Magic Mushroom]] || twice as tall, breaks bricks, can crouch
+|-
+| Fiery Mario || [[Fire Flower]] while Super || throws fireballs with B
+|}
+Any hit while Super or Fiery turns Mario straight back into small Mario, followed by a short spell (a little under three seconds) during which he blinks and cannot be hurt. A [[Starman]] makes him invincible for about twelve seconds whatever his form.
+
+== Moving ==
+* Walking tops out at 1.5 pixels per frame and running (holding B) at 2.5. The running speed lingers for a moment after B is released.
+* The faster Mario is moving when he jumps, the higher and further he goes. Holding A keeps the jump rising; letting go early cuts it short.
+* Pressing against the direction he is sliding turns him around on the spot when he is slow enough.
+* Underwater, A makes him swim upward in strokes, and his top speed is 1 pixel per frame.
+* He can climb [[Vine|vines]], and holding Down on certain pipes takes him inside.
+
+== Fireballs ==
+Fiery Mario throws a fireball with each new press of B, up to two on screen at once. They bounce along the ground and burst when they hit a wall or an enemy. He cannot throw while crouching or climbing.
+
+== Losing a life ==
+Mario loses a life when he is hit while small, falls off the bottom of the screen, or the [[Time limit]] runs out. He then starts the level again from the beginning, or from a hidden halfway point if he had got far enough. A game starts with three lives; more come from 100 [[Coin|coins]], [[1-up Mushroom|1-up Mushrooms]] and long chains of stomps or shell hits (see [[Scoring]]).
+
+== See also ==
+* [[Mario/Technical]]
+
+[[Category:Super Mario Bros. characters]]

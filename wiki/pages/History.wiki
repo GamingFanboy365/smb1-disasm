@@ -1,0 +1,14 @@
+''This page gives release and credit information from Nintendo's public record. Unlike the rest of these articles, it cannot be checked against the program.''
+
+''[[Super Mario Bros.]]'' was developed by Nintendo and first released for the Family Computer in Japan on 13 September 1985. The Nintendo Entertainment System version followed in North America on 18 October 1985 and in Europe on 15 May 1987. A Famicom Disk System version came out in Japan on 21 February 1986.
+
+== Credits ==
+* Director and designer: Shigeru Miyamoto
+* Designer: Takashi Tezuka
+* Music and sound: Koji Kondo
+* Programming: Toshihiko Nakago and Kazuaki Morita, of the outside studio SRD
+
+== On cartridge ==
+The game is an NROM board: 32 KiB of program and 8 KiB of graphics, with no extra memory or bank switching. In North America it was later sold on combination cartridges with ''Duck Hunt'', and with ''Duck Hunt'' and ''World Class Track Meet'', which were packed with NES consoles. Those cartridges contain the same game program (see [[Releases]]).
+
+[[Category:Super Mario Bros.]]

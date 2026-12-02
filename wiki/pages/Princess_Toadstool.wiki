@@ -1,0 +1,8 @@
+'''Princess Toadstool''' is the princess Mario sets out to rescue. She waits at the end of the final castle, World 8-4. When Mario reaches her after defeating [[Bowser]], she thanks him, the ending tune plays, and the game offers a new, harder quest (see [[Second quest]]).
+
+In worlds 1 to 7 the castle instead holds a [[Mushroom Retainer]].
+
+== See also ==
+* [[Mushroom Retainer/Technical]] (both use the same object)
+
+[[Category:Super Mario Bros. characters]]

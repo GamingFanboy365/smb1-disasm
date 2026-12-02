@@ -1,0 +1,12 @@
+A '''Fire Bar''' is a line of fireballs that spins around a block in the castles.
+
+* Short bars have six fireballs; the long bar has twelve.
+* They turn at one of two speeds, in either direction.
+* Touching any fireball of the bar hurts Mario. It cannot be destroyed, but a Starman makes Mario immune to it.
+
+Fire Bars appear in every castle. The fast bar and the long bar are only used in 5-4, where they are added to the layout 5-4 shares with 2-4.
+
+== See also ==
+* [[Fire Bar/Technical]]
+
+[[Category:Super Mario Bros. obstacles]]

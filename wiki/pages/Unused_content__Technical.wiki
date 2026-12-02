@@ -1,0 +1,33 @@
+Technical notes for [[Unused content]].
+
+{| class="wikitable"
+! Item !! Where !! Detail
+|-
+| id $04 || <code>RunEnemySetup</code> entry 4 = <code>EnemySetupNone</code>; behaviour <code>Behaviour_Walker</code> || <code>EnemyGfxOffset</code> $0C, palette 1 (as id $00)
+|-
+| id $09 || setup <code>EnemySetupNone</code>, behaviour <code>NoBehaviour</code> || gfx $18, palette 1 (as id $0E); the stomp path at $D9B3 sets id AND 1 = $01
+|-
+| id $13 || setup <code>EnemySetupNone</code> || gfx $FF, attributes $FF
+|-
+| ids $19, $1A || no setup, no behaviour || gfx $F6 / $FC, palette 2
+|-
+| id $1E || <code>FireBarSpinSpeed</code>/<code>FireBarSpinDirection</code> entry 3: $38, $10 || not in any enemy list
+|-
+| ids $20-$22 || <code>Behaviour_FireBar</code>; setup none || no table entries
+|-
+| groups $3D, $3E || <code>SpawnEnemyGroup</code>: bit 0 = three, bit 1 = high (Y $70) || only $37-$3C are placed
+|-
+| area object $15 || <code>AreaObj_Unused15</code> ($9994) || $6D from row 2, length + 1 rows; climbable through <code>TouchClimbable</code>
+|-
+| area object $28 || <code>AreaObj_ScrollStop</code> || same handler as $29
+|-
+| timer setting 3 || <code>AreaTimerSetting</code> || 200
+|-
+| <code>HiddenOneUpCoinTargets</code>[7] || $B2C9 || $63 (99)
+|-
+| <code>BlockRedrawCount</code> || $03F0 || written by <code>RedrawBlock</code>, never read
+|-
+| <code>Unused06C9</code> || $06C9 || set to $FF in <code>Task_StartArea</code>, never read
+|}
+
+[[Category:Super Mario Bros. technical]]

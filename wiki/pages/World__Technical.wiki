@@ -1,0 +1,36 @@
+Technical details for [[World|worlds and levels]].
+
+== Area pointers ==
+<code>WorldAreaOffsets</code> ($9CB4) gives each world's first entry in <code>AreaPointers</code> ($9CBC). An area pointer has the area type in bits 6-5 (0 water, 1 ground, 2 underground, 3 castle) and the index within that type in bits 4-0. Bit 7 is set on some entries. <code>GetAreaPointer</code> uses <code>WorldAreaOffsets</code>[world] + <code>AreaNumber</code>. Entrance scenes are areas of their own (ground area 9), so <code>AreaNumber</code> runs one ahead of <code>LevelNumber</code> in levels that have one.
+
+{| class="wikitable"
+! World !! Areas (type + index)
+|-
+| 1 || G05, G09, U00, G06, C00
+|-
+| 2 || G08, G09, W01, G07, C02
+|-
+| 3 || G04, G15, G00, C03
+|-
+| 4 || G02, G09, U01, G0C, C01
+|-
+| 5 || G0A, G11, G06, C02
+|-
+| 6 || G0E, G03, G0D, C00
+|-
+| 7 || G13, G09, W01, G07, C04
+|-
+| 8 || G10, G12, G01, C05
+|}
+The shared entries are the repeated layouts: G06 (1-3, 5-3), C02 (2-4, 5-4), C00 (1-4, 6-4), W01 (2-2, 7-2) and G07 (2-3, 7-3).
+
+== Headers ==
+Two header bytes per area: byte 1 bits 7-6 set the timer (<code>AreaTimerSetting</code>: 1 = 400, 2 = 300, 3 = 200, 0 = leave the timer alone), bits 5-3 the start position and bits 2-0 the background. Byte 2 bits 7-6 set the style (0 tree platforms, 1 mushroom platforms, 2 cannons, 3 alternate terrain). Bits 5-4 pick the scenery and bits 3-0 the terrain pattern. No area uses timer setting 3; entrance scenes and some bonus areas use 0.
+
+== Harder enemies ==
+<code>HarderEnemies</code> ($06CC) is set from world 5 level 3 on, and throughout the second quest. Enemy entries with bit 6 set are only created while it is set (comment at $C1F1). It also shortens lifts, raises cannon fire rates and makes Hammer Bros, Bloopers, leaping Cheep Cheeps and Bowser's flames more active.
+
+== Mazes ==
+With <code>LoopCommand</code> set (row-13 object $4B), <code>CheckMazeLoop</code> ($C0CC) checks at certain pages in worlds 4, 7 and 8. The player must be on the ground at the right height; otherwise the level moves back four pages. World 7 counts three checkpoints and loops unless all were passed.
+
+[[Category:Super Mario Bros. technical]]
