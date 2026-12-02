@@ -124,3 +124,25 @@ note  9282 the seven bytes of per-player state and the current player (carry
 note  9282 clear). Carry set when there is no one to switch to.
 label 9248 EndOfTurn             ; stop the music; switch player, or save ContinueWorld
 comment BC3C first of the six digits just queued (VramBuf1 - 6 + length): a leading 0 becomes a blank
+
+label 8A39 BlockTileGroups       ; four tiles per group: top row, then bottom row
+array 8A39 8A4C
+label 8A6B QueueBlankBlock       ; group 3: the block's cell goes blank while it is bumped
+label 8A6D QueueBlockForMetatile ; A = metatile; bricks, other bricks, used block or blank
+label 8ACD WriteBlockTiles       ; X = group * 4; nametable address in Temp5/Temp4
+label 8A8F CommitBlockTiles      ; VramBuf1Len grows by the 10 bytes just written
+comment D037 group 3: blank tiles where the bridge piece was
+
+label 8F11 PrintOneNumber        ; A low nibble: 0 top score, 1/2 player scores, 3/4 player coins, 5 timer
+label 8EF4 NumberPlacement       ; per number: nametable low byte, digit count
+array 8EF4 8EFF
+label 8F00 NumberDigitEnds       ; per number: offset from TopScore just past its last digit
+label 07ED Player1CoinDigits     ; 2 decimal digits
+label 07F3 Player2CoinDigits
+label 92AA SetUnused06C9
+label 92AF ReturnOnly            ; a bare RTS, called from Task_StartArea
+label 06C9 Unused06C9            ; $FF at every area start; no direct read in the code
+label 8FCF Task_InitTitle        ; title task 0: clear RAM, idle timer, area pointer, then Task_InitArea
+label 8FE4 Task_InitArea         ; in-game task 0: clear RAM and timers, start page and column state
+label 9061 Task_TitleLives       ; title task 2: small player, 2 lives each, then Task_StartArea
+label 9071 Task_StartArea        ; in-game task 2: buffers, music, OAM offsets, sprite 0 split
