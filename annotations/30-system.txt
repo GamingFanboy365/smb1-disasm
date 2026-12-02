@@ -146,3 +146,14 @@ label 8FCF Task_InitTitle        ; title task 0: clear RAM, idle timer, area poi
 label 8FE4 Task_InitArea         ; in-game task 0: clear RAM and timers, start page and column state
 label 9061 Task_TitleLives       ; title task 2: small player, 2 lives each, then Task_StartArea
 label 9071 Task_StartArea        ; in-game task 2: buffers, music, OAM offsets, sprite 0 split
+
+label 8745 NextScreenTask        ; ScreenTask + 1
+label 874E NextGameModeTask      ; GameModeTask + 1
+label 863F StoreVramBuf1Len
+label 864C SelectBufferNextTask  ; A = VramBufferSelect, then NextScreenTask
+label 85C5 SelectBufferXNextTask ; X = VramBufferSelect, then NextScreenTask
+label 86C7 ShowTextScreen        ; WriteGameText, StartScreenTimer, rendering on
+label 9224 GameOver_Init         ; game over task 0: the game over tune, rendering off
+label 9237 GameOver_Wait         ; game over task 2: Start or the screen timer ends the turn
+label 9264 StartPlayerTurn       ; area pointer, small player, back to in-game mode
+label AF67 LatchButtons          ; remember A/B for edge detection; left/right cleared

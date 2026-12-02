@@ -265,3 +265,11 @@ label 9BDF BlockBufferHi
 note  9BE1 The block buffer holds two screens of collision metatiles: 13 rows
 note  9BE1 of 16 bytes each ($D0 bytes), the first row being screen Y $20.
 note  9BE1 $0500-$05CF is for even pages, $05D0-$069F for odd pages.
+label 0735 FillRunCount          ; rows left for FillMetatileRun
+label 956E SkipAreaObject        ; NextAreaObject, then count this column
+label 9571 CountObjectColumn     ; ObjectColumnsLeft - 1 unless already negative
+label 97B0 PlaceMetatileAtRow    ; one metatile A at row Temp7
+label 9A20 PlaceOneMetatile      ; one metatile A at row X
+label 9A44 BeginSingleBlock      ; metatile on the stack: BeginObject, then PlacePulledMetatile
+label 9A48 PlacePulledMetatile   ; one metatile, pulled from the stack, at row Temp7
+label 9B2C PlaceContentBlock     ; metatile from ContentBlockMetatiles, one per column

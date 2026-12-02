@@ -208,3 +208,22 @@ label 0388 FireBarSpeed          ; per slot; MoveLift adds it to the angle kept 
 note  CD3C The angle has 32 steps. Short bars (ids below $1F) draw 6 balls, long
 note  CD3C ones 12; from the seventh ball on, a long bar borrows the sprites of the
 note  CD3C slot in BowserPartSlot. Long bars skip angles 8 and $18.
+
+label BF77 FlyY                  ; gravity 3, upward pull 6, limit 2; Y = 0 down only, 1 with the pull
+label BF70 FlyYDown
+label BF75 FlyYUp
+label BF94 MoveEnemyYGravity3    ; Y = limit
+label BFD1 MoveObjectYThenRestore ; MoveObjectY, X = ObjectSlot again
+label C216 CheckVineSpawn
+label C25B SkipEnemyEntry3       ; a 3-byte enemy data entry
+label C25E SkipEnemyEntry        ; a 2-byte one; the page advance is cleared
+label C319 StoreWalkerSpeed
+label C35A SetBox3FacingLeft     ; bound box 3, EnemyMoveDir 2
+label C35C SetBoxFacingLeft      ; A = bound box kind
+label C7D9 SetBoundBox3
+label C7DB StoreBoundBoxKind
+label C828 StopLiftThenSize
+label C860 ShiftLiftPair         ; 12 pixels right, bound box 4
+label C882 RunActiveEnemy        ; by id: specials from $15 on, the rest RunStandardEnemy
+label C8E0 RunStandardEnemy      ; draw, box, floor, enemy and player collisions, behaviour
+label C934 NoBehaviour

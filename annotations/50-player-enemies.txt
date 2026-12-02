@@ -538,3 +538,27 @@ label BB51 PopCoinAboveBlock     ; coin out of the cell above a bumped block; co
 label BE1F CollectCoinOnBlock    ; a coin ($C2) sitting on a bumped block is removed and popped
 label 03EA BumpCellPage          ; page of the bumped block, for the popped coin
 label BC36 PrintNumbersBlanked   ; PrintNumbers, with a leading 0 drawn as a blank
+label F165 RelativePosAtOffset    ; object X + A into relative position set Y
+
+# Block contents (by IsContentBlock's index)
+label BDD2 ReleaseMushroomOrFlower ; PowerUpKind 0; Setup_PowerUp gives a flower to a big player
+label BDD5 ReleaseStar
+label BDD8 ReleaseOneUp
+label BDDF ReleaseVine
+label BB38 ReleaseCoin           ; a coin out of the block, counted at once
+label BC49 SpawnPowerUpItem      ; id $2E in slot 5, 8 pixels above the block
+label BD7B NextBumpSlot          ; BlockBumpSlot alternates between 0 and 1
+label BB6C LaunchCoin            ; Y speed -5, coin sound, CollectCoin
+label BBF4 NextMiscObject
+label BB28 UpdateHammer          ; collision, position, box and drawing
+label BCD8 DrawAndTouchPowerUp
+
+# Player movement tails
+label B3AC AirSteer              ; acceleration only while left/right is held
+label B51C ChooseSpeedLimits     ; walking, running or water limits for the state and buttons
+label B55E SetSpeedLimits        ; Y = limit set: max speeds, then acceleration
+label B5C5 SetAnimSpeed
+label B620 StoreSpeedAbs
+label BA2D NextCannonSlot
+label BA1A UpdateCannonBullet    ; id $33 in this slot: erase off screen, else move and draw
+label B8AC DrawFlagOnPole
