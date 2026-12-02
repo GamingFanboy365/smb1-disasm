@@ -309,3 +309,10 @@ note  9636 entrance), CatchUpPage holds that page while the first screen is
 note  9636 built. Objects on earlier pages are skipped, except scenery changes
 note  9636 (row $0E), which still run so the scenery and terrain are right. It
 note  9636 is cleared when the objects reach the current page.
+
+note  AD79 The underground coin rooms: one area with a room at several pages.
+note  AD79 The area-change entries in EnemyData_Underground2 send the player back
+note  AD79 to a different level per world, so 1-1, 2-1 and 7-1 can share the
+note  AD79 room at page 0.
+note  A68E 1-1's area. Page 11 on is also where the exit pipes of 1-2, 2-2, 4-2
+note  A68E and 7-2 lead: their levels end on this stretch and its flagpole.
