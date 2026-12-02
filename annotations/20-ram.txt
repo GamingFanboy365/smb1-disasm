@@ -188,3 +188,34 @@ array 07A7 07AD
 array 07D7 07F4
 array 0134 0139
 array 04AC 04CF
+
+# Object arrays share one layout: 0 player, 1-6 enemies, +7 fireballs (2),
+# +9 block objects (bumps, vine), +$0D misc objects (hammers and the like).
+label 008D FireballX
+label 0074 FireballPage
+label 00D5 FireballY
+label 00BC FireballYHigh
+label 008F BlockObjX
+label 0076 BlockObjPage
+label 00D7 BlockObjY
+label 00BE BlockObjYHigh
+label 0093 MiscX
+label 007A MiscPage
+label 00DB MiscY
+label 00C2 MiscYHigh
+array 0087 008C
+array 006E 0073
+array 00CF 00D4
+array 000F 0014
+array 0016 001B
+array 001E 0023
+array 07F8 07FA
+
+label 0759 TimeUpFlag          ; set when the timer ran out (TIME UP screen)
+label 0398 VineState
+label 0399 VineHeight
+label 06DE PipeEntryTimer      ; 48 frames from CheckPipeEntry
+label 06EC BlockObjOamOffset
+label 06F3 MiscOamOffset
+label 072D ObjectDataOffset    ; per area object slot: offset of its 2 bytes
+label 0034 VictoryWalkPage     ; page to walk to after the castle
