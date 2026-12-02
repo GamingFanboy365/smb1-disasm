@@ -449,3 +449,33 @@ label 039D VineStartY            ; sprites more than $63 above it are hidden
 label E54B DrawFlagpoleFlag      ; the flag, and the score beside it once grabbed
 label 070F FlagpoleGrabY         ; PlayerY at the grab; nonzero: draw the score
 label E5B3 HideSixSprites
+
+# Object drawing
+label E5C8 DrawLift              ; six $5B tiles ($75 with AltTerrainFlag); four in castles and with HarderEnemies
+label ED66 DrawLiftPair          ; ids $2B/$2C: three tiles at EnemyY and three $80 lower
+label E686 DrawBlockCoin         ; spinning coin out of a block, then its points rising
+label EC53 DrawBrickPieces       ; tile $84 (or $75 while EngineState is 5)
+label EBC1 HideEnemyColumnAt     ; A = OAM offset within the enemy's sprites
+label EC46 HideLeftColumnIfBit3
+label EC4A HideLeftColumn        ; sprites 0 and 2 of the group at Y
+label ECED SetSpinningFireTile   ; tile $64/$65, changes every 4 frames; flipped every 8
+label ED09 DrawFireballBurst     ; three burst frames, then the fireball is free again
+label ED17 DrawBurst             ; A = frame; four mirrored sprites at FireballRel (also fireworks)
+label ED06 BurstTiles
+label EDE1 DrawAirBubble         ; only while the player is in the visible rows
+
+# Player drawing
+label EE07 PlayerGfxOffsets      ; per pose; AdjustGfxForSmall moves 8 entries on
+label EF34 DrawPlayerPose        ; PickPlayerAnimation, then draw
+label EFDC DrawTileRows          ; X = PlayerTiles index, Temp7 rows of two
+label F062 AnimGfxOffset         ; PlayerAnimFrame * 8 + PlayerGfxOffsets[Y]
+label F06F AdvanceAnimFrame      ; Temp0 = frames in the cycle, one step per PlayerAnimSpeed
+label F0B0 SizeChangeGfx         ; growing/shrinking: 10 steps, one every 4 frames
+label F09C SizeChangeFrames      ; 10 steps for a big player, then 10 for a small one
+label F0E9 MirrorPlayerRows      ; dying and a few poses: right tile = left tile flipped
+label 070B SizeChanging          ; nonzero while the grow/shrink animation runs
+label 070D PlayerAnimFrame
+label 0781 PlayerAnimTimer       ; frames left in the current animation frame
+label 0711 FireThrowPose         ; PlayerAnimSpeed at a throw: show the throwing pose
+label 0782 JumpTimer             ; $20 at each jump or swim stroke
+label 0755 PlayerScreenX         ; PlayerRelX kept for the scroll code
