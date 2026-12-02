@@ -180,7 +180,7 @@ label 078A EnemyFrameTimer     ; per slot, part of FrameTimers
 label 07BD Square2SfxTimer
 
 # Ranges written as Name+n
-array 0200 02FF
+array 0200 02FA
 array 0301 033F
 array 0341 037F
 array 06A1 06AD

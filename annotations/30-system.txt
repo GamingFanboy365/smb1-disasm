@@ -123,3 +123,4 @@ note  9282 In a two-player game, if the other player still has lives, swaps
 note  9282 the seven bytes of per-player state and the current player (carry
 note  9282 clear). Carry set when there is no one to switch to.
 label 9248 EndOfTurn             ; stop the music; switch player, or save ContinueWorld
+comment BC3C first of the six digits just queued (VramBuf1 - 6 + length): a leading 0 becomes a blank

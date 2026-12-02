@@ -341,3 +341,27 @@ note  E87D Bill's and sits behind the background while EnemyFrameTimer runs (com
 note  E87D out of the cannon); a falling Podoboo is flipped vertically; a Piranha
 note  E87D Plant waiting in its pipe isn't drawn; the springboard frame comes from
 note  E87D OnSpringboard.
+
+label 81C6 ShuffleOamOffsets     ; NMI: offsets from $28 up move by a step cycling through 3 values
+label 830E SetStartWorld         ; WorldNumber (and the other player's copy) = A, area 0
+label 8325 WritePlayerSelectCursor
+label 8A4D RedrawEmptyBlock
+label 8A97 QueueBlockTiles       ; A = tile group; four tiles into VramBuf2
+label 8F06 PrintNumbers          ; status bar digits into VramBuf1
+label 90ED SetAreaMusic
+label 9589 NextAreaObject
+label 9716 RemoveEnemiesWithId   ; A = id; every slot holding it is freed
+label B038 SetScreenRightEdge    ; right = left + $FF
+label B1DD LeaveByVine           ; AreaTransition 2, then LeaveArea
+label B213 LeaveArea             ; screen off; rebuild from the first task
+label B200 MovePlayerDownBy      ; PlayerY += A
+label B21F SidePipeWalk
+label B273 ResumePlay            ; end of an animation: EngineState 8
+label B288 SetPlayerPaletteBits
+label B29A ClearPlayerPaletteBits
+label B624 PlayerFireballs       ; fire power and a new B press: throw
+label B689 UpdateFireball
+label BB96 UpdateMiscObjects
+label BBFE CollectCoin           ; score, Coins, and an extra life at 100
+label BC30 UpdateScoreDisplay
+label BE41 SpawnBrickPieces      ; four shards with outward and upward speeds
