@@ -232,3 +232,15 @@ label 0109 DrawFlipY
 label 03C5 EnemySpriteAttr     ; per slot
 label 072B AreaPageAdvanced    ; page bit already applied for this area object
 label 0729 SkippedAreaObject   ; an object behind the current page was passed over
+label 00A6 FireballYSpeed      ; object layout: player YSpeed $9F + 7
+label 00A8 BlockObjYSpeed
+label 00AC MiscYSpeed
+label 0064 MiscXSpeed          ; PlayerXSpeed $57 + $0D
+array 00E7 00EA
+label 0758 VineEntryFlag       ; entered by vine: start the area climbing
+label 07BF NoiseSfxTimer
+label 010D FlagpoleScoreY      ; the rising flagpole score
+label 046A CannonWhirlpoolNext ; next free entry in the cannon/whirlpool list
+label 03CA PowerUpPriority     ; $20 (behind the background) while it rises out of its block
+label 06CF BowserPartSlot      ; slot of Bowser's second half
+label 0713 FlagpoleSfx         ; slide sound held until the flag moves
