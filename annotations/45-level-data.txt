@@ -172,7 +172,11 @@ label 974C AreaObj_TreePlatform  ; style 0: top $16-$18 over trunk $4C
 label 9778 AreaObj_MushroomPlatform ; style 1: top $19-$1B
 label 9A69 AreaObj_Cannon        ; style 2: head $64, base $65; adds a cannon entry
 label 9A3E AreaObj_BlockRow      ; index 3
-label 9B41 AreaObj_Whirlpool     ; index 8: water areas only
+label 9B41 AreaObj_HoleOrWhirlpool ; index 8: empties rows 8-12 (a pit); in water also a whirlpool
+note  9B41 Clears rows 8 down for the object's length with WhirlpoolMetatiles
+note  9B41 (0 outside water, so a pit in the ground). In water areas it draws
+note  9B41 $87 instead and adds a whirlpool entry: X 16 pixels left of the
+note  9B41 object, width (length + 2) x 16, in the cannon/whirlpool list.
 label 97BA AreaObj_PulleyTop     ; index 9: wheel ends $42/$43 and line $41 on row 0
 label 97B7 PulleyTopMetatiles
 label 9806 AreaObj_Castle        ; index $12, columns from CastleMetatiles

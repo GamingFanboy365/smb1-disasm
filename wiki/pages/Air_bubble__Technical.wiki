@@ -1,0 +1,8 @@
+Technical details for [[Air bubble|air bubbles]].
+
+* Objects 22-24 (<code>BubbleX</code> $9C, <code>BubbleY</code> $E4, ...), updated only in water areas (three slots, X = 2 down to 0).
+* <code>SpawnAirBubble</code> ($B70B) places a bubble at the player's mouth: X + 0 or 8 by <code>PlayerFacing</code>, Y + 8. It then sets <code>BubbleTimer</code> ($0792) to $40 or $20 frames (<code>BubbleDelays</code>) before the next one.
+* <code>MoveAirBubble</code> ($B6F9) raises it by <code>BubbleRiseSpeeds</code> ($FF or $50 in 1/256 pixels per frame, picked at random) and removes it (Y $F8) above Y $20.
+* <code>DrawAirBubble</code> draws it with tile $74 only while the player is in the visible rows.
+
+[[Category:Super Mario Bros. technical]]

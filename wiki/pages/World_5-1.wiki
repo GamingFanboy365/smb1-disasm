@@ -1,0 +1,24 @@
+'''World 5-1''' is the first level of world 5 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 300. It has [[Bullet Bill|cannons]].
+
+== Enemies ==
+
+* [[Koopa Troopa|6 green Koopa Troopas]]
+* [[Goomba|21 Goombas]]
+* [[Koopa Paratroopa|4 green Koopa Paratroopas (hopping)]]
+
+== Features ==
+* the hidden 1-up block (see [[1-up Mushroom]])
+* bricks with a [[Starman]]: 1
+* [[Pipe|pipes]] that can be entered: 1
+* other vertical pipes: 3
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 5-1/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

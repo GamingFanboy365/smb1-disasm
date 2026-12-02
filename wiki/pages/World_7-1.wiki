@@ -1,0 +1,28 @@
+'''World 7-1''' is the first level of world 7 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 400. It has [[Bullet Bill|cannons]].
+
+== Enemies ==
+
+* [[Koopa Troopa|1 green Koopa Troopa]]
+* [[Buzzy Beetle|1 Buzzy Beetle]]
+* [[Hammer Bro|4 Hammer Bros]]
+* [[Koopa Paratroopa|4 green Koopa Paratroopas (hopping)]]
+
+== Features ==
+* rows of ? blocks: 1
+* the hidden 1-up block (see [[1-up Mushroom]])
+* bricks with a power-up: 2
+* multi-coin bricks: 1
+* [[Pipe|pipes]] that can be entered: 1
+* other vertical pipes: 4
+* [[Springboard|springboards]]: 1
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 7-1/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

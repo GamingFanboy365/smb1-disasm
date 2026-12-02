@@ -1,0 +1,24 @@
+'''World 5-3''' is the third level of world 5 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 300. It uses the same layout as [[World 1-3]], with the extra enemies and other changes of the harder game. Its platforms are treetops.
+
+== Enemies ==
+
+* [[Koopa Troopa|3 red Koopa Troopas]]
+* [[Goomba|3 Goombas]]
+* [[Koopa Paratroopa|2 red Koopa Paratroopas]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* a stream of [[Bullet Bill|Bullet Bills]]
+* the [[Flagpole]] at the end
+* up-and-down lift: 1
+* side-to-side lifts: 3
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 5-3/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

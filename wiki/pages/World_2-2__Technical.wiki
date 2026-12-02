@@ -1,0 +1,9 @@
+Technical details for [[World 2-2]].
+
+* Area: type water, index $01 (shown as W01 in [[World/Technical]]).
+* Header: timer setting 1, style 0 (tree platforms).
+* Area objects by index: $03×13, $04×11, $05×11, $06×13, $08×3, $1F×1, $29×1, $2B×2, $2C×1, $2E×4.
+* Enemy entries by id (h = only with <code>HarderEnemies</code>): $07×7, $07h×7.
+* Group ids $37-$3E count as one entry each here.
+
+[[Category:Super Mario Bros. technical]]

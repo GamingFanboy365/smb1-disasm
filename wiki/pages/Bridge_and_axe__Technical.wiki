@@ -1,0 +1,7 @@
+Technical details for the [[Bridge and axe]].
+
+* Area objects: $24 the axe (metatile $C5 on row 6, plus its palette), $25 the chain ($0C on row 7), $26 the bridge (<code>AreaObj_BowserBridge</code>). Every castle area has an axe and a bridge.
+* <code>TouchAxe</code> ($DE0E) clears the axe's cell, switches to victory mode (<code>GameMode</code> 2) and sets the walking speed to $18.
+* Victory task 0 (<code>Victory_WaitForBowser</code>, $CFEC): while Bowser (id $2D) is alive and still in state 0, every 4 frames one bridge piece is blanked (<code>BridgeTileAddresses</code>, stepped by <code>BridgeCollapseStep</code>), with a sound. After 15 pieces Bowser is set to state $40 and falls under gravity. Once he is below Y $E0, or if there was no Bowser left, the music stops and the enemy slots are cleared.
+
+[[Category:Super Mario Bros. technical]]

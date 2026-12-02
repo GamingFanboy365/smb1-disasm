@@ -1,0 +1,26 @@
+'''World 2-3''' is the third level of world 2 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 300. The same layout returns, harder, as [[World 7-3]]. Its platforms are treetops.
+
+== Enemies ==
+
+No enemies are placed in the main area; anything that appears comes from the spawners listed under Features.
+
+Added in the [[Second quest]]:
+* [[Koopa Troopa|1 green Koopa Troopa]]
+* [[Koopa Troopa|3 red Koopa Troopas]]
+* [[Koopa Paratroopa|1 green Koopa Paratroopa (hopping)]]
+* [[Koopa Paratroopa|2 green Koopa Paratroopas (flying)]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* leaping [[Cheep Cheep|Cheep Cheeps]]
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 2-3/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

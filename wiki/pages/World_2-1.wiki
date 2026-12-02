@@ -1,0 +1,32 @@
+'''World 2-1''' is the first level of world 2 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 400.
+
+== Enemies ==
+
+* [[Koopa Troopa|6 green Koopa Troopas]]
+* [[Goomba|16 Goombas]]
+* [[Koopa Paratroopa|3 green Koopa Paratroopas (hopping)]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* ? blocks with a coin: 1
+* rows of ? blocks: 4
+* hidden coin blocks: 2
+* the hidden 1-up block (see [[1-up Mushroom]])
+* bricks with a power-up: 3
+* bricks with a [[Vine|vine]]: 1
+* bricks with a [[Starman]]: 1
+* multi-coin bricks: 1
+* [[Pipe|pipes]] that can be entered: 1
+* other vertical pipes: 7
+* [[Springboard|springboards]]: 1
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 2-1/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

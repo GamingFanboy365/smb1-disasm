@@ -1,0 +1,24 @@
+'''World 1-3''' is the third level of world 1 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 300. The same layout returns, harder, as [[World 5-3]]. Its platforms are treetops.
+
+== Enemies ==
+
+* [[Koopa Troopa|3 red Koopa Troopas]]
+* [[Goomba|3 Goombas]]
+* [[Koopa Paratroopa|2 red Koopa Paratroopas]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* a stream of [[Bullet Bill|Bullet Bills]] in the [[Second quest]] only
+* the [[Flagpole]] at the end
+* up-and-down lift: 1
+* side-to-side lifts: 3
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 1-3/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

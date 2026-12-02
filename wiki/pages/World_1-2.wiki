@@ -1,0 +1,31 @@
+'''World 1-2''' is the second level of world 1 in ''[[Super Mario Bros.]]'', an underground level.
+
+The [[Time limit]] starts at 400. It begins with a short scene in which Mario walks into a pipe.
+
+== Enemies ==
+
+* [[Koopa Troopa|3 green Koopa Troopas]]
+* [[Koopa Troopa|1 red Koopa Troopa]]
+* [[Goomba|14 Goombas]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* rows of ? blocks: 1
+* bricks with a power-up: 2
+* bricks with a [[Starman]]: 1
+* multi-coin bricks: 2
+* bricks with a [[1-up Mushroom]]: 1
+* [[Pipe|pipes]] that can be entered: 4
+* other vertical pipes: 2
+* a side pipe
+* a [[Warp Zone]]
+* rising lifts: 2
+* sinking lifts: 2
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 1-2/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

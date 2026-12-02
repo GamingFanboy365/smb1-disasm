@@ -1,0 +1,24 @@
+'''World 3-3''' is the third level of world 3 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 300. Its platforms are treetops.
+
+== Enemies ==
+
+* [[Koopa Troopa|5 red Koopa Troopas]]
+* [[Goomba|1 Goomba]]
+* [[Koopa Paratroopa|1 red Koopa Paratroopa]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* the [[Flagpole]] at the end
+* pair of balance lifts: 4
+* side-to-side lifts: 6
+* lift that drops when stood on: 1
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 3-3/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

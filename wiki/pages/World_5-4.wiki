@@ -1,0 +1,27 @@
+'''World 5-4''' is the fourth level of world 5 in ''[[Super Mario Bros.]]'', a [[Castle|castle]].
+
+The [[Time limit]] starts at 300. It uses the same layout as [[World 2-4]], with the extra enemies and other changes of the harder game.
+
+== Enemies ==
+
+* [[Podoboo|6 Podoboos]]
+* [[Fire Bar|3 Fire Bars]]
+* [[Fire Bar|1 fast Fire Bar]]
+* [[Fire Bar|6 Fire Bars (other direction)]]
+* [[Fire Bar|1 long Fire Bar]]
+* [[Bowser|Bowser (an impostor)]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* the bridge and axe at the end
+* side-to-side lift: 1
+* rising lift pair: 1
+* sinking lift pair: 1
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 5-4/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

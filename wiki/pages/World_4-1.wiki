@@ -1,0 +1,27 @@
+'''World 4-1''' is the first level of world 4 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 400.
+
+== Enemies ==
+
+* [[Lakitu|3 Lakitus]]
+
+[[Spiny|Spinies]] come from Lakitu.
+
+== Features ==
+* ? blocks with a power-up: 2
+* ? blocks with a coin: 5
+* rows of ? blocks: 4
+* the hidden 1-up block (see [[1-up Mushroom]])
+* multi-coin bricks: 1
+* [[Pipe|pipes]] that can be entered: 1
+* other vertical pipes: 3
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 4-1/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

@@ -1,0 +1,23 @@
+'''World 8-3''' is the third level of world 8 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 300. It has [[Bullet Bill|cannons]].
+
+== Enemies ==
+
+* [[Koopa Troopa|1 green Koopa Troopa]]
+* [[Hammer Bro|8 Hammer Bros]]
+* [[Koopa Paratroopa|2 green Koopa Paratroopas (hopping)]]
+
+== Features ==
+* bricks with a power-up: 2
+* multi-coin bricks: 1
+* other vertical pipes: 3
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 8-3/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

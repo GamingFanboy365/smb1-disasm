@@ -1,0 +1,32 @@
+'''World 5-2''' is the second level of world 5 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 400. It has [[Bullet Bill|cannons]].
+
+== Enemies ==
+
+* [[Koopa Troopa|1 green Koopa Troopa]]
+* [[Buzzy Beetle|3 Buzzy Beetles]]
+* [[Koopa Troopa|1 red Koopa Troopa]]
+* [[Hammer Bro|4 Hammer Bros]]
+* [[Goomba|4 Goombas]]
+* [[Koopa Paratroopa|5 green Koopa Paratroopas (hopping)]]
+
+== Features ==
+* rows of ? blocks: 1
+* hidden coin blocks: 1
+* bricks with a power-up: 3
+* bricks with a [[Vine|vine]]: 1
+* bricks with a [[Starman]]: 1
+* multi-coin bricks: 1
+* [[Pipe|pipes]] that can be entered: 1
+* other vertical pipes: 2
+* [[Springboard|springboards]]: 1
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 5-2/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

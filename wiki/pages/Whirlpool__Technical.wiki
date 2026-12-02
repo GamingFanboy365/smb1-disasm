@@ -1,0 +1,6 @@
+Technical details for [[Whirlpool|whirlpools]].
+
+* Area object index 8 (<code>AreaObj_HoleOrWhirlpool</code>, $9B41) empties rows 8-12 for its length: a pit outside water. In water areas it draws metatile $87 there instead and adds an entry to the cannon/whirlpool list. The entry has X 16 pixels left of the object and width (length + 2) x 16 (<code>CannonWhirlpoolPage</code>, <code>CannonWhirlpoolX</code>, <code>CannonYWhirlpoolWidth</code>; up to five entries).
+* <code>ApplyWhirlpools</code> ($B7B8), water areas only: when the player is inside an entry's span, every other frame they are moved 1 pixel toward its centre. Every frame <code>MoveObjectY</code> pulls them down (gravity $10, limit 1). <code>CannonTimer</code> entry 0 is set to 1 meanwhile, and <code>StartJump</code> then uses the whirlpool swim entry (start speed -1, gravity $04).
+
+[[Category:Super Mario Bros. technical]]

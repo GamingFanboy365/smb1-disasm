@@ -1,0 +1,30 @@
+'''World 8-2''' is the second level of world 8 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 400. It has [[Bullet Bill|cannons]].
+
+== Enemies ==
+
+* [[Buzzy Beetle|4 Buzzy Beetles]]
+* [[Goomba|2 Goombas]]
+* [[Koopa Paratroopa|12 green Koopa Paratroopas (hopping)]]
+* [[Lakitu|1 Lakitu]]
+
+[[Spiny|Spinies]] come from Lakitu.
+
+== Features ==
+* rows of ? blocks: 1
+* bricks with a power-up: 1
+* multi-coin bricks: 1
+* bricks with a [[1-up Mushroom]]: 1
+* [[Pipe|pipes]] that can be entered: 1
+* other vertical pipes: 3
+* [[Springboard|springboards]]: 1
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 8-2/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

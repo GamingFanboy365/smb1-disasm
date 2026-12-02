@@ -1,0 +1,27 @@
+'''World 1-1''' is the first level of world 1 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 400.
+
+== Enemies ==
+
+* [[Koopa Troopa|1 green Koopa Troopa]]
+* [[Goomba|16 Goombas]]
+
+== Features ==
+* ? blocks with a power-up: 3
+* ? blocks with a coin: 8
+* rows of ? blocks: 1
+* the hidden 1-up block (see [[1-up Mushroom]])
+* bricks with a [[Starman]]: 1
+* multi-coin bricks: 1
+* [[Pipe|pipes]] that can be entered: 1
+* other vertical pipes: 5
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 1-1/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

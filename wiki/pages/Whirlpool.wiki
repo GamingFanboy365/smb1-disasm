@@ -1,0 +1,10 @@
+'''Whirlpools''' are patches of swirling water in the underwater levels. Swimming over one drags Mario toward its middle and down toward the sea floor, and swimming upward out of it is weak.
+
+2-2 and 7-2 have three each.
+
+The same level object makes a pit in the ground in outdoor and castle levels.
+
+== See also ==
+* [[Whirlpool/Technical]]
+
+[[Category:Super Mario Bros. objects]]

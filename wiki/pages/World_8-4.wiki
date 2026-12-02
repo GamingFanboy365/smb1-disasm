@@ -1,0 +1,29 @@
+'''World 8-4''' is the fourth level of world 8 in ''[[Super Mario Bros.]]'', a [[Castle|castle]].
+
+The [[Time limit]] starts at 400.
+
+== Enemies ==
+
+* [[Buzzy Beetle|2 Buzzy Beetles]]
+* [[Hammer Bro|1 Hammer Bro]]
+* [[Goomba|3 Goombas]]
+* [[Podoboo|1 Podoboo]]
+* [[Koopa Paratroopa|4 green Koopa Paratroopas (hopping)]]
+* [[Bowser|Bowser]]
+
+== Features ==
+* hidden coin blocks: 1
+* [[Pipe|pipes]] that can be entered: 7
+* other vertical pipes: 8
+* leaping [[Cheep Cheep|Cheep Cheeps]]
+* a maze that loops until the right path is taken
+* the bridge and axe at the end
+* side-to-side lift: 1
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 8-4/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

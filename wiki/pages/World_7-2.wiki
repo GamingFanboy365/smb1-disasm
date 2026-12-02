@@ -1,0 +1,20 @@
+'''World 7-2''' is the second level of world 7 in ''[[Super Mario Bros.]]'', an underwater level.
+
+The [[Time limit]] starts at 400. It begins with a short scene in which Mario walks into a pipe. It uses the same layout as [[World 2-2]], with the extra enemies and other changes of the harder game.
+
+== Enemies ==
+
+* [[Blooper|14 Bloopers]]
+
+== Features ==
+* a pipe mouth in the wall at the end
+* whirlpools: 3
+* a stream of [[Cheep Cheep|Cheep Cheeps]]
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 7-2/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

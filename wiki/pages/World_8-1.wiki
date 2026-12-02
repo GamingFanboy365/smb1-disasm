@@ -1,0 +1,27 @@
+'''World 8-1''' is the first level of world 8 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 300.
+
+== Enemies ==
+
+* [[Koopa Troopa|17 green Koopa Troopas]]
+* [[Buzzy Beetle|4 Buzzy Beetles]]
+* [[Goomba|26 Goombas]]
+* [[Koopa Paratroopa|3 green Koopa Paratroopas (hopping)]]
+
+== Features ==
+* hidden coin blocks: 1
+* the hidden 1-up block (see [[1-up Mushroom]])
+* bricks with a [[Starman]]: 1
+* multi-coin bricks: 1
+* [[Pipe|pipes]] that can be entered: 1
+* other vertical pipes: 11
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 8-1/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

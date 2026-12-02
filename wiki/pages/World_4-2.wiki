@@ -1,0 +1,33 @@
+'''World 4-2''' is the second level of world 4 in ''[[Super Mario Bros.]]'', an underground level.
+
+The [[Time limit]] starts at 400. It begins with a short scene in which Mario walks into a pipe.
+
+== Enemies ==
+
+* [[Koopa Troopa|6 green Koopa Troopas]]
+* [[Buzzy Beetle|4 Buzzy Beetles]]
+* [[Goomba|3 Goombas]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* ? blocks with a coin: 2
+* rows of ? blocks: 2
+* hidden coin blocks: 4
+* bricks with a power-up: 3
+* bricks with a [[Vine|vine]]: 1
+* bricks with a [[Starman]]: 1
+* multi-coin bricks: 2
+* [[Pipe|pipes]] that can be entered: 2
+* other vertical pipes: 8
+* a side pipe
+* a [[Warp Zone]]
+* rising lifts: 2
+* sinking lifts: 5
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 4-2/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

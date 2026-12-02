@@ -1,0 +1,9 @@
+Technical details for [[World 1-2]].
+
+* Area: type underground, index $00 (shown as U00 in [[World/Technical]]).
+* Header: timer setting 1, style 0 (tree platforms).
+* Area objects by index: $00×4, $02×8, $04×6, $05×15, $06×9, $07×2, $08×3, $0F×1, $13×1, $14×1, $16×1, $1A×2, $1C×1, $1D×2, $1E×1, $27×1, $29×1, $2E×21.
+* Enemy entries by id (h = only with <code>HarderEnemies</code>): $00×1, $03×1, $06×7, $26×2, $27×2, $34×1, $38×1, $39×2, $3B×1.
+* Group ids $37-$3E count as one entry each here.
+
+[[Category:Super Mario Bros. technical]]

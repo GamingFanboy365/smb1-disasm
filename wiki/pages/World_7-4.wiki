@@ -1,0 +1,22 @@
+'''World 7-4''' is the fourth level of world 7 in ''[[Super Mario Bros.]]'', a [[Castle|castle]].
+
+The [[Time limit]] starts at 400.
+
+== Enemies ==
+
+* [[Podoboo|2 Podoboos]]
+* [[Fire Bar|1 Fire Bar]]
+* [[Bowser|Bowser (an impostor)]]
+
+== Features ==
+* a maze that loops until the right path is taken
+* the bridge and axe at the end
+* lift that drops when stood ons: 2
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 7-4/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

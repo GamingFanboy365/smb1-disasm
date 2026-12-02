@@ -1,0 +1,10 @@
+Every [[Castle]] ends with '''Bowser's bridge''', a long bridge over lava held up by a chain, with an '''axe''' at the far end.
+
+* Touching the axe ends the battle. The bridge drops away piece by piece, from the end nearest the axe, and [[Bowser]] falls into the lava.
+* If Bowser was already knocked off by fireballs, touching the axe simply ends the level.
+* Mario then walks on to the [[Mushroom Retainer]] or [[Princess Toadstool]].
+
+== See also ==
+* [[Bridge and axe/Technical]]
+
+[[Category:Super Mario Bros. objects]]

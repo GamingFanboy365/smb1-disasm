@@ -1,0 +1,9 @@
+Technical details for [[World 7-1]].
+
+* Area: type ground, index $13 (shown as G13 in [[World/Technical]]).
+* Header: timer setting 1, style 2 (cannons).
+* Area objects by index: $00×1, $01×13, $02×9, $03×1, $06×1, $07×4, $08×2, $0F×1, $12×2, $13×2, $19×1, $1A×2, $1D×1, $21×1, $23×1, $2E×1.
+* Enemy entries by id (h = only with <code>HarderEnemies</code>): $00×1, $02×1, $05×3, $05h×1, $0E×1, $0Eh×3.
+* Group ids $37-$3E count as one entry each here.
+
+[[Category:Super Mario Bros. technical]]

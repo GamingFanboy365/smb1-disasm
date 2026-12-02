@@ -1,0 +1,6 @@
+In underwater levels, '''air bubbles''' rise from Mario's mouth as he swims. They are only decoration: they rise at a random speed and vanish at the water's surface.
+
+== See also ==
+* [[Air bubble/Technical]]
+
+[[Category:Super Mario Bros. objects]]

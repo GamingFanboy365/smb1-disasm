@@ -1,0 +1,24 @@
+'''World 3-2''' is the second level of world 3 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 300.
+
+== Enemies ==
+
+* [[Koopa Troopa|19 green Koopa Troopas]]
+* [[Goomba|15 Goombas]]
+* [[Koopa Paratroopa|1 green Koopa Paratroopa (hopping)]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* bricks with a [[Starman]]: 1
+* multi-coin bricks: 1
+* other vertical pipes: 1
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 3-2/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

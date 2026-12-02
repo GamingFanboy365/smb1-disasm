@@ -1,0 +1,9 @@
+Technical details for [[World 4-1]].
+
+* Area: type ground, index $02 (shown as G02 in [[World/Technical]]).
+* Header: timer setting 1, style 0 (tree platforms).
+* Area objects by index: $00×1, $02×1, $04×6, $06×2, $07×3, $08×6, $0E×1, $0F×3, $12×2, $13×1, $16×2, $17×5, $19×1, $1D×1, $23×1, $2C×1, $2E×1.
+* Enemy entries by id (h = only with <code>HarderEnemies</code>): $11×3.
+* Group ids $37-$3E count as one entry each here.
+
+[[Category:Super Mario Bros. technical]]

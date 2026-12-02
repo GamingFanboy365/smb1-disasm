@@ -1,0 +1,28 @@
+'''World 6-1''' is the first level of world 6 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 400.
+
+== Enemies ==
+
+* [[Lakitu|2 Lakitus]]
+
+[[Spiny|Spinies]] come from Lakitu.
+
+== Features ==
+* ? blocks with a power-up: 1
+* ? blocks with a coin: 1
+* rows of ? blocks: 1
+* hidden coin blocks: 2
+* the hidden 1-up block (see [[1-up Mushroom]])
+* bricks with a power-up: 1
+* multi-coin bricks: 2
+* other vertical pipes: 1
+* the [[Flagpole]] at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 6-1/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

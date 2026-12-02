@@ -1,0 +1,9 @@
+Technical details for [[World 6-3]].
+
+* Area: type ground, index $0D (shown as G0D in [[World/Technical]]).
+* Header: timer setting 2, style 0 (tree platforms).
+* Area objects by index: $01×21, $04×8, $09×3, $11×6, $12×2, $16×1, $21×2, $23×1, $2B×1, $2C×1, $2E×3.
+* Enemy entries by id (h = only with <code>HarderEnemies</code>): $24×6, $25×2, $28×4, $29×4.
+* Group ids $37-$3E count as one entry each here.
+
+[[Category:Super Mario Bros. technical]]

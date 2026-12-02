@@ -1,0 +1,32 @@
+'''World 2-4''' is the fourth level of world 2 in ''[[Super Mario Bros.]]'', a [[Castle|castle]].
+
+The [[Time limit]] starts at 300. The same layout returns, harder, as [[World 5-4]].
+
+== Enemies ==
+
+* [[Podoboo|2 Podoboos]]
+* [[Fire Bar|1 Fire Bar]]
+* [[Fire Bar|5 Fire Bars (other direction)]]
+* [[Bowser|Bowser (an impostor)]]
+
+Added in the [[Second quest]]:
+* [[Podoboo|4 Podoboos]]
+* [[Fire Bar|2 Fire Bars]]
+* [[Fire Bar|1 fast Fire Bar]]
+* [[Fire Bar|1 Fire Bar (other direction)]]
+* [[Fire Bar|1 long Fire Bar]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* the bridge and axe at the end
+* side-to-side lift: 1
+* rising lift pair: 1
+* sinking lift pair: 1
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 2-4/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

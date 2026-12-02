@@ -1,0 +1,25 @@
+'''World 6-3''' is the third level of world 6 in ''[[Super Mario Bros.]]'', an outdoor level.
+
+The [[Time limit]] starts at 300. Its platforms are treetops.
+
+== Enemies ==
+
+No enemies are placed in the main area; anything that appears comes from the spawners listed under Features.
+
+== Features ==
+* ? blocks with a power-up: 1
+* [[Springboard|springboards]]: 2
+* a stream of [[Bullet Bill|Bullet Bills]]
+* the [[Flagpole]] at the end
+* pair of balance lifts: 6
+* up-and-down lifts: 2
+* side-to-side lifts: 4
+* lift that drops when stood ons: 4
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 6-3/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

@@ -4,69 +4,69 @@
 {| class="wikitable"
 ! Level !! Kind !! Time !! Notes
 |-
-| 1-1 || outdoor || 400 || no Piranha Plants; hidden 1-up block
+| [[World 1-1|1-1]] || outdoor || 400 || no Piranha Plants; hidden 1-up block
 |-
-| 1-2 || underground || 400 || starts with a walk into a pipe; [[Warp Zone]] to worlds 2-4
+| [[World 1-2|1-2]] || underground || 400 || starts with a walk into a pipe; [[Warp Zone]] to worlds 2-4
 |-
-| 1-3 || outdoor (tree platforms) || 300 ||
+| [[World 1-3|1-3]] || outdoor (tree platforms) || 300 ||
 |-
-| 1-4 || castle || 300 ||
+| [[World 1-4|1-4]] || castle || 300 ||
 |-
-| 2-1 || outdoor || 400 ||
+| [[World 2-1|2-1]] || outdoor || 400 ||
 |-
-| 2-2 || underwater || 400 || starts with a walk into a pipe
+| [[World 2-2|2-2]] || underwater || 400 || starts with a walk into a pipe
 |-
-| 2-3 || outdoor || 300 || leaping Cheep Cheeps
+| [[World 2-3|2-3]] || outdoor || 300 || leaping Cheep Cheeps
 |-
-| 2-4 || castle || 300 ||
+| [[World 2-4|2-4]] || castle || 300 ||
 |-
-| 3-1 || outdoor || 400 || first Hammer Bros
+| [[World 3-1|3-1]] || outdoor || 400 || first Hammer Bros
 |-
-| 3-2 || outdoor || 300 ||
+| [[World 3-2|3-2]] || outdoor || 300 ||
 |-
-| 3-3 || outdoor || 300 ||
+| [[World 3-3|3-3]] || outdoor || 300 ||
 |-
-| 3-4 || castle || 300 ||
+| [[World 3-4|3-4]] || castle || 300 ||
 |-
-| 4-1 || outdoor || 400 || [[Lakitu]]
+| [[World 4-1|4-1]] || outdoor || 400 || [[Lakitu]]
 |-
-| 4-2 || underground || 400 || two Warp Zones (to world 5, and to worlds 6-8)
+| [[World 4-2|4-2]] || underground || 400 || two Warp Zones (to world 5, and to worlds 6-8)
 |-
-| 4-3 || outdoor (mushroom platforms) || 300 ||
+| [[World 4-3|4-3]] || outdoor (mushroom platforms) || 300 ||
 |-
-| 4-4 || castle || 400 || maze
+| [[World 4-4|4-4]] || castle || 400 || maze
 |-
-| 5-1 || outdoor || 300 || cannons
+| [[World 5-1|5-1]] || outdoor || 300 || cannons
 |-
-| 5-2 || outdoor || 400 || cannons
+| [[World 5-2|5-2]] || outdoor || 400 || cannons
 |-
-| 5-3 || outdoor || 300 || 1-3's layout, harder
+| [[World 5-3|5-3]] || outdoor || 300 || 1-3's layout, harder
 |-
-| 5-4 || castle || 300 || 2-4's layout, harder
+| [[World 5-4|5-4]] || castle || 300 || 2-4's layout, harder
 |-
-| 6-1 || outdoor || 400 || Lakitu
+| [[World 6-1|6-1]] || outdoor || 400 || Lakitu
 |-
-| 6-2 || outdoor || 400 ||
+| [[World 6-2|6-2]] || outdoor || 400 ||
 |-
-| 6-3 || outdoor || 300 || Bullet Bills flying in
+| [[World 6-3|6-3]] || outdoor || 300 || Bullet Bills flying in
 |-
-| 6-4 || castle || 300 || 1-4's layout, harder
+| [[World 6-4|6-4]] || castle || 300 || 1-4's layout, harder
 |-
-| 7-1 || outdoor || 400 || cannons
+| [[World 7-1|7-1]] || outdoor || 400 || cannons
 |-
-| 7-2 || underwater || 400 || 2-2's layout, harder
+| [[World 7-2|7-2]] || underwater || 400 || 2-2's layout, harder
 |-
-| 7-3 || outdoor || 300 || 2-3's layout, harder
+| [[World 7-3|7-3]] || outdoor || 300 || 2-3's layout, harder
 |-
-| 7-4 || castle || 400 || maze
+| [[World 7-4|7-4]] || castle || 400 || maze
 |-
-| 8-1 || outdoor || 300 ||
+| [[World 8-1|8-1]] || outdoor || 300 ||
 |-
-| 8-2 || outdoor || 400 || cannons, Lakitu
+| [[World 8-2|8-2]] || outdoor || 400 || cannons, Lakitu
 |-
-| 8-3 || outdoor || 300 || cannons
+| [[World 8-3|8-3]] || outdoor || 300 || cannons
 |-
-| 8-4 || castle || 400 || maze; the real [[Bowser]]
+| [[World 8-4|8-4]] || castle || 400 || maze; the real [[Bowser]]
 |}
 "Time" is the starting value of the [[Time limit]]. All the time limits together add up to 11,200 units.
 

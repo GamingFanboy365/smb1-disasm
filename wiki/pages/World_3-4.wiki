@@ -1,0 +1,24 @@
+'''World 3-4''' is the fourth level of world 3 in ''[[Super Mario Bros.]]'', a [[Castle|castle]].
+
+The [[Time limit]] starts at 300.
+
+== Enemies ==
+
+* [[Podoboo|6 Podoboos]]
+* [[Fire Bar|3 Fire Bars]]
+* [[Fire Bar|6 Fire Bars (other direction)]]
+* [[Bowser|Bowser (an impostor)]]
+
+== Features ==
+* ? blocks with a power-up: 1
+* ? blocks with a coin: 2
+* the bridge and axe at the end
+* side-to-side lift: 1
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 3-4/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]

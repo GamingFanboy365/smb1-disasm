@@ -1,0 +1,22 @@
+'''World 4-4''' is the fourth level of world 4 in ''[[Super Mario Bros.]]'', a [[Castle|castle]].
+
+The [[Time limit]] starts at 400.
+
+== Enemies ==
+
+* [[Podoboo|1 Podoboo]]
+* [[Fire Bar|5 Fire Bars]]
+* [[Bowser|Bowser (an impostor)]]
+
+== Features ==
+* other vertical pipes: 1
+* a maze that loops until the right path is taken
+* the bridge and axe at the end
+
+Counts cover the level's main area, not its bonus rooms. Groups of enemies are counted one by one.
+
+== See also ==
+* [[World 4-4/Technical]]
+* [[World]]
+
+[[Category:Super Mario Bros. levels]]
