@@ -63,6 +63,10 @@ test:
 	$(PYTHON) tests/selftest.py
 
 # Recount annotation coverage and write the ratings into README.md.
-.PHONY: progress
+.PHONY: progress wiki
 progress:
 	$(PYTHON) tools/progress.py $(ROM) --readme
+
+# Regenerate the per-level wiki pages from the ROM.
+wiki:
+	$(PYTHON) tools/wiki_levels.py $(ROM)

@@ -1,0 +1,21 @@
+'''Bonus areas''' are extra rooms that branch off the main course of a level. Mario enters one through a [[Pipe|pipe]] or by climbing a [[Vine|vine]], collects what he can, and comes back out further along the level.
+
+== Underground coin rooms ==
+Entered by pressing Down on certain pipes. Each room is a closed space full of rows of [[Coin|coins]], with no enemies, and a side pipe that leads back up. Levels with one: 1-1, 2-1, 3-1, 4-1, 5-1, 6-2 (two), 7-1, 8-1, 8-2, and 1-2 and 4-2 underground.
+
+== Sky areas ==
+Reached by climbing a vine out of the top of the screen. Mario arrives on a cloud path with rows of coins above, and a [[Lift|lift]] that carries him to the right once he stands on it. At the end he returns to the level further on. Levels with one: 2-1, 3-1, 5-2 and 6-2.
+
+== Underwater bonus area ==
+A short water area reached from 5-2 and 6-2, with [[Blooper|Bloopers]], whirlpools and coins. It ends in a pipe that leads back to the level.
+
+== Warp Zone area of 4-2 ==
+A vine in 4-2 leads to an area above ground with a single pipe to world 5 (see [[Warp Zone]]).
+
+== Where the exits lead ==
+The rooms are shared between levels, but each world has its own return point, so the same coin room can send Mario back to different places in different worlds. The exit pipes at the end of the underground and underwater levels (1-2, 2-2, 4-2 and 7-2) all lead to the same short outdoor stretch with the flagpole: the end of 1-1's area.
+
+== See also ==
+* [[Bonus area/Technical]]
+
+[[Category:Super Mario Bros. levels]]

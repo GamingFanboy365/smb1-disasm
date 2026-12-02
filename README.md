@@ -82,7 +82,8 @@ OK: whole file is byte-identical, header included
 
 `make ROM=path/to/file.nes` uses a ROM from elsewhere. `make test` runs
 the ROM-free self-test. `make progress` recounts the ratings above and
-writes them into this README.
+writes them into this README. `make wiki` regenerates the per-level wiki
+pages from your ROM.
 
 ### Bring your own ROM from another release
 

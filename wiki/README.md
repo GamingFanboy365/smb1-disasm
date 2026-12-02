@@ -21,6 +21,12 @@ Most subjects have two pages:
 To import, create each page under its title and paste the file's content,
 or use your wiki's import tools with the same mapping.
 
+## Level pages
+
+The `World_N-N` pages are generated: `make wiki` (or
+`python3 tools/wiki_levels.py baserom.nes`) counts each level's objects and
+enemies from your ROM and rewrites them. Edit the generator, not the pages.
+
 ## Sources
 
 Everything on the technical pages, and the game facts on the general
