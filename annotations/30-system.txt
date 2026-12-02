@@ -167,3 +167,9 @@ label 03F9 ColumnAttributes      ; attribute bytes for the column being built, u
 label 8418 VictoryLine           ; picks the text by step and player
 label 8F75 StoreScoreDigit
 label 831D PlayerSelectCursorText  ; VramBuf1 list drawing the 1/2 player cursor
+note  8461 VictoryTimer is an interval timer: 6 ticks (126 frames) after the last
+note  8461 message, worlds 1-7 start the next world. After world 8 the game
+note  8461 stays here until B is pressed on either controller: that unlocks the
+note  8461 second quest, sets Lives to $FF and calls EndOfTurn: in a two-player
+note  8461 game the other player carries on if they have lives left, otherwise
+note  8461 it is back to the title.
