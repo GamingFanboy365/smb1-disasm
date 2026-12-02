@@ -372,3 +372,80 @@ label BBFC PlayerScorePrintId    ; per player, what PrintNumbers draws for the s
 label C9D0 WalkerSpeedAdjust
 label CEDA LeapingCheepAttrs
 label D851 WinglessSpeeds        ; after losing wings: right, left
+
+# Bounding boxes and block probes
+label E22D GetFireballBoundBox   ; slot X+7, relative position set 2
+label E236 GetMiscBoundBox       ; box slot X+9, relative position set 6
+label E243 GetEnemyBoundBox      ; no box (EnemyBoxOff) while EnemyOffscreen shows it partly off screen
+label E24C GetLiftBBoundBox      ; ids $2B/$2C; same test with different offscreen bits
+label E273 GetLiftBoundBox       ; ids $24-$2A; no box once off either edge
+label E2DE ClipBoundBoxToScreen  ; keep a box that straddles a screen edge from wrapping
+label E327 BoxesOverlapX         ; box Y against box X; carry set = overlap
+label E388 EnemyBlockAt          ; enemy X; Y = probe offset, A = 0 vertical / 1 side
+label E39C FireballBlockAt
+label E3E8 PlayerBlockAtNext     ; Y+1, then as PlayerBlockV
+label E3E9 PlayerBlockV          ; player probe Y; Temp4 = Y within the cell
+label E3EC PlayerBlockH          ; player probe Y; Temp4 = X within the cell
+label E3B0 BlockProbeX           ; per probe offset: X added to the object's position
+label E3CC BlockProbeY           ; per probe offset: Y added (minus the status bar's $20)
+note  E3B0 Probe offsets: 0-6, 7-13 and 14-20 are three sets for the player
+note  E3B0 (by size and crouch), $15 is under an enemy, $16/$17 its left and
+note  E3B0 right side, $1A under a fireball and $1B under a hammer.
+label 03D8 EnemyBoxOff           ; per enemy: nonzero = no collisions this frame
+label 003A FireballBounced       ; set while a fireball rises off the floor
+
+# Enemies against the background
+label E15B EnemyInBgRange        ; carry set if EnemyY is between $06 and $C1
+label E163 HopOnLanding          ; green Paratroopa $0E and the star: up again at -3
+label E1AE EnemyBlockBelow       ; probe $15
+label E0FE EnemyWallCollision    ; turn around at a solid side in the walking direction
+label E01B KnockEnemyOver        ; winged ids lose their wings (id AND 1), then BounceEnemy
+label E02F BounceEnemy           ; small hop, flipped, pushed away from the player
+note  E01B An enemy standing on a block hit from below, or defeated by a star or
+note  E01B a shell, hops up at speed -3 (-1 under water, and for the Blooper)
+note  E01B and drifts away from the player at 16 sub-pixels per frame.
+comment E1DC rising or already bounced: it hit a wall, so it bursts
+note  E236 The screen-half test in ClipBoundBoxToScreen then reads the position
+note  E236 of object X+9 (a block object), not of the misc object at X+$0D.
+
+# Relative positions and offscreen bits, one set per object kind
+label F12A GetPlayerRelativePos
+label F131 GetBubbleRelativePos
+label F159 GetBlockObjRelativePos ; sets 4 and 5, from objects X+9 and X+11
+label F191 GetBubbleOffscreen
+label F1B6 GetBlockObjOffscreen
+label F26D OffscreenEdgeIndex    ; within Temp6 pixels of an edge: a finer index from the distance / 8
+label 03AF FireballRelX
+label 03B0 BubbleRelX
+label 03B1 BlockObjRelX
+label 03B2 BrickPieceRelX        ; the second pair of a shattered brick
+label 03B3 MiscRelX
+label 03BA FireballRelY
+label 03BB BubbleRelY
+label 03BC BlockObjRelY
+label 03BD BrickPieceRelY
+label 03BE MiscRelY
+label 03D2 FireballOffscreen
+label 03D3 BubbleOffscreen
+label 03D4 BlockObjOffscreen
+label 03D6 MiscOffscreen
+
+# Air bubbles (water areas only; objects $16-$18)
+label B6F9 MoveAirBubble         ; rises at a random speed, gone above Y $20
+label B70B SpawnAirBubble        ; at the player's mouth, side by PlayerFacing
+label B74B BubbleRiseSpeeds      ; sub-pixels per frame, picked at random
+label B74D BubbleDelays          ; frames until the next bubble
+label 009C BubbleX
+label 0083 BubblePage
+label 00E4 BubbleY               ; $F8 = no bubble
+label 00CB BubbleYHigh
+label 042C BubbleYFraction
+label 0792 BubbleTimer
+
+# Vine, flag and sprite helpers
+label E435 DrawVineSegment       ; Y = segment; six sprites in two columns
+label 039A VineSlots             ; enemy slot of each vine segment
+label 039D VineStartY            ; sprites more than $63 above it are hidden
+label E54B DrawFlagpoleFlag      ; the flag, and the score beside it once grabbed
+label 070F FlagpoleGrabY         ; PlayerY at the grab; nonzero: draw the score
+label E5B3 HideSixSprites
