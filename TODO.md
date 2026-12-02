@@ -5,8 +5,6 @@
 Every subroutine, entry point, data table and RAM address the code uses
 now has a name (see the progress table in the README). Still open:
 
-- Two area object indexes whose purpose isn't clear yet: $15 (metatile
-  $6D) and $1F (metatiles $6B/$6C)
 - `$0728` (an area start page copy used by the loop/pointer objects) and
   the per-slot meaning of a few reused enemy bytes
 - Local branch labels (`loc_XXXX`) inside routines are left unnamed on

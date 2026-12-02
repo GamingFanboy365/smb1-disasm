@@ -286,11 +286,16 @@ note  9504 Scenery that the player passes in front of is left out of the block
 note  9504 buffer: below $10, $51, $88 or $C0 (by the metatile's top two bits)
 note  9504 the cell is stored as empty.
 label 0736 MushroomStemColumn    ; per area object slot: half the platform's length
-label 986F CastleSideWall
-label 9994 BridgeRail            ; metatile $6D on row 2
+label 986F AreaObj_WaterPipeMouth ; index $1F: side pipe mouth in the second palette, $6B over $6C
+label 9994 AreaObj_Unused15     ; index $15: metatile $6D from row 2 down, length + 1 rows
 label 99E9 PlaceRopeTop          ; metatile $40
 label 9A5F FillBlockColumn       ; metatile on the stack, length rows from Temp7
 label 9488 BuildTerrain          ; A = terrain metatile; TerrainBits rows
 label 9612 ObjectIndexFromBits   ; A >> 4
 label 9616 StoreObjectIndex
 label 97AA FillToBottom          ; from the next row down to the last
+note  986F The same tiles as the side pipe's mouth ($1C/$1F) with the second
+note  986F palette, and no body. Each of the three water areas has one, and
+note  986F walking into its lower half enters it like a side pipe.
+note  9994 No area in the game uses index $15. $6D is the first scenery
+note  9994 metatile of the second palette, so the column would not be solid.
