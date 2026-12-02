@@ -299,3 +299,9 @@ note  986F palette, and no body. Each of the three water areas has one, and
 note  986F walking into its lower half enters it like a side pipe.
 note  9994 No area in the game uses index $15. $6D is the first scenery
 note  9994 metatile of the second palette, so the column would not be solid.
+label 0728 CatchUpPage           ; start page while an area is begun partway in; 0 once caught up
+note  9636 When an area starts on a later page (after the halfway point or an
+note  9636 entrance), CatchUpPage holds that page while the first screen is
+note  9636 built. Objects on earlier pages are skipped, except scenery changes
+note  9636 (row $0E), which still run so the scenery and terrain are right. It
+note  9636 is cleared when the objects reach the current page.
