@@ -166,3 +166,4 @@ label 89BD SelectVramBuf2Upload  ; VramBufferSelect 6
 label 03F9 ColumnAttributes      ; attribute bytes for the column being built, uploaded then cleared
 label 8418 VictoryLine           ; picks the text by step and player
 label 8F75 StoreScoreDigit
+label 831D PlayerSelectCursorText  ; VramBuf1 list drawing the 1/2 player cursor

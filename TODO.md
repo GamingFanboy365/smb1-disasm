@@ -2,11 +2,18 @@
 
 ## Retail annotation
 
-- Name the remaining enemy ids and their setup/behaviour routines
-- Area object handlers (the 47-entry dispatch) and the level data object format
-- Sound engine and music data
-- Player physics routines beyond the speed and gravity tables
-- Title screen, demo and ending sequences
+Every subroutine, entry point, data table and RAM address the code uses
+now has a name (see the progress table in the README). Still open:
+
+- Two area object indexes whose purpose isn't clear yet: $15 (metatile
+  $6D) and $1F (metatiles $6B/$6C)
+- `$0728` (an area start page copy used by the loop/pointer objects) and
+  the per-slot meaning of a few reused enemy bytes
+- Local branch labels (`loc_XXXX`) inside routines are left unnamed on
+  purpose; name them where it helps reading
+- More block comments on the larger routines: player physics, the area
+  parser, enemy drawing, the sound engine
+- Title screen demo input data and the ending sequence in more detail
 
 ## Other releases
 
