@@ -314,3 +314,14 @@ label E3F0 GetBlockAtOffset       ; block under an object at offset Y (table $E3
 label E124 TurnEnemyAround        ; bump sound if it was a moving shell
 label E18E DefeatEnemyUpward      ; DefeatEnemy and a small hop
 label DC41 IsPlayerOutOfPlay      ; carry set: horizontally off screen, or at Y $D0 and below
+
+label F1A8 ObjectIndexForKind    ; X += 7 for fireballs, $16, or $0D for misc objects (by Y)
+label F13B GetFireballRelativePos
+label F187 GetFireballOffscreen
+label F148 GetMiscRelativePos    ; hammers and other misc objects
+label F19B GetMiscOffscreen
+label F1D7 GetOffscreenFlags     ; horizontal bits from GetOffscreenX, then vertical
+label EEE9 PlayerGfxHandler      ; skips drawing every other frame while InjuryTimer runs
+label EFEC PickPlayerAnimation   ; by PlayerState (and swimming)
+label EFA4 DrawLivesIcon         ; the player beside the lives count on the world screen
+label E4AE StackSixSpritesY      ; A = top; each next sprite 8 pixels lower
