@@ -250,3 +250,8 @@ note  C144 row $E entries and the power-up.
 comment C12F a queued spawner takes this slot first
 label 0751 EntryPage             ; page to start on in the area a pipe or vine leads to
 label C71B SpawnEnemyGroup        ; ids $37-$3E
+label 91BD HalfwayPages
+note  91BD Two bytes per world, one nibble per level (levels 1-2 in the first
+note  91BD byte, 3-4 in the second, odd levels in the high nibble). When a life
+note  91BD is lost after the screen has reached that page, the level restarts
+note  91BD there; otherwise from the beginning.

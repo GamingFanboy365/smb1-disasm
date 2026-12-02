@@ -244,3 +244,5 @@ label 046A CannonWhirlpoolNext ; next free entry in the cannon/whirlpool list
 label 03CA PowerUpPriority     ; $20 (behind the background) while it rises out of its block
 label 06CF BowserPartSlot      ; slot of Bowser's second half
 label 0713 FlagpoleSfx         ; slide sound held until the flag moves
+label 0752 AreaTransition      ; 0 level start (world screen shown), 1 down a pipe, 2 vine or side pipe
+label 075B RestartPage         ; page to start from after losing a life (0, or the halfway page)
