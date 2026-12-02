@@ -224,3 +224,11 @@ label 0702 PlayerAccelFraction
 label 0705 PlayerXSpeedFraction
 label 070C PlayerAnimSpeed     ; frames per walking animation step
 label 0490 MoveInputMask       ; ANDed with left/right input
+label 00EB DrawOamOffset       ; enemy drawing working values
+label 00EC DrawFrame
+label 00ED DrawState
+label 00EF DrawGfxId           ; id used for graphics (some enemies borrow another's)
+label 0109 DrawFlipY
+label 03C5 EnemySpriteAttr     ; per slot
+label 072B AreaPageAdvanced    ; page bit already applied for this area object
+label 0729 SkippedAreaObject   ; an object behind the current page was passed over

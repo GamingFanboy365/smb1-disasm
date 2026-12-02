@@ -336,3 +336,8 @@ note  B5CC the held direction, clamped to MaxSpeedLeft/Right; with no direction
 note  B5CC held the same amount brings the speed back toward 0.
 label B447 AccelerationTable
 comment B585 pushing against the movement direction: acceleration doubled
+note  E87D Some graphics are borrowed: the cannon Bullet Bill ($33) uses Bullet
+note  E87D Bill's and sits behind the background while EnemyFrameTimer runs (coming
+note  E87D out of the cannon); a falling Podoboo is flipped vertically; a Piranha
+note  E87D Plant waiting in its pipe isn't drawn; the springboard frame comes from
+note  E87D OnSpringboard.
