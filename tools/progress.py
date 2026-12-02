@@ -50,7 +50,8 @@ def measure(rom):
             ram.add(op)
 
     def frac(s):
-        return len(s & named), len(s)
+        hits = {a for a in s if a in named or (a < 0x800 and dis.array_ref(a))}
+        return len(hits), len(s)
 
     rows = [("Subroutines", *frac(subs)), ("Entry points", *frac(code)),
             ("Data blocks", *frac(data)), ("RAM addresses", *frac(ram))]

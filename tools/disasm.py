@@ -86,6 +86,8 @@ class Annotations:
         jumpengine <addr>                 JSR to here is followed by a pointer table
         jumptable  <jsr-addr> <count>     fix the entry count of one such table
         splitptr   <lo> <hi> <count>      parallel tables of pointer low / high bytes
+        array      <start> <end>          RAM inside is written Name+n from the
+                                          nearest label at or below it
     """
 
     def __init__(self):
@@ -98,6 +100,7 @@ class Annotations:
         self.jumpengines = set()
         self.jumptables = {}
         self.splitptrs = []
+        self.arrays = []
 
     def load(self, path):
         for lineno, raw in enumerate(pathlib.Path(path).read_text().splitlines(), 1):
@@ -132,6 +135,8 @@ class Annotations:
                     (self.data if kind == "data" else self.words).append((a, b))
                 elif kind == "jumpengine":
                     self.jumpengines.add(parse_addr(parts[1]))
+                elif kind == "array":
+                    self.arrays.append((parse_addr(parts[1]), parse_addr(parts[2].split()[0])))
                 elif kind == "splitptr":
                     lo, rest = parts[1], parts[2].split()
                     self.splitptrs.append((parse_addr(lo), parse_addr(rest[0]), int(rest[1], 0)))
@@ -357,8 +362,18 @@ class Disassembler:
             return self.label_expr[addr]
         return f"${addr:04X}"
 
+    def array_ref(self, addr):
+        """Name+n for an unlabeled address inside an `array` range, else None."""
+        for start, end in self.ann.arrays:
+            if start <= addr <= end:
+                for base in range(addr, start - 1, -1):
+                    if base in self.ann.labels:
+                        off = addr - base
+                        return self.ann.labels[base] + (f"+{off}" if off else "")
+        return None
+
     def ram_ref(self, addr, width):
-        name = self.ann.labels.get(addr)
+        name = self.ann.labels.get(addr) or self.array_ref(addr)
         if name:
             return name
         return f"${addr:02X}" if width == 1 else f"${addr:04X}"

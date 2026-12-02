@@ -151,3 +151,40 @@ label 001E EnemyState          ; low bits: 0 walking, 4 stomped; bit 5 defeated 
 label 0796 EnemyTimer          ; per slot, interval timer (stomp recovery, Podoboo wait, ...)
 label 0484 StompChain          ; stomps since last landing: raises each stomp's score
 label 0791 StompGrace          ; frame timer bumped by a stomp; while set, contact counts as a stomp
+
+# Scratch bytes and the current object
+label 0000 Temp0
+label 0001 Temp1
+label 0002 Temp2
+label 0003 Temp3
+label 0004 Temp4
+label 0005 Temp5
+label 0006 Temp6
+label 0007 Temp7
+label 0008 ObjectSlot          ; slot being processed (X is often reloaded from here)
+
+label 0046 EnemyMoveDir        ; per slot, like PlayerMoveDir
+label 0058 EnemyXSpeed         ; per slot, like PlayerXSpeed
+label 002A MiscObjectState     ; hammers and other misc objects
+label 0401 EnemyXFraction
+label 0416 PlayerYFraction
+label 0417 EnemyYFraction
+label 0433 PlayerYSpeedFraction
+label 0434 EnemyYSpeedFraction ; some enemies use it for their own purposes
+label 03C4 PlayerAttributes    ; sprite attribute bits for the player
+label 04AC BoundBoxes          ; 4 bytes per object: left, top, right, bottom
+label 06E5 EnemyOamOffset      ; per slot, like PlayerOamOffset
+label 070E OnSpringboard
+label 0730 ObjectColumnsLeft   ; per area object slot; negative before it starts
+label 078A EnemyFrameTimer     ; per slot, part of FrameTimers
+label 07BD Square2SfxTimer
+
+# Ranges written as Name+n
+array 0200 02FF
+array 0301 033F
+array 0341 037F
+array 06A1 06AD
+array 07A7 07AD
+array 07D7 07F4
+array 0134 0139
+array 04AC 04CF
