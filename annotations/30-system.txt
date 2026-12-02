@@ -164,3 +164,5 @@ label 82C0 TitleEngineFrame      ; one frame of the demo; back to the title when
 label 8930 MergeAttributeBits    ; Temp3 into ColumnAttributes, next row pair
 label 89BD SelectVramBuf2Upload  ; VramBufferSelect 6
 label 03F9 ColumnAttributes      ; attribute bytes for the column being built, uploaded then cleared
+label 8418 VictoryLine           ; picks the text by step and player
+label 8F75 StoreScoreDigit

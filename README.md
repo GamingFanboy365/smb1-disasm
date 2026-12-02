@@ -9,9 +9,9 @@ commented assembly source that rebuilds a byte-identical ROM.
 <!-- progress:start -->
 | Release | Rating | Notes |
 |---------|--------|-------|
-| Super Mario Bros. (World), retail | **97%** | measured, see breakdown below |
-| Super Mario Bros. + Duck Hunt | 97% | same program; `tools/byor.py` extracts the retail game |
-| Super Mario Bros. + Duck Hunt + World Class Track Meet (both revisions) | 97% | same program; `tools/byor.py` extracts the retail game |
+| Super Mario Bros. (World), retail | **100%** | measured, see breakdown below |
+| Super Mario Bros. + Duck Hunt | 100% | same program; `tools/byor.py` extracts the retail game |
+| Super Mario Bros. + Duck Hunt + World Class Track Meet (both revisions) | 100% | same program; `tools/byor.py` extracts the retail game |
 | Super Mario Bros. (Europe) | 0% | already NROM; differences from retail not yet annotated |
 | Super Mario Bros. 25th Anniversary (Australia) | 0% | same program as Europe, new ? block graphics |
 | Nintendo World Championships 1990 (SMB1 part) | 0% | extractable to NROM; differences not yet annotated |
@@ -23,7 +23,7 @@ Retail breakdown (named by hand / total):
 | Part | Named | Total | |
 |------|------:|------:|-:|
 | Subroutines | 295 | 295 | 100% |
-| Entry points | 269 | 308 | 87% |
+| Entry points | 308 | 308 | 100% |
 | Data blocks | 283 | 284 | 100% |
 | RAM addresses | 449 | 451 | 100% |
 

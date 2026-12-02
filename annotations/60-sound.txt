@@ -140,3 +140,4 @@ label F6A4 StartEventMusic       ; death also cuts both square effects
 label F6D4 StartAreaMusic
 label F73A Square2Track
 label FFEA BrickShatterSfxVolumes
+label F52C SecondNoteCheck       ; the coin sound changes pitch at a set timer value

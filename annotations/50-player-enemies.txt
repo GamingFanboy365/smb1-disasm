@@ -638,3 +638,9 @@ label B7A4 Behaviour_WarpTrigger  ; id $34: when PlayerY AND PlayerYHigh is 0, c
 label B839 StorePageThenPull     ; then the whirlpool's downward pull on the player
 label B8D9 SquashSpringboard
 label BF4D FallPlayer            ; JumpGravity, limit 4; not while on a springboard
+label DCF6 PlayerFeetCheck
+label DF66 PushPlayerSideways    ; A = -1 or +1 pixel; SideStopTimer $10, speed 0
+label DE2E ClimbableRange        ; Temp4 6-9 (the pole's middle): TouchClimbable
+label B255 StartSizeChange       ; PlayerIsSmall flipped, animation from frame 0
+label E42B StoreCellOffset       ; Temp4 = the position within the 16-pixel cell
+label E6BD DrawBlockCoinDone

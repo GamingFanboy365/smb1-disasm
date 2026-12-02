@@ -249,3 +249,31 @@ label C637 FireworkY
 label C68A BitMasks              ; 1 << index
 label C692 SpawnRowHeights       ; eight heights at random, none repeated until all are used
 label 06DD SpawnRowsUsed         ; one bit per entry of SpawnRowHeights
+
+label D07F Bowser_Alive          ; pacing, then Bowser_Vertical
+label D10F Bowser_Vertical       ; on the ground: gravity, hammers from world 6, random jump delay
+label D139 Bowser_ToFlameCheck
+label CA58 HammerBroWalk         ; X speed -4 or +4, switching every 64 frames, facing the player
+label C307 PodobooStartY         ; Y $B8
+label C53C PlaceLeapingCheep     ; page, active, Y $F8 (below the visible rows)
+label C61F FinishRightEdgeSpawn  ; bound box 8, active, state 0
+label C7B8 SetLakituStates       ; every Lakitu (id $11) gets state 1
+label C7B7 SpawnNothing
+label C848 ThenSetLiftSize
+label C881 EnemySlotIdle
+label C250 CheckEntryLength      ; low nibble $0E: a 3-byte entry
+label C6D6 TrySpawnRow           ; this row already used: try the next one
+label CCAC StoreCheepYHigh
+label CDE6 CheckBallDistance     ; $59 or more sideways from the centre: hidden
+label CE32 FireBarCheckPoint     ; distance from a point of the player's body to the ball
+label D336 AddTimerPoints        ; ScoreToAdd into the current player's score
+label D3A2 CastleFlagWait
+label D4A7 MovePartnerLift       ; the partner moves by the opposite amount
+label D4FF RopeOtherSide
+label D530 EndRopeUpdate
+label D311 LevelEndWait
+label D628 StoreCarriedPage
+label D9F6 HurtByEnemy           ; an enemy moving left is turned first
+label E9CA CheckEnemyFrame
+label EA29 AnimateUnlessFrozen   ; next frame (X + 6) unless DrawState bit 7 or 5 is set, or TimerFreeze
+label EA37 ApplyDefeatedFlip     ; DrawState bit 5 and draw id 4 or more: upside down, first frame

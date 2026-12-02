@@ -290,3 +290,7 @@ label 986F CastleSideWall
 label 9994 BridgeRail            ; metatile $6D on row 2
 label 99E9 PlaceRopeTop          ; metatile $40
 label 9A5F FillBlockColumn       ; metatile on the stack, length rows from Temp7
+label 9488 BuildTerrain          ; A = terrain metatile; TerrainBits rows
+label 9612 ObjectIndexFromBits   ; A >> 4
+label 9616 StoreObjectIndex
+label 97AA FillToBottom          ; from the next row down to the last
