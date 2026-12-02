@@ -515,3 +515,15 @@ label D631 Lift_Drop             ; id $29: falls while stood on
 label D63D Lift_GoesRight        ; id $2A: moves right once stood on
 label CB47 UpdateSwingSpeed      ; A = top speed; every 4 frames up to it and back to 0; phase in EnemyYSpeed
 label CB66 MoveBySwing           ; phase bit 1 picks the direction; Temp0 = distance moved
+
+# Scrolling
+label AF6F RenderAreaIfScrolled  ; once 32 pixels have scrolled, start building the next columns
+label AF93 ScrollScreen          ; follows the player from screen X $50; one pixel less below $70
+label AFC4 ScrollBy              ; Y = pixels
+label B000 KeepPlayerOnScreen    ; clamp to the left edge, or $10 short of the right one
+label B034 ScreenEdgeMargins
+label B036 AwayFromEdgeButtons   ; pressing these keeps the X speed at that edge
+label 06FF PlayerMovedX          ; pixels MovePlayerX moved the player this frame
+label 03A1 LiftCarriedX          ; pixels a lift carried the player this frame
+label 0775 ScrollAmount          ; pixels scrolled this frame; some objects move with it
+label 073D ScrollSinceRender     ; pixels scrolled since the area parser last started

@@ -256,3 +256,12 @@ note  91BD byte, 3-4 in the second, odd levels in the high nibble). When a life
 note  91BD is lost after the screen has reached that page, the level restarts
 note  91BD there; otherwise from the beginning.
 array 98DD 98E4
+
+label 9939 BeginPipeObject       ; StartObjectColumns with Y = 1; Temp6 = height (length bits 0-2), Y = columns left
+label 9B36 ObjectIndexToY        ; Y = Temp0, the object's index
+label 9BE1 BlockBufferColumnPtr  ; A = column 0-$1F: Temp7/Temp6 -> $0500 + col, or $05D0 + col - $10
+label 9BDD BlockBufferLo
+label 9BDF BlockBufferHi
+note  9BE1 The block buffer holds two screens of collision metatiles: 13 rows
+note  9BE1 of 16 bytes each ($D0 bytes), the first row being screen Y $20.
+note  9BE1 $0500-$05CF is for even pages, $05D0-$069F for odd pages.
