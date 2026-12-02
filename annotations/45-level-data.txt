@@ -231,3 +231,22 @@ label 92C8 AreaParserTask
 label 92DB AdvanceColumn         ; ColumnInPage / ColumnPage / NametableColumn
 label 93FC BuildColumn           ; area objects, then scenery and terrain into MetatileColumn
 label 896A WriteColumnAttributes
+
+label 0739 EnemyDataOffset
+label 073A EnemyDataPage
+label 073B EnemyPageAdvanced     ; page bit already applied for this entry
+label 9BF8 LoopRestartOffsets    ; AreaDataOffset after looping back, per loop entry
+label C144 ReadEnemyData
+note  C144 Enemy data: 2-byte entries ended by $FF. Byte 1: bits 7-4 column,
+note  C144 bits 3-0 row. Byte 2: bit 7 next page, bit 6 only with HarderEnemies,
+note  C144 bits 5-0 the enemy id ($37-$3E make groups). Row $F means "go to
+note  C144 page (byte 2 bits 5-0)". Row $E is a 3-byte area change pointer:
+note  C144 byte 2 is the new AreaPointer, byte 3 bits 7-5 a world and bits 4-0
+note  C144 the page to start on (EntryPage); it applies only in that world, so
+note  C144 an area shared by several worlds can lead somewhere different in each.
+note  C144 An enemy is created once its column is
+note  C144 within $30 pixels of the right edge of the screen; slot 5 only takes
+note  C144 row $E entries and the power-up.
+comment C12F a queued spawner takes this slot first
+label 0751 EntryPage             ; page to start on in the area a pipe or vine leads to
+label C71B SpawnEnemyGroup        ; ids $37-$3E
