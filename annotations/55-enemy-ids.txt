@@ -290,3 +290,6 @@ note  C882   EnemyCounter    Hammer Bro throw countdown; for lifts, the slot the
 note  C882                   player stands on ($FF none)
 note  C882   EnemyAuxDir     fire bar spin direction, lift direction; in victory
 note  C882                   mode the page to walk to
+note  C27F   $35 the one waiting at the end of each castle, one page after Bowser
+comment E8B2 id $35 is drawn with draw id $15, facing right
+comment EA13 draw id $15: worlds 1-7 use the tiles at EnemyTiles + $A2, world 8 its own
