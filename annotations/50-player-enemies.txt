@@ -293,3 +293,24 @@ label E4C0 HammerX1              ; per frame: first sprite X offset
 label E4C4 HammerY1
 label E4C8 HammerX2              ; second sprite, relative to the first
 label E4CC HammerY2
+
+# ---- Collision with the level -------------------------------------------
+label DFB0 SplitMetatile          ; X = metatile table (bits 7-6), A unchanged
+label DF9A MetatileIsScenery      ; carry set: at or past FirstSceneryMetatile, not solid
+label DF96 FirstSceneryMetatile   ; per table: $24, $6D, $8A, $C6
+label DF8F MetatileIsUnhittable   ; carry set: solid, but hitting it from below only bumps
+label DF8B FirstUnhittableMetatile ; per table: $10, $61, $88, $C4
+note  DF8B Below this a head hit goes to HitBlockFromBelow (bricks, ? blocks,
+note  DF8B hidden blocks); from here up to FirstSceneryMetatile it just bumps
+note  DF8B (used blocks, stair blocks, pipes).
+label DEBD IsHiddenBlock          ; Z set for $5F/$60
+label DEDD IsSpringboardMetatile  ; carry set for $67/$68
+label DEC4 CheckSpringboard       ; on it: JumpGravity $70, launch speed $F9
+label DEE8 CheckPipeEntry
+note  DEE8 Down held with the player over metatiles $11 and $10 (an enterable
+note  DEE8 pipe top) starts a 48-frame pipe entry.
+label DE1C ClearBlockAndRedraw    ; e.g. a collected coin
+label E3F0 GetBlockAtOffset       ; block under an object at offset Y (table $E3B0)
+label E124 TurnEnemyAround        ; bump sound if it was a moving shell
+label E18E DefeatEnemyUpward      ; DefeatEnemy and a small hop
+label DC41 IsPlayerOutOfPlay      ; carry set: horizontally off screen, or at Y $D0 and below
