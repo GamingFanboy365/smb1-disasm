@@ -227,3 +227,15 @@ label C860 ShiftLiftPair         ; 12 pixels right, bound box 4
 label C882 RunActiveEnemy        ; by id: specials from $15 on, the rest RunStandardEnemy
 label C8E0 RunStandardEnemy      ; draw, box, floor, enemy and player collisions, behaviour
 label C934 NoBehaviour
+label CA37 StartEnemyJump        ; Y = upward speed; state bit 0 marks it airborne
+label CAE5 FallThenMoveX
+label D149 BowserFlameCheck      ; flames only in worlds 1-5 and 8
+label D17B DrawBowserBothHalves  ; the rear half follows 16 pixels behind, 8 lower
+label D5FE CarryIfStoodOn        ; StandPlayerOnEnemy while EnemyCounter is not negative
+label D671 CarryOnPairHalf
+label D800 CollectPowerUp        ; erase, points, power-up sound, then by PowerUpKind
+label D847 SetEngineStateY0      ; A = state, PlayerState 0
+label D9F1 BouncePlayerUp        ; PlayerYSpeed -4
+label D9FF ReverseThenHurt
+label DAAA NextEnemyPair
+label DB36 ReverseEnemy          ; negate X speed, flip EnemyMoveDir

@@ -133,3 +133,9 @@ label 07B7 Square1EnvTimer
 label 07B8 TriangleNoteLength
 label 07B9 TriangleNoteTimer
 label 07BA NoiseNoteTimer
+label F4A2 CountSquare1Sfx       ; PauseChimeTimer - 1; at 0 the effect stops
+label F568 CountSquare2Sfx       ; Square2SfxTimer - 1; at 0 the effect stops
+label F56D StopSquare2Sfx
+label F6A4 StartEventMusic       ; death also cuts both square effects
+label F6D4 StartAreaMusic
+label F73A Square2Track

@@ -562,3 +562,31 @@ label B620 StoreSpeedAbs
 label BA2D NextCannonSlot
 label BA1A UpdateCannonBullet    ; id $33 in this slot: erase off screen, else move and draw
 label B8AC DrawFlagOnPole
+
+label DDFF BlockedAtSide         ; StopPlayerAtSide
+label DE03 SidePipeTimers        ; PipeEntryTimer for a side pipe: page 0, or later pages
+label DE05 TouchCoin             ; clear the coin's cell, count it, CollectCoin
+label DE0E TouchAxe              ; victory mode, walk speed $18, the axe's cell cleared
+label DE88 StartClimbing         ; PlayerState 3, stopped, facing the vine
+label E0E2 EnemyNoFloor          ; red Koopa ($03) turns back; others start to fall
+label E0FC StoreStateThenWalls
+label E185 HammerBroFloor        ; id $05: lands, or is knocked from below by a bump
+label E252 EnemyBoxIfVisible     ; Temp0/Y = offscreen bit masks to test
+label E27C BuildEnemyBox         ; object X+1, relative position set 1
+label E3A3 ObjectBlockV          ; A = 0: vertical probe
+label E3A5 ObjectBlockAt
+label E946 SetFlipYThenDraw
+label EA4B DrawEnemyThreeRows    ; three DrawEnemyTileRow calls from DrawOamOffset
+label EB64 HideOffscreenColumns  ; by EnemyOffscreen bits
+label ECDE DrawFireball
+label 06F1 FireballOamOffset     ; per fireball
+label EF45 DrawPlayerWithGfx     ; A = PlayerGfxOffset: four rows, mirrors, throw pose, offscreen rows
+label F028 StandingPose          ; animation frame 0 of pose Y (adjusted for size)
+label F068 Cycle3Frames          ; AdvanceAnimFrame over 3 frames
+label F06D Cycle2Frames          ; AdvanceAnimFrame over 2 frames
+label F0D0 FrameToGfxOffset      ; A * 8 + PlayerGfxOffsets[Y]
+label F142 StoreRelPosRestoreX   ; StoreRelativePosition, X = ObjectSlot
+label F1BA OffscreenBitsAtOffset ; object X + A, bit set Y
+label F1C0 StoreOffscreenBits    ; for object X into set Y
+label F239 GetOffscreenY         ; vertical bits against the top and bottom
+label F282 DrawSpritePairBody    ; Temp3 bit 1 (facing left) swaps the tiles and sets the H flip
