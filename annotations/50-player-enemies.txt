@@ -365,3 +365,10 @@ label BB96 UpdateMiscObjects
 label BBFE CollectCoin           ; score, Coins, and an extra life at 100
 label BC30 UpdateScoreDisplay
 label BE41 SpawnBrickPieces      ; four shards with outward and upward speeds
+
+label 9118 EntryForTransition    ; EntranceY/EntranceAttributes row for AreaTransition 2-3
+label BBF8 PlayerCoinLastDigit   ; per player, offset from TopScore of the coin digits
+label BBFC PlayerScorePrintId    ; per player, what PrintNumbers draws for the score
+label C9D0 WalkerSpeedAdjust
+label CEDA LeapingCheepAttrs
+label D851 WinglessSpeeds        ; after losing wings: right, left

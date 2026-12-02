@@ -123,7 +123,7 @@ comment D173 HarderEnemies: shorter wait between Bowser's flames
 comment D1F9 HarderEnemies: Bowser's flame travels faster
 
 label 003C HammerBroJumpTimer  ; per slot: frames until the next jump
-label 03A2 HammerBroThrowTimer ; per slot: frames until the next hammer
+label 03A2 EnemyCounter        ; per slot: Hammer Bro throw countdown; lifts: player-on-lift marker
 note  C9D8 Hops between rows every 192-255 frames (high jump $FA or low $FD,
 note  C9D8 picked from its height and a random bit), throws a hammer every 48
 note  C9D8 frames (28 with HarderEnemies) while on screen, paces back and forth
@@ -162,3 +162,21 @@ note  D065 jumps when a random delay runs out, breathes fire on BowserFlameTimer
 note  D065 and, from world 6, also tries a hammer every 4 frames. If the player
 note  D065 gets past him he turns and follows to X $C8. Once he has fallen below
 note  D065 Y $E0 every enemy slot is cleared and spawning stops.
+
+label C226 CreateEnemy           ; state 0, then InitEnemy
+label C575 AllocPartnerSlot      ; first free slot for a two-part enemy (BowserPartSlot)
+label C5D8 SpawnAtRightEdge      ; Y = A, X = 32 pixels past the right edge
+label D071 ClearEnemySlots       ; slots 0-4, and SpawnRequest
+label C982 RunLiftKind           ; by id - $24
+label D410 MoveLift
+label D65B MoveLiftVertical
+label D614 CarryPlayerWithLift   ; PlayerX += Temp0
+label CB45 FlyHorizontally       ; Paratroopa $10's back-and-forth
+label CBDF BlooperPulse          ; the Blooper's up-and-down swimming
+label CD3C RunFireBar
+label CF6C ChooseLakituSpeed
+label D1EB MoveBowserFlame       ; speed $40, or $60 with HarderEnemies
+label DA05 FaceTowardPlayer
+label DC54 GetBoundBoxIndex      ; Y = slot * 4 + 4 into BoundBoxes
+label DFC1 EnemyFloorCollision
+label C8D7 DrawEnemyFull         ; offscreen bits, relative position, draw

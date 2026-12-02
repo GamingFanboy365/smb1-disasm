@@ -109,3 +109,4 @@ label F4D9 PowerUpSfxNotes
 label F4F8 VineSfxNotes
 label F62B BrickShatterSfxData
 label FFC9 BowserFlameSfxData
+array F90D F912

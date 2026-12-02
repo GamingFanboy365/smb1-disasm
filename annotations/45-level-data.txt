@@ -255,3 +255,4 @@ note  91BD Two bytes per world, one nibble per level (levels 1-2 in the first
 note  91BD byte, 3-4 in the second, odd levels in the high nibble). When a life
 note  91BD is lost after the screen has reached that page, the level restarts
 note  91BD there; otherwise from the beginning.
+array 98DD 98E4

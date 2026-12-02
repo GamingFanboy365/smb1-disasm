@@ -182,7 +182,7 @@ label 07BD Square2SfxTimer
 # Ranges written as Name+n
 array 0200 02FA
 array 0301 033F
-array 0341 037F
+array 0341 0362
 array 06A1 06AD
 array 07A7 07AD
 array 07D7 07F4
@@ -218,7 +218,7 @@ label 06DE PipeEntryTimer      ; 48 frames from CheckPipeEntry
 label 06EC BlockObjOamOffset
 label 06F3 MiscOamOffset
 label 072D ObjectDataOffset    ; per area object slot: offset of its 2 bytes
-label 0034 VictoryWalkPage     ; page to walk to after the castle
+label 0034 EnemyAuxDir         ; per slot: fire bar spin direction, lift movement; victory mode: page to walk to
 label 0701 PlayerAccel         ; whole part
 label 0702 PlayerAccelFraction
 label 0705 PlayerXSpeedFraction

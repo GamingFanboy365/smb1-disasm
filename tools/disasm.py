@@ -330,15 +330,21 @@ class Disassembler:
             self.labels[wanted_base] = self.name_for(wanted_base)
         for a, (base, off) in self.label_expr.items():
             self.label_expr[a] = f"{self.labels[base]}+{off}"
-        # A data reference just outside a named data table (e.g. Table-1,x when
-        # the index starts at 1) is written relative to that table rather than
-        # splitting it with a label of its own.
+        # A data reference inside a declared `array` range, or one byte either
+        # side of a named table (e.g. Table-1,x when the index starts at 1, or
+        # Table+1 for the second byte of pairs), is written relative to that
+        # table rather than splitting it with a label of its own.
         for a in sorted(self.data_refs):
             if a in self.ann.labels or a in self.insn or a in self.label_expr:
                 continue
             if a in self.code_targets or a in self.jsr_targets:
                 continue
-            for delta in (1, -1, 2, -2, 3, -3, 4, -4, 5, -5):
+            ref = self.array_ref(a)
+            if ref:
+                self.labels.pop(a, None)
+                self.label_expr[a] = ref
+                continue
+            for delta in (1, -1):
                 near = a + delta
                 if near in self.ann.labels and near not in self.insn and near in self.labels:
                     self.labels.pop(a, None)
