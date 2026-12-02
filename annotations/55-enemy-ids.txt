@@ -197,3 +197,14 @@ label D1D1 FlameDelays
 label 0367 FlameDelayIndex
 label D7C4 HammerPlayerCollision ; every other frame; on contact it bounces back once and hurts
 label 06BE HammerHitFlag         ; per misc slot: set while touching the player
+
+label CE8E FireBarBallOffset     ; A = angle, Temp0 = ball: Temp1/Temp2 X/Y distance, Temp3 sign bits
+label CCC7 FireBarDistances
+label CD2E FireBarBallRows       ; per ball: its row in FireBarDistances
+label CDBB PlaceFireBarBall      ; next sprite from the offsets; hidden more than $58 pixels sideways
+label CE08 FireBarHitCheck       ; tile, then hurts the player within 8 pixels of a ball
+label CD3A FireBarPlayerHeights  ; further points checked down a big player's body
+label 0388 FireBarSpeed          ; per slot; MoveLift adds it to the angle kept in EnemyYSpeed
+note  CD3C The angle has 32 steps. Short bars (ids below $1F) draw 6 balls, long
+note  CD3C ones 12; from the seventh ball on, a long bar borrows the sprites of the
+note  CD3C slot in BowserPartSlot. Long bars skip angles 8 and $18.

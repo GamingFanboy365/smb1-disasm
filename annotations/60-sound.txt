@@ -110,3 +110,26 @@ label F4F8 VineSfxNotes
 label F62B BrickShatterSfxData
 label FFC9 BowserFlameSfxData
 array F90D F912
+
+label F381 SetSquare1Regs        ; Y = sweep, X = volume/duty
+label F388 SetSquare1RegsPitch   ; then A = note
+label F39F SetSquare2Regs        ; X = volume/duty, Y = sweep
+label F3A6 SetSquare2RegsPitch
+label F4A7 StopSquare1Sfx        ; clears the effect and restarts the channel
+label F571 RestartSquare2        ; channel off and on again
+label F8D8 MusicEnvelopeStart    ; A = envelope steps, X = $82, Y = $7F (no sweep)
+label F8F4 MusicEnvelopeVolume   ; Y = steps left: volume byte for the tune playing
+label FF96 EnvelopeCastleClear   ; 4 steps
+label FF9A EnvelopeArea          ; 8 steps, area tunes except water
+label FFA2 EnvelopeLong          ; $28 steps: water and the other event tunes
+note  F8D8 Both squares take a volume curve while music plays: the curve is
+note  F8D8 read backwards as the step count runs down, one step per frame. Death,
+note  F8D8 event $10 and stop requests ($91) leave the volume alone.
+label 07B3 Square2NoteLength     ; reloads Square2NoteTimer
+label 07B4 Square2NoteTimer      ; frames until square 2 reads its next byte
+label 07B5 Square2EnvTimer
+label 07B6 Square1NoteTimer
+label 07B7 Square1EnvTimer
+label 07B8 TriangleNoteLength
+label 07B9 TriangleNoteTimer
+label 07BA NoiseNoteTimer
