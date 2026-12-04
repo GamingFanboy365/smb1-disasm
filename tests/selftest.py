@@ -62,12 +62,36 @@ def roundtrip(rom_bytes, ann_dir, work):
     return (out / "out.nes").read_bytes()[16:] == rom_bytes[16:]
 
 
+def roundtrip_at(rom_bytes, base, work):
+    """The disk version's path: a program at another base address."""
+    prg = bytearray(rom_bytes[16:16 + 0x8000])
+    for vec in (0x7FFA, 0x7FFC, 0x7FFE):
+        target = base + (prg[vec] | prg[vec + 1] << 8) - 0x8000
+        prg[vec], prg[vec + 1] = target & 0xFF, target >> 8
+    dis = disasm.Disassembler(bytes(prg), disasm.Annotations(), base)
+    dis.run()
+    dis.build_labels()
+    (work / "base.s").write_text(dis.emit("selftest"))
+    (work / "base.cfg").write_text(
+        f"MEMORY {{ PRG: start = ${base:04X}, size = $8000, type = ro, file = %O; }}\n"
+        f"SEGMENTS {{ PRG: load = PRG, type = ro, start = ${base:04X}; }}\n")
+    run(["ca65", "-o", str(work / "base.o"), str(work / "base.s")])
+    run(["ld65", "-C", str(work / "base.cfg"), "-o", str(work / "base.bin"), str(work / "base.o")])
+    return (work / "base.bin").read_bytes() == bytes(prg)
+
+
 def main():
     count = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     ann = disasm.Annotations()
     for path in sorted((ROOT / "annotations").glob("*.txt")):
         ann.load(path)
     print(f"annotations: {len(ann.labels)} labels parsed OK")
+    for folder in sorted(p for p in (ROOT / "annotations").iterdir() if p.is_dir()):
+        release = disasm.Annotations()
+        for path in sorted(folder.glob("*.txt")):
+            release.load(path)
+        release.relocate(0x6000, 0xDFFF, 0x2000)   # must not trip over anything
+        print(f"annotations/{folder.name}: {len(release.labels)} labels parsed OK")
 
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -82,7 +106,11 @@ def main():
                 if not ok:
                     failures += 1
                     print(f"FAIL: seed {seed} with {ann_dir.name}")
-    total = count * 2
+        for seed in range(count // 4):
+            if not roundtrip_at(synthetic_rom(random.Random(1000 + seed)), 0x6000, work):
+                failures += 1
+                print(f"FAIL: seed {1000 + seed} at base $6000")
+    total = count * 2 + count // 4
     print(f"round-trip: {total - failures}/{total} synthetic images rebuilt byte-identically")
     return 1 if failures else 0
 

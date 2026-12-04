@@ -102,10 +102,10 @@ in `90-nwc.txt`.
 ## Famicom Disk System
 
 The disk version needs more than a patch. It is the same program relocated
-to `$6000-$DFFF` with a slightly different layout, so it has to be
-reassembled at `$8000` rather than byte-copied. That conversion is still to
-do. See [fds.md](fds.md) for the disk format, the BIOS and what the game
-uses of it.
+to `$6000-$DFFF` with a slightly different layout, so `byor.py` disassembles
+it with `annotations/fds/` and reassembles it at `$8000` rather than
+copying bytes. See [fds.md](fds.md) for the disk format, the BIOS, what the
+game uses of it and the conversion.
 
 ## Releases already on NROM
 

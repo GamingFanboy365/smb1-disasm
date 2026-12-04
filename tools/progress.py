@@ -29,10 +29,8 @@ START, END = "<!-- progress:start -->", "<!-- progress:end -->"
 
 def measure(rom):
     prg, _, digest, _ = disasm.load_rom(rom)
-    ann = disasm.Annotations()
-    for path in sorted(disasm.annotation_dir(ROOT, digest).glob("*.txt")):
-        ann.load(path)
-    dis = disasm.Disassembler(prg, ann)
+    ann = disasm.load_annotations(ROOT, digest)
+    dis = disasm.Disassembler(prg, ann, disasm.BASE.get(digest, disasm.PRG_BASE))
     dis.run()
     dis.build_labels()
     named = set(ann.labels)
@@ -40,7 +38,7 @@ def measure(rom):
     subs = {a for a in dis.jsr_targets if dis.in_rom(a)}
     code = {op for m, mode, op, _ in dis.insn.values() if m == "jmp" and mode == "abs"}
     code |= {t for targets in dis.tables.values() for t in targets}
-    code |= {dis.w(0xFFFA), dis.w(0xFFFC)}
+    code |= {dis.w(dis.vectors), dis.w(dis.vectors + 2)}
     code = {a for a in code if a in dis.insn} - subs
     data = {a for a in dis.labels if a not in dis.insn}
     ram = set()
@@ -68,10 +66,11 @@ def previous_rating(release):
     return int(m.group(1)) if m else 0
 
 
-def render(rows, overall, europe=None, nwc=None):
+def render(rows, overall, europe=None, nwc=None, fds=None):
     pct = round(100 * overall)
     eu = round(100 * europe) if europe is not None else previous_rating("Super Mario Bros. (Europe)")
     nw = round(100 * nwc) if nwc is not None else previous_rating("Nintendo World Championships 1990 (SMB1 part)")
+    fd = round(100 * fds) if fds is not None else previous_rating("Super Mario Bros. (Famicom Disk System)")
     lines = [
         "| Release | Rating | Notes |",
         "|---------|--------|-------|",
@@ -81,7 +80,7 @@ def render(rows, overall, europe=None, nwc=None):
         f"| Super Mario Bros. (Europe) | {eu}% | names carried over by `tools/port_annotations.py`; differences in `annotations/europe/90-europe.txt` |",
         f"| Super Mario Bros. 25th Anniversary (Australia) | {eu}% | same program as Europe, new ? block graphics |",
         f"| Nintendo World Championships 1990 (SMB1 part) | {nw}% | `tools/byor.py` image; differences in `annotations/nwc/90-nwc.txt` |",
-        "| Super Mario Bros. (Famicom Disk System) | 0% | identified; conversion to NROM still to do |",
+        f"| Super Mario Bros. (Famicom Disk System) | {fd}% | the disk image itself, or `tools/byor.py`'s NROM image of it; differences in `annotations/fds/90-fds.txt` |",
         "| Game & Watch: Super Mario Bros. (2020) | 0% | no dump yet |",
         "",
         "Retail breakdown (named by hand / total):",
@@ -102,11 +101,13 @@ def main(argv=None):
     ap.add_argument("--readme", action="store_true", help="update README.md")
     ap.add_argument("--europe", help="a European (or 25th Anniversary) dump to rate as well")
     ap.add_argument("--nwc", help="tools/byor.py's image of the competition cart to rate as well")
+    ap.add_argument("--fds", help="the Famicom Disk System image to rate as well")
     args = ap.parse_args(argv)
     rows, overall = measure(args.rom)
     europe = measure(args.europe)[1] if args.europe else None
     nwc = measure(args.nwc)[1] if args.nwc else None
-    text = render(rows, overall, europe, nwc)
+    fds = measure(args.fds)[1] if args.fds else None
+    text = render(rows, overall, europe, nwc, fds)
     print(text)
     if args.readme:
         readme = ROOT / "README.md"

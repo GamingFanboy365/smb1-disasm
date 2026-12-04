@@ -36,7 +36,7 @@ $(BUILD)/chr.o: src/chr.s $(BUILD)/disasm.stamp
 	$(CA65) --bin-include-dir $(BUILD) -o $@ $<
 
 $(BUILD)/smb1.nes: src/nrom.cfg $(OBJS)
-	$(LD65) -C src/nrom.cfg -o $@ $(OBJS)
+	$(LD65) -C $(BUILD)/link.cfg -o $@ $(OBJS)
 
 # The 16-byte header isn't game data and dumps disagree on its format
 # (iNES 1.0 vs NES 2.0), so only PRG+CHR must match; a header difference
@@ -65,7 +65,7 @@ test:
 # Recount annotation coverage and write the ratings into README.md.
 .PHONY: progress wiki port
 progress:
-	$(PYTHON) tools/progress.py $(ROM) --readme $(if $(EUROPE),--europe $(EUROPE)) $(if $(NWC),--nwc $(NWC))
+	$(PYTHON) tools/progress.py $(ROM) --readme $(if $(EUROPE),--europe $(EUROPE)) $(if $(NWC),--nwc $(NWC)) $(if $(FDS),--fds $(FDS))
 
 # Carry the retail annotations over to another release:
 #   make port OTHER=europe.nes RELEASE=europe

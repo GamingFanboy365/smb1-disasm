@@ -76,24 +76,55 @@ vectors:
   register `$4025`, then executes `CLI`.
 - **No writes into `$6000-$DFFF`:** the program treats its own RAM as if it
   were ROM.
-- **The same game:** 10,699 instructions, as in the cartridge, arranged
-  almost the same way about `$2000` lower in memory. The reset code starts
-  with `CLD`; the cartridge's leading `SEI` isn't there.
+- **The same game:** 10,704 instructions, the cartridge's 10,699 less its
+  first `SEI` plus the six added below, arranged almost the same way about
+  `$2000` lower in memory.
 
-Since the game leaves its RAM untouched and needs nothing from the BIOS once
-it's running, it can live in ROM. That is why it can be converted to a plain
-NROM cartridge.
+## Differences from the cartridge
 
-## Converting to NROM (to do)
+`tools/port_annotations.py` lines the disk program up against the
+cartridge's: all but four places match instruction for instruction
+(`annotations/fds/00-alignment.txt`). They are described in
+`annotations/fds/90-fds.txt`:
 
-The program can't simply be copied to `$8000`. Its layout differs a little
-from the cartridge's, so every absolute address and pointer into
-`$6000-$DFFF` must move up by `$2000`. That includes the pointer tables
-split into low and high bytes. The plan is to disassemble the disk program
-with the same tooling, label its pointer tables, and reassemble it at
-`$8000`. Two start-up details also need care on a cartridge:
+| Disk | Cartridge | Change |
+|---|---|---|
+| `$6000` | `$8000` | reset starts with `CLD`; the cartridge's leading `SEI` isn't there |
+| `$604E` | `$804F` | `LDA #$27`, `STA $4025`, `CLI` added before NMI is turned on |
+| `$6087` | (none) | a `CLI` in front of the NMI code; the NMI vector points at it |
+| `$70E2` | `$90DC` | the RAM clear skips `$0100-$0103` as well |
 
-- The `STA $4025` does nothing without the RAM adapter. It can stay.
-- After `CLI`, the APU frame-counter interrupt could fire before the sound
-  engine first writes `$4017`. The conversion has to disable that interrupt
-  or keep `SEI` in place.
+The cartridge also has 12 unused `$FF` bytes after `RTS` instructions
+(`$9BF6-$9BF7`, `$D6D6-$D6D8`, `$E432`, `$F2CA-$F2CF`). The disk has only two
+of them, just before the sound engine, which makes room for the added code:
+from the sound engine (`$D2D0` on disk, `$F2D0` on the cartridge) to the
+vectors, everything is exactly `$2000` lower.
+
+## Building it
+
+`make ROM=game.fds` takes the disk side, with or without its 16-byte `FDS`
+header. The generator reads the files out of it, lays the program and
+graphics out like a cartridge image and links the program at `$6000`. The
+rebuilt program and graphics are compared with the disk's.
+
+## Converting to NROM
+
+```bash
+python3 tools/byor.py game.fds -o smb1-fds.nes
+```
+
+The program can't simply be copied to `$8000`, because every absolute
+address and pointer into it, including the pointer tables split into low and
+high bytes, must move up by `$2000`. `byor.py` generates the source from the
+disk with `annotations/fds/`, which declares every pointer, and assembles it
+twice: at `$6000`, where it must give back the disk program (a check on the
+annotations), and at `$8000` for the cartridge. Two bytes then change:
+
+- Both `CLI`s become `SEI`. A cartridge has no IRQ handler: the IRQ vector
+  holds `$FFF0`, as on the retail cartridge, and the APU frame interrupt is
+  only switched off by the sound engine, once per frame.
+- The `STA $4025` stays. Nothing answers at that address on NROM.
+
+The result is the disk version of the game laid out as on the disk, with the
+disk's graphics as CHR ROM. `make` accepts it too and uses `annotations/fds/`
+moved up by `$2000`.

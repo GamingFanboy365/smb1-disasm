@@ -40,8 +40,8 @@ def load_retail_annotations():
     return ann
 
 
-def trace(prg, ann):
-    d = disasm.Disassembler(prg, ann)
+def trace(prg, ann, base=disasm.PRG_BASE):
+    d = disasm.Disassembler(prg, ann, base)
     d.run()
     return d
 
@@ -50,7 +50,7 @@ def norm(d, a):
     m, mode, op, length = d.insn[a]
     if mode == "rel":
         return (m, "rel")
-    if op is not None and op >= ROM_BASE and mode not in ("imm",):
+    if op is not None and d.in_rom(op) and mode not in ("imm",):
         return (m, mode, "ROM")
     return (m, mode, op)
 
@@ -94,7 +94,7 @@ class Mapper:
                 self.data.setdefault(a + k, b + k)
         _, mode, op, _ = ra
         _, _, op2, _ = rb
-        if op is not None and op2 is not None and op >= ROM_BASE and op2 >= ROM_BASE \
+        if op is not None and op2 is not None and self.r.in_rom(op) and self.o.in_rom(op2) \
                 and mode not in ("imm", "rel"):
             self.data.setdefault(op, op2)
 
@@ -110,8 +110,8 @@ class Mapper:
 
     def pointers(self, ann, oprg_ann):
         """Pair the targets of pointer tables (words, splitptr)."""
-        rb = lambda a: self.r.prg[a - ROM_BASE]  # noqa: E731
-        ob = lambda a: self.o.prg[a - ROM_BASE]  # noqa: E731
+        rb = self.r.b
+        ob = self.o.b
         for s, e in ann.words:
             b = self.code.get(s) or self.data.get(s)
             if b is None:
@@ -119,7 +119,7 @@ class Mapper:
             for k in range(0, e - s + 1, 2):
                 t1 = rb(s + k) | rb(s + k + 1) << 8
                 t2 = ob(b + k) | ob(b + k + 1) << 8
-                if t1 >= ROM_BASE and t2 >= ROM_BASE:
+                if self.r.in_rom(t1) and self.o.in_rom(t2):
                     self.data.setdefault(t1, t2)
         for lo, hi, n in ann.splitptrs:
             b1, b2 = self.data.get(lo), self.data.get(hi)
@@ -128,7 +128,7 @@ class Mapper:
             for k in range(n):
                 t1 = rb(lo + k) | rb(hi + k) << 8
                 t2 = ob(b1 + k) | ob(b2 + k) << 8
-                if t1 >= ROM_BASE and t2 >= ROM_BASE:
+                if self.r.in_rom(t1) and self.o.in_rom(t2):
                     self.data.setdefault(t1, t2)
 
     def finish(self):
@@ -158,7 +158,7 @@ class Mapper:
         if a - a0 > 0x100 or any(a0 < c <= a for c in self.r.insn):
             return None
         b = self.known[a0] + (a - a0)
-        if b > 0xFFFF or b in self.ocode:
+        if not self.o.in_rom(b) or b in self.ocode:
             return None
         return b
 
@@ -179,9 +179,10 @@ class Mapper:
         guess = a if i < 0 else self.known[self.keys[i]] + (a - self.keys[i])
         for length in (8, 16, 32):
             pat = self.r.prg[a - ROM_BASE:a - ROM_BASE + length]
-            hits = [b for b in range(max(ROM_BASE, guess - window),
-                                     min(0x10000 - length, guess + window))
-                    if self.o.prg[b - ROM_BASE:b - ROM_BASE + length] == pat]
+            ob = self.o.base
+            hits = [b for b in range(max(ob, guess - window),
+                                     min(self.o.top + 1 - length, guess + window))
+                    if self.o.prg[b - ob:b - ob + length] == pat]
             if len(hits) == 1:
                 return hits[0]
             if not hits:
@@ -199,12 +200,16 @@ class Mapper:
         return b, be
 
 
-def build_other_annotations(m, retail_ann, first):
+def build_other_annotations(m, retail_ann, first, rprg=None, oprg=None, obase=ROM_BASE):
     """Trace directives for the other program from the current mapping."""
     ann = disasm.Annotations()
     if first:
-        je = 0x8E04
-        ann.jumpengines.add(je)
+        # Find the jump-table dispatcher by its first bytes.
+        for je in retail_ann.jumpengines:
+            pat = rprg[je - ROM_BASE:je - ROM_BASE + 12]
+            k = oprg.find(pat)
+            if k >= 0:
+                ann.jumpengines.add(obase + k)
         return ann
     for a in retail_ann.jumpengines:
         b = m.addr(a)
@@ -283,14 +288,15 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     rprg = disasm.load_rom(args.retail)[0]
-    oprg = disasm.load_rom(args.other, allow_unknown=True)[0]
+    oprg, _, odigest, _ = disasm.load_rom(args.other, allow_unknown=True)
+    obase = disasm.BASE.get(odigest, ROM_BASE)
     retail_ann = load_retail_annotations()
     R = trace(rprg, retail_ann)
 
     m = None
     for step in range(4):
-        other_ann = build_other_annotations(m, retail_ann, m is None)
-        O = trace(oprg, other_ann)
+        other_ann = build_other_annotations(m, retail_ann, m is None, rprg, oprg, obase)
+        O = trace(oprg, other_ann, obase)
         m = Mapper(R, O)
         m.align()
         m.tables()

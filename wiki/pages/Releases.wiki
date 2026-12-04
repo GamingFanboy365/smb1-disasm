@@ -15,7 +15,7 @@
 |-
 | ''Nintendo World Championships 1990'' || competition version (see below)
 |-
-| Famicom Disk System (Japan) || the program rearranged to run from the disk adapter's memory
+| Famicom Disk System (Japan) || the same game, moved to run from the disk adapter's memory (see below)
 |}
 
 == European version ==
@@ -48,7 +48,14 @@ The competition cartridge runs the game as a timed event, so its version is buil
 * At game over the run also ends and control returns to the event program.
 * Pressing B after the 8-4 ending still unlocks the second quest; the next automatic start then plays it.
 
-The repository's <code>tools/byor.py</code> can turn the multi-game cartridges back into the retail game.
+== Famicom Disk System ==
+The disk version plays exactly like the cartridge: its levels, speeds, timers, music and graphics are the same, and the graphics file on the disk is identical to the cartridge's graphics chip. What changed is where the program runs. The disk adapter loads it into its memory, at addresses 8 KB lower than on a cartridge, and the program was rearranged to fit:
+* A few start-up instructions differ, and the program switches interrupts on, which the cartridge never does.
+* Clearing memory at start-up leaves four more bytes alone.
+* Most of the unused filler bytes the cartridge has between routines are gone, which makes room for those changes.
+The game never calls the disk system's built-in routines and never writes to the disk, so the top score is not saved.
+
+The repository's <code>tools/byor.py</code> can turn the multi-game cartridges back into the retail game, and the disk version into a cartridge image.
 
 == See also ==
 * [[History]]

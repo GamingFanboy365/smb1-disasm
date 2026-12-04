@@ -33,8 +33,12 @@ KNOWN_DUMPS = {
     "0c4992fc08d2278697339d3b48066e7b5f943598": "Super Mario Bros. (Europe)",
     # Same program as Europe; only the ? block graphics differ.
     "25b322a4be1c982f3b433857fef495f28e46927b": "Super Mario Bros. 25th Anniversary (Australia)",
+    # The Famicom Disk System side (65500 bytes, no fwNES header).
+    "383ad8e3890a95de9595f0a6087648f51177da13": "Super Mario Bros. (Famicom Disk System, Japan)",
     # tools/byor.py's NROM image of the Nintendo World Championships 1990 cart.
     "717f6a347863729b220c13f1a1f86095a1e2cc5a": "Nintendo World Championships 1990, SMB1 (from tools/byor.py)",
+    # tools/byor.py's NROM image of the disk version.
+    "8d8f5f7d220bfc24eefe657afce31ee77679d1a8": "Super Mario Bros. (Famicom Disk System), NROM (from tools/byor.py)",
 }
 
 # Which annotation set applies: "" is annotations/ itself, anything else a
@@ -45,6 +49,8 @@ RELEASE = {
     "0c4992fc08d2278697339d3b48066e7b5f943598": "europe",
     "25b322a4be1c982f3b433857fef495f28e46927b": "europe",
     "717f6a347863729b220c13f1a1f86095a1e2cc5a": "nwc",
+    "383ad8e3890a95de9595f0a6087648f51177da13": "fds",
+    "8d8f5f7d220bfc24eefe657afce31ee77679d1a8": "fds",
 }
 
 
@@ -53,12 +59,69 @@ def annotation_dir(root, digest):
     return pathlib.Path(root) / "annotations" / RELEASE.get(digest, "")
 
 
+def load_annotations(root, digest, folder=None):
+    """Every *.txt of a dump's annotation folder, moved by SHIFT if it has one."""
+    ann = Annotations()
+    for path in sorted(pathlib.Path(folder or annotation_dir(root, digest)).glob("*.txt")):
+        ann.load(path)
+    if digest in SHIFT:
+        lo, hi, delta = SHIFT[digest]
+        ann.relocate(lo, hi, delta)
+    return ann
+
+
 class RomError(Exception):
     pass
 
 
+# Dumps whose program isn't at $8000 (the disk version runs at $6000).
+BASE = {
+    "383ad8e3890a95de9595f0a6087648f51177da13": 0x6000,
+}
+# Images whose annotations were written for the same program at another
+# address: (first, last, offset) of the range to move.
+SHIFT = {
+    # tools/byor.py's NROM image of the disk version: the disk program at $8000.
+    "8d8f5f7d220bfc24eefe657afce31ee77679d1a8": (0x6000, 0xDFFF, 0x2000),
+}
+NES_HEADER = bytes.fromhex("4e45531a020101080000000002000001")  # as src/header.s
+
+
+def load_fds(data):
+    """Program ($6000-$DFFF) and CHR files of a Famicom Disk System side.
+
+    Accepts the raw disk side or one with a 16-byte "FDS\\x1a" header. The
+    blocks are: disk info (type 1), file count (2), then a header (3) and
+    data (4) per file; headers give the load address, size and kind.
+    """
+    if data[:4] == b"FDS\x1a":
+        data = data[16:]
+    if data[:15] != b"\x01*NINTENDO-HVC*":
+        raise RomError("not a Famicom Disk System image")
+    side = data[:65500]
+    prg = bytearray(PRG_SIZE)
+    chr_ = bytearray(CHR_SIZE)
+    i = 56 + 2
+    while i < len(side) and side[i] == 3:
+        addr = side[i + 11] | side[i + 12] << 8
+        size = side[i + 13] | side[i + 14] << 8
+        kind = side[i + 15]
+        body = side[i + 17:i + 17 + size]
+        if kind == 0 and 0x6000 <= addr and addr + size <= 0xE000:
+            prg[addr - 0x6000:addr - 0x6000 + size] = body
+        elif kind == 1 and addr == 0 and size == CHR_SIZE:
+            chr_[:] = body
+        i += 17 + size
+    return bytes(prg), bytes(chr_), hashlib.sha1(side).hexdigest()
+
+
 def load_rom(path, allow_unknown=False):
     data = pathlib.Path(path).read_bytes()
+    if data[:4] == b"FDS\x1a" or data[:15] == b"\x01*NINTENDO-HVC*":
+        prg, chr_, digest = load_fds(data)
+        if digest not in KNOWN_DUMPS and not allow_unknown:
+            raise RomError(f"{path}: disk SHA-1 {digest} is not a known dump")
+        return prg, chr_, digest, 0
     if len(data) < 16 or data[:4] != b"NES\x1a":
         raise RomError(f"{path}: not an iNES image (missing 'NES\\x1a' magic)")
     prg_banks, chr_banks, flags6, flags7 = data[4], data[5], data[6], data[7]
@@ -188,14 +251,35 @@ class Annotations:
             names[name] = addr
 
 
+    def relocate(self, lo, hi, delta):
+        """Move every address in lo..hi by delta (for a relocated copy of a program)."""
+        def mv(a):
+            return a + delta if lo <= a <= hi else a
+        self.labels = {mv(a): v for a, v in self.labels.items()}
+        self.notes = {mv(a): v for a, v in self.notes.items()}
+        self.comments = {mv(a): v for a, v in self.comments.items()}
+        self.code = {mv(a) for a in self.code}
+        self.data = [(mv(a), mv(b)) for a, b in self.data]
+        self.words = [(mv(a), mv(b)) for a, b in self.words]
+        self.jumpengines = {mv(a) for a in self.jumpengines}
+        self.jumptables = {mv(a): n for a, n in self.jumptables.items()}
+        self.splitptrs = [(mv(a), mv(b), n) for a, b, n in self.splitptrs]
+        self.arrays = [(mv(a), mv(b)) for a, b in self.arrays]
+
+
 def in_ranges(addr, ranges):
     return any(a <= addr <= b for a, b in ranges)
 
 
 class Disassembler:
-    def __init__(self, prg, ann):
+    def __init__(self, prg, ann, base=PRG_BASE):
         self.prg = prg
         self.ann = ann
+        # The program occupies base .. base+$7FFF; its vectors are the last six
+        # bytes ($FFFA on a cartridge, $DFFA for the disk version at $6000).
+        self.base = base
+        self.top = base + len(prg) - 1
+        self.vectors = self.top - 5
         self.insn = {}          # addr -> (mnemonic, mode, operand, length)
         self.code_bytes = set()
         self.jsr_targets = set()
@@ -208,18 +292,17 @@ class Disassembler:
         self.warnings = []
 
     def b(self, addr):
-        return self.prg[addr - PRG_BASE]
+        return self.prg[addr - self.base]
 
     def w(self, addr):
         return self.b(addr) | (self.b(addr + 1) << 8)
 
-    @staticmethod
-    def in_rom(addr):
-        return PRG_BASE <= addr <= 0xFFFF
+    def in_rom(self, addr):
+        return self.base <= addr <= self.top
 
     def is_data(self, addr):
         return in_ranges(addr, self.ann.data) or in_ranges(addr, self.ann.words) \
-            or addr >= VECTORS or addr in self.word_slots or (addr - 1) in self.word_slots \
+            or self.vectors <= addr <= self.top or addr in self.word_slots or (addr - 1) in self.word_slots \
             or addr in self.byte_ptrs
 
     # ---- tracing -------------------------------------------------------
@@ -240,7 +323,7 @@ class Disassembler:
                     break
                 mnem, mode = OPCODES[op]
                 length = MODE_LEN[mode]
-                if addr + length - 1 > 0xFFFF:
+                if addr + length - 1 > self.top:
                     break
                 operand = None
                 if length == 2:
@@ -273,13 +356,13 @@ class Disassembler:
                 addr = nxt
 
     def run(self):
-        nmi, reset = self.w(0xFFFA), self.w(0xFFFC)
-        entries = [(nmi, 0xFFFA), (reset, 0xFFFC)] + [(a, a) for a in sorted(self.ann.code)]
+        nmi, reset = self.w(self.vectors), self.w(self.vectors + 2)
+        entries = [(nmi, self.vectors), (reset, self.vectors + 2)] + [(a, a) for a in sorted(self.ann.code)]
         self.code_targets.update(a for a, _ in entries)
         for a, b in self.ann.words:
             for slot in range(a, b + 1, 2):
                 self.word_slots[slot] = self.w(slot)
-        for slot in range(VECTORS, 0x10000, 2):
+        for slot in range(self.vectors, self.top + 1, 2):
             self.word_slots[slot] = self.w(slot)
         for lo, hi, count in self.ann.splitptrs:
             for i in range(count):
@@ -302,10 +385,10 @@ class Disassembler:
                     stop = len(entries) >= fixed
                 else:
                     all_targets = {t for v in self.tables.values() for t in v}
-                    target = self.w(slot) if slot + 1 <= 0xFFFF else 0
+                    target = self.w(slot) if slot + 1 <= self.top else 0
                     stop = (slot in self.code_bytes or slot + 1 in self.code_bytes
                             or slot in all_targets or slot in self.ann.labels
-                            or not (PRG_BASE <= target < VECTORS)
+                            or not (self.base <= target < self.vectors)
                             or self.is_data(slot) or self.is_data(slot + 1))
                 if stop:
                     self.table_done.add(site)
@@ -317,7 +400,7 @@ class Disassembler:
                 self.trace([(target, slot)])
                 changed = True
         for slot, target in self.word_slots.items():
-            if slot < VECTORS and self.in_rom(target) and target not in self.insn:
+            if slot < self.vectors and self.in_rom(target) and target not in self.insn:
                 self.data_refs.add(target)
 
     # ---- emission ------------------------------------------------------
@@ -339,7 +422,7 @@ class Disassembler:
         wanted |= {t for t in self.word_slots.values() if self.in_rom(t)}
         wanted |= {t for _, t in self.byte_ptrs.values() if self.in_rom(t)}
         wanted |= {a for a in self.ann.notes if self.in_rom(a)}
-        irq = self.w(0xFFFE)
+        irq = self.w(self.vectors + 4)
         if self.in_rom(irq):
             wanted.add(irq)
         self.labels = {}
@@ -461,7 +544,7 @@ class Disassembler:
         p(".segment \"PRG\"")
         p("")
 
-        addr = PRG_BASE
+        addr = self.base
         pending = []  # data bytes waiting to be flushed
 
         def flush():
@@ -472,7 +555,7 @@ class Disassembler:
             p(f"    .byte {hexes:<64} ; {start:04X}")
             pending.clear()
 
-        while addr <= 0xFFFF:
+        while addr <= self.top:
             if addr in self.labels or addr in self.ann.notes:
                 flush()
                 if addr in self.ann.notes:
@@ -495,14 +578,14 @@ class Disassembler:
             if addr in self.word_slots:
                 flush()
                 target = self.word_slots[addr]
-                ref = self.rom_ref(target) if self.in_rom(target) else f"${target:04X}"
+                ref = self.rom_ref(target) if self.in_rom(target) else self.ram_ref(target, 2)
                 p(f"    {'.word ' + ref:<36} ; {addr:04X}" + (f"  {cmt}" if cmt else ""))
                 addr += 2
                 continue
             if addr in self.byte_ptrs:
                 flush()
                 op, target = self.byte_ptrs[addr]
-                ref = self.rom_ref(target) if self.in_rom(target) else f"${target:04X}"
+                ref = self.rom_ref(target) if self.in_rom(target) else self.ram_ref(target, 2)
                 p(f"    {f'.byte {op}({ref})':<36} ; {addr:04X}" + (f"  {cmt}" if cmt else ""))
                 addr += 1
                 continue
@@ -556,11 +639,10 @@ def main(argv=None):
         return 1
 
     ann_dir = pathlib.Path(args.annotations) if args.annotations else annotation_dir(root, digest)
-    ann = Annotations()
-    for path in sorted(ann_dir.glob("*.txt")):
-        ann.load(path)
+    ann = load_annotations(root, digest, ann_dir)
 
-    dis = Disassembler(prg, ann)
+    base = BASE.get(digest, PRG_BASE)
+    dis = Disassembler(prg, ann, base)
     dis.run()
     dis.build_labels()
     source = dis.emit(digest)
@@ -572,7 +654,14 @@ def main(argv=None):
     # Reference image for the round-trip check: original header + PRG + CHR,
     # minus any trailing bytes some dumps carry.
     header = pathlib.Path(args.rom).read_bytes()[:16]
+    if base != PRG_BASE:
+        # The disk version: its program laid out like a cartridge image, for
+        # the round-trip comparison only.
+        header = NES_HEADER
     (out / "baserom.nes").write_bytes(header + prg + chr_)
+    # Linker layout: the program starts at its own base address.
+    cfg = (root / "src" / "nrom.cfg").read_text().replace("$8000, size", f"${base:04X}, size")
+    (out / "link.cfg").write_text(cfg.replace("start = $8000;", f"start = ${base:04X};"))
     # TV timing for src/header.s: the dump's own NES 2.0 value, else multi-region.
     timing = header[12] & 3 if (header[7] & 0x0C) == 0x08 else 2
     (out / "header.inc").write_text(f"TIMING = ${timing:02X}\n")

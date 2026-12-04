@@ -13,8 +13,11 @@ docs/mappers.md for the boards involved and why NROM is the target.
 
 import argparse
 import hashlib
+import os
 import pathlib
+import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import disasm  # noqa: E402
@@ -28,6 +31,8 @@ NROM_HEADER = bytes([0x4E, 0x45, 0x53, 0x1A, 2, 1, 0x01, 0x08,
                      0, 0, 0, 0, 0x02, 0, 0, 0x01])
 
 RETAIL_SHA1 = "facee9c577a5262dbe33ac4930bb0b58c8c037f7"  # Super Mario Bros. (World)
+FDS_SHA1 = "383ad8e3890a95de9595f0a6087648f51177da13"     # the disk side
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 class Image:
@@ -117,6 +122,59 @@ def from_nwc(data):
     return img
 
 
+def assemble(source, base):
+    """Assemble a generated source with ca65/ld65 into a 32K program at base."""
+    cfg = ("MEMORY { PRG: start = $%04X, size = $8000, type = ro, file = %%O, "
+           "fill = yes, fillval = $FF; }\n"
+           "SEGMENTS { PRG: load = PRG, type = ro, start = $%04X; }\n") % (base, base)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+        (tmp / "prg.s").write_text(source)
+        (tmp / "prg.cfg").write_text(cfg)
+        try:
+            subprocess.run([os.environ.get("CA65", "ca65"), "-o", str(tmp / "prg.o"),
+                            str(tmp / "prg.s")], check=True)
+            subprocess.run([os.environ.get("LD65", "ld65"), "-C", str(tmp / "prg.cfg"),
+                            "-o", str(tmp / "prg.bin"), str(tmp / "prg.o")], check=True)
+        except FileNotFoundError as exc:
+            raise SystemExit(f"error: {exc.filename} not found; the disk version needs "
+                             "cc65's ca65 and ld65 (set CA65/LD65 to use other paths)")
+        except subprocess.CalledProcessError:
+            raise SystemExit("error: assembling the disk program failed")
+        return (tmp / "prg.bin").read_bytes()
+
+
+def from_fds(data):
+    """Super Mario Bros. for the Famicom Disk System (Japan), one disk side.
+
+    The disk program loads at $6000-$DFFF, $2000 below a cartridge, so it
+    can't be copied byte for byte. It is disassembled with annotations/fds,
+    which declares every pointer in it, and reassembled at $8000 with ca65
+    and ld65; as a check, the same source must also give back the disk
+    program at $6000. The graphics file is used as the CHR ROM.
+
+    The disk program enables IRQs (CLI at the end of start-up and at the
+    start of NMI); a cartridge has no IRQ handler, so both become SEI. The
+    `STA $4025` to the RAM adapter is left in; nothing is there on NROM.
+    The result is the disk version of the game, laid out as on the disk,
+    not the cartridge program.
+    """
+    prg, chr_, digest = disasm.load_fds(data)
+    ann = disasm.load_annotations(ROOT, digest)
+    dis = disasm.Disassembler(prg, ann, 0x6000)
+    dis.run()
+    dis.build_labels()
+    source = dis.emit(digest)
+    if assemble(source, 0x6000) != prg:
+        raise SystemExit("error: the annotations no longer reproduce the disk program")
+    img = Image(assemble(source, 0x8000), chr_)
+    for addr in (0x8053, 0x8087):     # cli -> sei
+        if img.prg[addr - 0x8000] != 0x58:
+            raise SystemExit(f"error: expected CLI at ${addr:04X}")
+        img.prg_set(addr, [0x78])
+    return img
+
+
 def already_nrom(data):
     """Already NROM: kept as is, including its header (PAL releases mark their
     timing there)."""
@@ -139,10 +197,13 @@ SOURCES = {
         "Super Mario Bros. (Europe)", already_nrom, False),
     "25b322a4be1c982f3b433857fef495f28e46927b": (
         "Super Mario Bros. 25th Anniversary (Australia, Virtual Console)", already_nrom, False),
+    FDS_SHA1: ("Super Mario Bros. (Famicom Disk System, Japan)", from_fds, False),
 }
 
 
 def identify(data):
+    if data[:4] == b"FDS\x1a" or data[:15] == b"\x01*NINTENDO-HVC*":
+        return disasm.load_fds(data)[2]   # the disk side, with or without a header
     body = data[16:] if data[:4] == b"NES\x1a" else data
     return hashlib.sha1(body).hexdigest()
 
