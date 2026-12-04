@@ -143,3 +143,57 @@ label F6D5 StartAreaMusic
 label F73B Square2Track
 label FFEA BrickShatterSfxVolumes
 label F52D SecondNoteCheck       ; the coin sound changes pitch at a set timer value
+
+# The data address in each song header (offset +1), so it is written as a label
+words F940 F941
+words F945 F946
+words F94B F94C
+words F955 F956
+words F95A F95B
+words F95E F95F
+words F963 F964
+words F968 F969
+words F96D F96E
+words F973 F974
+words F978 F979
+words F97E F97F
+words F984 F985
+words F98A F98B
+words F990 F991
+words F996 F997
+words F99C F99D
+words F9A2 F9A3
+words F9A8 F9A9
+words F9AE F9AF
+words F9B4 F9B5
+words F950 F951
+
+# Song data, from the data address in each header. Ground theme parts are
+# named by their first song number; songs sharing a header are listed.
+label F94F UnusedMusicHeader    ; no entry of the offset table points here
+label F9B9 SkyMusicData         ; songs $0D (sky) and $0F (star)
+label FA02 GroundMusic12        ; songs 9, $12, $13, $20, $21
+label FA1D StopMusicData        ; songs 8 and $10, the two $80 requests
+label FA4A GroundMusic14        ; songs $14, $16, $18, $1A
+label FA76 GroundMusic15        ; songs $15, $19
+label FA9E GroundMusic17        ; songs $17, $1B
+label FAC3 GroundMusic1C        ; songs $1C, $1E, $2A, $2C
+label FADC GroundMusic1D        ; songs $1D, $2B
+label FAFA GroundMusic11        ; songs $11, $1F, $2D, and $0E (entrances 6-7)
+label FB26 GroundMusic22        ; songs $22, $24, $26, $28, $2E, $30
+label FB4C GroundMusic23        ; songs $23, $27, $2F
+label FB73 DeathMusicData       ; song 1
+label FB75 GroundMusic25        ; songs $25, $29, $31: two bytes into the death tune's data
+label FBA5 CastleMusicData      ; song $0C
+label FC46 GameOverMusicData    ; song 2 (and 5)
+label FC73 HurryUpMusicData     ; song 7
+label FCB1 LevelClearMusicData  ; song 6
+label FCC5 UnusedHeaderData     ; the unused header's data address, inside the level-clear tune's square 2 track
+label FD12 UndergroundMusicData ; song $0B
+label FD53 WaterMusicData       ; song $0A
+label FE52 CastleClearedMusicData ; song 4
+label FEC9 EndingMusicData      ; song 3, the final ending
+note  F94F Bytes $F94E-$F952 have a song header's shape (its data address,
+note  F94F $FCC4, is relocated in the disk version like the others), but no
+note  F94F entry of the offset table points at it. $F94E is also the noise byte
+note  F94F of the header before.

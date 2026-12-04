@@ -175,3 +175,5 @@ note  8461 stays here until B is pressed on either controller: that unlocks the
 note  8461 second quest, sets Lives to $FF and calls EndOfTurn: in a two-player
 note  8461 game the other player carries on if they have lives left, otherwise
 note  8461 it is back to the title.
+
+splitptr 805A 806D 19

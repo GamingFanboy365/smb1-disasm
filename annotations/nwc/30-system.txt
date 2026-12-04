@@ -175,3 +175,5 @@ note  83A1 stays here until B is pressed on either controller: that unlocks the
 note  83A1 second quest, sets Lives to $FF and calls EndOfTurn: in a two-player
 note  83A1 game the other player carries on if they have lives left, otherwise
 note  83A1 it is back to the title.
+
+splitptr 805A 806D 19

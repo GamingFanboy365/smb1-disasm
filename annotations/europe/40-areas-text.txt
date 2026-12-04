@@ -97,3 +97,11 @@ label 87F2 WarpZoneNumbers       ; per WarpZoneSet: 4 3 2 / 5 / 8 7 6 ($24 blank
 note  85CF BackdropOverride: 4 black sky; 5 blue sky with patch 9 (background
 note  85CF palette 0 becomes white and greys, so greenery looks snow-covered);
 note  85CF 6 the same patch on a black sky; 7 black with the castle palette.
+
+splitptr 8B08 8B0C 4
+
+# The patches selected by number (VramBufferSelect 8-11).
+label 8D34 PatchSnowBlueSky     ; 9: background palette 0 white and greys on a blue sky (BackdropOverride 5)
+label 8D3C PatchSnowBlackSky    ; 10: the same on a black sky (BackdropOverride 6)
+label 8D44 PatchStyle1Palette   ; 11: background palette 0 for AreaStyle 1
+label 8D4C PatchAxePalette      ; 8: sprite palette 1 ($3F14), queued with the axe
