@@ -19,21 +19,21 @@ multicart is in scope; the other games on those carts are side notes at most.
 
 | Release | SHA-1 (file minus any 16-byte header) | Status |
 |---------|------------------------------------------|--------|
-| Super Mario Bros. (Europe) | `0c4992fc08d2278697339d3b48066e7b5f943598` | already NROM |
+| Super Mario Bros. (Europe) | `0c4992fc08d2278697339d3b48066e7b5f943598` | annotated (`annotations/europe/`) |
 | Super Mario Bros. (Famicom Disk System, Japan) | `383ad8e3890a95de9595f0a6087648f51177da13` | NROM conversion to do |
 | Super Mario Bros. + Duck Hunt (USA) | `36e695ba6cacc8a5098fb67d9c1f8e6828d6c2c6` | extracts to retail |
 | Super Mario Bros. + Duck Hunt + World Class Track Meet (USA) | `0bdf3689d35efd001ff65229ec871f15da80b20b` | extracts to retail |
 | Super Mario Bros. + Duck Hunt + World Class Track Meet (USA) (Rev 1) | `63cee1a049bf11967202fb6f903884a561b01d3c` | extracts to retail |
 | Nintendo World Championships 1990 (USA) | `977286fdc76c34a618e2a2d0270641bc36cfe89c` | extracts to NROM |
-| Super Mario Bros. 25th Anniversary (Australia, Virtual Console) | `25b322a4be1c982f3b433857fef495f28e46927b` | already NROM |
+| Super Mario Bros. 25th Anniversary (Australia, Virtual Console) | `25b322a4be1c982f3b433857fef495f28e46927b` | uses the European annotations |
 | Game & Watch: Super Mario Bros. (2020) | not yet available | |
 
 Tooling still needed:
 
 - FDS to NROM: disassemble the disk program, label its pointer tables and
   reassemble it at `$8000` (see docs/fds.md)
-- Address-mapped annotations per release, so retail names carry over
-- Generating disassemblies of the non-retail releases
+- Run `tools/port_annotations.py` for the competition cartridge's program
+  once it is extracted, and write its differences
 
 ## Wiki articles
 

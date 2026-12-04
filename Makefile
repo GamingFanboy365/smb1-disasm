@@ -11,7 +11,7 @@ CA65    ?= ca65
 LD65    ?= ld65
 PYTHON  ?= python3
 
-ANNOTATIONS := $(wildcard annotations/*.txt)
+ANNOTATIONS := $(wildcard annotations/*.txt annotations/*/*.txt)
 TOOLS       := $(wildcard tools/*.py)
 OBJS        := $(BUILD)/header.o $(BUILD)/prg.o $(BUILD)/chr.o
 
@@ -27,7 +27,7 @@ $(BUILD)/disasm.stamp: $(ROM) $(ANNOTATIONS) $(TOOLS)
 	@touch $@
 
 $(BUILD)/header.o: src/header.s $(BUILD)/disasm.stamp
-	$(CA65) -o $@ $<
+	$(CA65) -I $(BUILD) -o $@ $<
 
 $(BUILD)/prg.o: $(BUILD)/disasm.stamp
 	$(CA65) -o $@ $(BUILD)/prg.s
@@ -63,9 +63,13 @@ test:
 	$(PYTHON) tests/selftest.py
 
 # Recount annotation coverage and write the ratings into README.md.
-.PHONY: progress wiki
+.PHONY: progress wiki port
 progress:
-	$(PYTHON) tools/progress.py $(ROM) --readme
+	$(PYTHON) tools/progress.py $(ROM) --readme $(if $(EUROPE),--europe $(EUROPE))
+
+# Carry the retail annotations over to the European program.
+port:
+	$(PYTHON) tools/port_annotations.py $(ROM) $(EUROPE) --release europe
 
 # Regenerate the per-level wiki pages from the ROM.
 wiki:

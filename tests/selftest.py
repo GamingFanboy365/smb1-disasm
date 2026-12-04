@@ -54,7 +54,7 @@ def roundtrip(rom_bytes, ann_dir, work):
     if rc:
         return False
     run(["ca65", "-o", str(out / "prg.o"), str(out / "prg.s")])
-    run(["ca65", "-o", str(out / "header.o"), str(ROOT / "src/header.s")])
+    run(["ca65", "-I", str(out), "-o", str(out / "header.o"), str(ROOT / "src/header.s")])
     run(["ca65", "--bin-include-dir", str(out), "-o", str(out / "chr.o"), str(ROOT / "src/chr.s")])
     run(["ld65", "-C", str(ROOT / "src/nrom.cfg"), "-o", str(out / "out.nes"),
          str(out / "header.o"), str(out / "prg.o"), str(out / "chr.o")])

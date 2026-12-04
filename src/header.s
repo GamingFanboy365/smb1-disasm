@@ -2,6 +2,8 @@
 ; mirroring, matching the header of the No-Intro retail dump.
 ; (Original to this project; describes the board, contains no game data.)
 
+.include "header.inc"     ; TIMING, written by tools/disasm.py from your dump
+
 .segment "HEADER"
     .byte "NES", $1A
     .byte 2             ; PRG ROM size in 16K units
@@ -12,7 +14,7 @@
     .byte $00           ; PRG/CHR ROM size high bits
     .byte $00           ; no PRG RAM / NVRAM
     .byte $00           ; no CHR RAM
-    .byte $02           ; timing: multi-region
+    .byte TIMING        ; timing: 0 NTSC, 1 PAL, 2 multi-region
     .byte $00           ; not a Vs. System / extended console
     .byte $00           ; no miscellaneous ROMs
     .byte $01           ; default expansion device: standard controllers

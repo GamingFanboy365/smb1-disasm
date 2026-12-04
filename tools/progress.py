@@ -28,9 +28,9 @@ START, END = "<!-- progress:start -->", "<!-- progress:end -->"
 
 
 def measure(rom):
-    prg, _, _, _ = disasm.load_rom(rom)
+    prg, _, digest, _ = disasm.load_rom(rom)
     ann = disasm.Annotations()
-    for path in sorted((ROOT / "annotations").glob("*.txt")):
+    for path in sorted(disasm.annotation_dir(ROOT, digest).glob("*.txt")):
         ann.load(path)
     dis = disasm.Disassembler(prg, ann)
     dis.run()
@@ -62,16 +62,23 @@ def measure(rom):
     return rows, overall
 
 
-def render(rows, overall):
+def previous_rating(release):
+    """The rating a release had in README.md, for when its ROM isn't given."""
+    m = re.search(r"\| " + re.escape(release) + r" \| \*?\*?(\d+)%", (ROOT / "README.md").read_text())
+    return int(m.group(1)) if m else 0
+
+
+def render(rows, overall, europe=None):
     pct = round(100 * overall)
+    eu = round(100 * europe) if europe is not None else previous_rating("Super Mario Bros. (Europe)")
     lines = [
         "| Release | Rating | Notes |",
         "|---------|--------|-------|",
         f"| Super Mario Bros. (World), retail | **{pct}%** | measured, see breakdown below |",
         f"| Super Mario Bros. + Duck Hunt | {pct}% | same program; `tools/byor.py` extracts the retail game |",
         f"| Super Mario Bros. + Duck Hunt + World Class Track Meet (both revisions) | {pct}% | same program; `tools/byor.py` extracts the retail game |",
-        "| Super Mario Bros. (Europe) | 0% | already NROM; differences from retail not yet annotated |",
-        "| Super Mario Bros. 25th Anniversary (Australia) | 0% | same program as Europe, new ? block graphics |",
+        f"| Super Mario Bros. (Europe) | {eu}% | names carried over by `tools/port_annotations.py`; differences in `annotations/europe/90-europe.txt` |",
+        f"| Super Mario Bros. 25th Anniversary (Australia) | {eu}% | same program as Europe, new ? block graphics |",
         "| Nintendo World Championships 1990 (SMB1 part) | 0% | extractable to NROM; differences not yet annotated |",
         "| Super Mario Bros. (Famicom Disk System) | 0% | identified; conversion to NROM still to do |",
         "| Game & Watch: Super Mario Bros. (2020) | 0% | no dump yet |",
@@ -92,9 +99,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("rom")
     ap.add_argument("--readme", action="store_true", help="update README.md")
+    ap.add_argument("--europe", help="a European (or 25th Anniversary) dump to rate as well")
     args = ap.parse_args(argv)
     rows, overall = measure(args.rom)
-    text = render(rows, overall)
+    europe = measure(args.europe)[1] if args.europe else None
+    text = render(rows, overall, europe)
     print(text)
     if args.readme:
         readme = ROOT / "README.md"

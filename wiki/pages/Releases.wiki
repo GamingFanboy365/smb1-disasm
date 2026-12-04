@@ -19,16 +19,25 @@
 |}
 
 == European version ==
-Besides speeds, timers, gravity and music retuned for the slower 50 Hz frame rate:
-* A block was added above the exit pipe in all three underwater areas.
-* The first two Koopa Paratroopas in 8-2 start in different places.
-* The springboard can no longer take the power-up slot (see [[Glitches]]).
+The European program is the same code with values retuned for 50 Hz televisions, which run 50 frames a second instead of 60:
+* Interval timers tick every 18 frames instead of 21, and the game timer loses a unit every 20 frames instead of 24. Both come to the same real time as before.
+* Running, walking and swimming speeds, acceleration, jump speeds and gravity are all larger per frame. For example, top running speed is 3 pixels per frame instead of 2.5, and a jump starts at -5 or -6 instead of -4 or -5.
+* Enemies, fireballs, hammers, kicked shells, Fire Bars and Bowser's flames move faster per frame, and Bowser's flames come more often.
+* Music pitches and note lengths are recalculated.
+
+It also changes some behaviour:
+* Goombas, Spinies, Piranha Plants, Bloopers, Cheep Cheeps, Bullet Bills and Podoboos have hit boxes that reach 2 pixels higher.
+* Whether touching an enemy from above counts as a stomp is decided the same way for every enemy, with a larger margin.
 * Bloopers sink 4 pixels lower.
-* Whether touching an enemy from above counts as a stomp depends on the enemy.
+* The springboard is no longer created when every enemy slot is taken (see [[Glitches]]).
 * Mario falls harder at the start of an area, and springboard launches set their own gravity.
-* The leaping Cheep Cheep's movement is simpler.
+* The leaping [[Cheep Cheep]] simply arcs under gravity, without the table of target heights.
 * After bumping into something overhead under water, Mario's vertical speed is set to 0 instead of starting him downward.
 * The coin sound's second note is slightly higher.
+
+And two level-data changes:
+* In all three underwater areas, the solid wall at the end begins one column earlier.
+* In 8-2 the first Koopa Paratroopa starts one column further left and the second one column further right.
 
 == Nintendo World Championships 1990 ==
 * Mario starts with 99 lives, the counter shows two digits, and extra lives stop at 99.

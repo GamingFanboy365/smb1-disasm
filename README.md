@@ -12,8 +12,8 @@ commented assembly source that rebuilds a byte-identical ROM.
 | Super Mario Bros. (World), retail | **100%** | measured, see breakdown below |
 | Super Mario Bros. + Duck Hunt | 100% | same program; `tools/byor.py` extracts the retail game |
 | Super Mario Bros. + Duck Hunt + World Class Track Meet (both revisions) | 100% | same program; `tools/byor.py` extracts the retail game |
-| Super Mario Bros. (Europe) | 0% | already NROM; differences from retail not yet annotated |
-| Super Mario Bros. 25th Anniversary (Australia) | 0% | same program as Europe, new ? block graphics |
+| Super Mario Bros. (Europe) | 100% | names carried over by `tools/port_annotations.py`; differences in `annotations/europe/90-europe.txt` |
+| Super Mario Bros. 25th Anniversary (Australia) | 100% | same program as Europe, new ? block graphics |
 | Nintendo World Championships 1990 (SMB1 part) | 0% | extractable to NROM; differences not yet annotated |
 | Super Mario Bros. (Famicom Disk System) | 0% | identified; conversion to NROM still to do |
 | Game & Watch: Super Mario Bros. (2020) | 0% | no dump yet |
@@ -113,13 +113,16 @@ about the game, in a general and a technical version per subject.
 ### Supported dump
 
 The annotations are tied to addresses, so the generator checks the SHA-1 of
-the PRG+CHR data (the 16-byte header and any trailing bytes are ignored) and
-refuses images it doesn't know:
+the PRG+CHR data (the 16-byte header and any trailing bytes are ignored),
+picks the annotation set for that release, and refuses images it doesn't
+know:
 
 | SHA-1 (PRG+CHR)                            | Notes |
 |--------------------------------------------|-------|
 | `facee9c577a5262dbe33ac4930bb0b58c8c037f7` | **Super Mario Bros. (World)**, retail. No-Intro, CRC32 `D445F698`. Recommended. |
 | `90ab184a2320d10c594d786bf7ce83f040d0fa9b` | Same game with one byte patched: `$8E7E` is `RTS` instead of `PHA`, which disables Start/Select edge detection. Not retail. |
+| `0c4992fc08d2278697339d3b48066e7b5f943598` | **Super Mario Bros. (Europe)**. Uses `annotations/europe/`. |
+| `25b322a4be1c982f3b433857fef495f28e46927b` | **Super Mario Bros. 25th Anniversary** (Australia). Same program as Europe, new ? block graphics; uses `annotations/europe/`. |
 
 Only PRG+CHR has to match. With the retail dump the whole file, header
 included, comes out identical. Other dumps may use an older iNES 1.0 header,
@@ -164,10 +167,29 @@ jumpengine <addr>                       a JSR to here is followed by a pointer t
 jumptable  <jsr-addr> <count>           pin one table's entry count
 splitptr   <lo> <hi> <count>            parallel tables of pointer low/high bytes
 array      <start> <end>                range (RAM or ROM) written as Name+n from the nearest label
+relabel    <addr> <Name> [; comment]    rename a carried-over label (release folders)
+clearnotes <addr>                       drop carried-over block comments (release folders)
 ```
 
 Unnamed addresses get placeholder names: `sub_XXXX` for subroutines,
 `loc_XXXX` for code, `dat_XXXX` for data. [TODO.md](TODO.md) lists what is
 still open.
+
+### Other releases
+
+The European program is the retail one with values retuned for 50 Hz and a
+few fixes, much of it moved by a few bytes. `tools/port_annotations.py`
+lines the two programs up instruction by instruction and writes the retail
+annotations into `annotations/europe/` at the European addresses:
+
+```bash
+make port ROM=baserom.nes EUROPE=path/to/europe.nes
+```
+
+Edit the retail files and rerun it; don't edit the generated files. What the
+European release does differently is written by hand in
+`annotations/europe/90-europe.txt`, which may also use `relabel` and
+`clearnotes` to adjust what was carried over. `00-alignment.txt` lists every
+place where the two programs differ.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before sending changes.
