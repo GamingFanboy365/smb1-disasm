@@ -1,6 +1,6 @@
 '''World 4-1''' is the first level of world 4 in ''[[Super Mario Bros.]]'', an outdoor level.
 
-The [[Time limit]] starts at 400.
+The [[Time limit]] starts at 400. The background has hills and bushes.
 
 == Enemies ==
 

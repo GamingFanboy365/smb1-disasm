@@ -1,6 +1,6 @@
 '''World 5-1''' is the first level of world 5 in ''[[Super Mario Bros.]]'', an outdoor level.
 
-The [[Time limit]] starts at 300. It has [[Bullet Bill|cannons]].
+The [[Time limit]] starts at 300. It has [[Bullet Bill|cannons]]. Its greenery is white, as if covered in snow. The background has trees and fences.
 
 == Enemies ==
 

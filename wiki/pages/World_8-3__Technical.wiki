@@ -1,7 +1,7 @@
 Technical details for [[World 8-3]].
 
 * Area: type ground, index $01 (shown as G01 in [[World/Technical]]).
-* Header: timer setting 2, style 2 (cannons).
+* Header: timer setting 2, style 2 (cannons), scenery set 3.
 * Area objects by index: $01×3, $02×5, $03×1, $06×11, $07×3, $08×4, $12×2, $1A×2, $1D×1, $23×1, $2E×17.
 * Enemy entries by id (h = only with <code>HarderEnemies</code>): $00×1, $05×8, $0E×2.
 * Group ids $37-$3E count as one entry each here.

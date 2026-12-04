@@ -1,6 +1,6 @@
 '''World 4-3''' is the third level of world 4 in ''[[Super Mario Bros.]]'', an outdoor level.
 
-The [[Time limit]] starts at 300. Its platforms are giant mushrooms.
+The [[Time limit]] starts at 300. Its platforms are giant mushrooms. The background has only clouds.
 
 == Enemies ==
 

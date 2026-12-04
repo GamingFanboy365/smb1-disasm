@@ -1,6 +1,6 @@
 '''World 8-2''' is the second level of world 8 in ''[[Super Mario Bros.]]'', an outdoor level.
 
-The [[Time limit]] starts at 400. It has [[Bullet Bill|cannons]].
+The [[Time limit]] starts at 400. It has [[Bullet Bill|cannons]]. The background has trees and fences.
 
 == Enemies ==
 

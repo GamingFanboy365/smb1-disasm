@@ -1,0 +1,45 @@
+Technical details for [[Scenery]].
+
+== Background scenery ==
+<code>BackgroundScenery</code> ($0742; header byte 2 bits 5-4, or a scenery change object) picks a set. <code>SceneryColumns</code> ($92FA) gives 48 entries per set, one per column over three pages, repeating. Each nonzero entry holds a row (high nibble) and a piece (low nibble). <code>SceneryMetatiles</code> ($938A) lists three metatiles per piece, drawn downward from that row:
+
+{| class="wikitable"
+! Pieces !! Shape !! Used in set
+|-
+| 1-3 || cloud: left, middle, right (two rows) || 1, 2, 3
+|-
+| 4-6 || bush: left, middle, right || 2
+|-
+| 7-9 || hill: left slope, peak, right slope || 2
+|-
+| 10 || fence || 3
+|-
+| 11 || tall tree || 3
+|-
+| 12 || short tree || 3
+|}
+The bush metatiles ($02-$04) use the same tiles as the cloud's top row ($80-$82), in another palette.
+
+== Foreground and backdrop ==
+Header byte 1 bits 2-0, or a scenery change object (area object $2E with bit 6 set), set either a foreground pattern (0-3) or a backdrop (4-7):
+
+{| class="wikitable"
+! Value !! Effect
+|-
+| 1 || water: surface $86, water $87, sea floor $69 in the last two rows
+|-
+| 2 || brick wall ($45 over $47) in rows 5-10
+|-
+| 3 || water metatiles in the last two rows (lava in castles)
+|-
+| 4 || <code>BackdropOverride</code>: black sky
+|-
+| 5 || blue sky, palette patch 9: background palette 0 becomes white and greys
+|-
+| 6 || black sky with the same patch (VRAM buffer 10)
+|-
+| 7 || black sky with the castle palette
+|}
+Backdrop colours are in <code>BackdropColours</code> ($85CF) and the patches are picked by <code>BackdropBufferSelect</code>. Foreground patterns come from <code>ForegroundOffsets</code>/<code>ForegroundColumns</code> and are applied in <code>BuildColumn</code>. A scenery change object without bit 6 sets <code>TerrainPattern</code> and <code>BackgroundScenery</code> instead.
+
+[[Category:Super Mario Bros. technical]]

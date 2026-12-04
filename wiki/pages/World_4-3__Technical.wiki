@@ -1,7 +1,7 @@
 Technical details for [[World 4-3]].
 
 * Area: type ground, index $0C (shown as G0C in [[World/Technical]]).
-* Header: timer setting 2, style 1 (mushroom platforms).
+* Header: timer setting 2, style 1 (mushroom platforms), scenery set 1.
 * Area objects by index: $01×20, $04×11, $09×4, $11×8, $12×2, $16×1, $23×1, $2E×3.
 * Enemy entries by id (h = only with <code>HarderEnemies</code>): $03×5, $0F×1, $24×8, $25×3.
 * Group ids $37-$3E count as one entry each here.

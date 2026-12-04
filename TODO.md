@@ -40,6 +40,5 @@ Tooling still needed:
 `wiki/` holds MediaWiki pages written from this project's findings, a general
 and a technical page per subject (see `wiki/README.md`). Still to do:
 
-- A page on scenery (hills, bushes, clouds, the background patterns)
 - Pages for the other releases once their differences are annotated
 - Keep the technical pages in step when annotations change

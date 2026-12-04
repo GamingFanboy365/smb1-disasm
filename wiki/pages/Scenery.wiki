@@ -1,0 +1,34 @@
+'''Scenery''' is the decoration behind the action in the outdoor levels of ''[[Super Mario Bros.]]''. It cannot be touched.
+
+== Background sets ==
+Each outdoor level starts with one of three backgrounds, which repeat every three screens (a level can switch partway):
+* '''Clouds only''': the treetop and mushroom levels (1-3, 2-3, 3-3, 4-3, 5-3, 6-3, 7-3).
+* '''Hills and bushes''', with clouds: 1-1, 4-1, 6-1, 6-2.
+* '''Trees and fences''', with clouds: 2-1, 3-1, 3-2, 5-1, 5-2, 7-1, 8-1, 8-2, 8-3.
+
+The bushes use exactly the same shape as the clouds, in green.
+
+== Brick walls ==
+Some levels show a brick wall behind the action: at the very start of several first levels, just before the flagpole in the treetop levels, and many times through 8-3, which is lined with walls.
+
+== Time of day ==
+{| class="wikitable"
+! Look !! Levels
+|-
+| night (black sky) || 3-3, 6-1, 6-2
+|-
+| white, snow-covered greenery || 5-1, 5-2, 7-1
+|-
+| night with white greenery || 3-1, 3-2, and the sky area reached from 3-1 and 6-2
+|-
+| night in grey tones || 6-3
+|}
+All other outdoor levels are in daylight with green greenery.
+
+== Water and lava ==
+Underwater levels are drawn as water from the surface down to a sea floor. Castles have lava in their bottom two rows, drawn with the same metatiles as water but in the castle colours.
+
+== See also ==
+* [[Scenery/Technical]]
+
+[[Category:Super Mario Bros. levels]]

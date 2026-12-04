@@ -1,6 +1,6 @@
 '''World 3-3''' is the third level of world 3 in ''[[Super Mario Bros.]]'', an outdoor level.
 
-The [[Time limit]] starts at 300. Its platforms are treetops.
+The [[Time limit]] starts at 300. Its platforms are treetops. It takes place at night. The background has only clouds.
 
 == Enemies ==
 

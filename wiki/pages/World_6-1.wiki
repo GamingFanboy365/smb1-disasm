@@ -1,6 +1,6 @@
 '''World 6-1''' is the first level of world 6 in ''[[Super Mario Bros.]]'', an outdoor level.
 
-The [[Time limit]] starts at 400.
+The [[Time limit]] starts at 400. It takes place at night. The background has hills and bushes.
 
 == Enemies ==
 

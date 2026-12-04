@@ -1,6 +1,6 @@
 '''World 8-1''' is the first level of world 8 in ''[[Super Mario Bros.]]'', an outdoor level.
 
-The [[Time limit]] starts at 300.
+The [[Time limit]] starts at 300. The background has trees and fences.
 
 == Enemies ==
 

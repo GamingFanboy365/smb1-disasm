@@ -92,3 +92,6 @@ label 8732 Screen_TitleExtras      ; step 13
 label 8749 Screen_Finish           ; step 14: on to the mode's next task
 label 87ED LuigiName             ; LUIGI, written over MARIO for player 2
 label 87F2 WarpZoneNumbers       ; per WarpZoneSet: 4 3 2 / 5 / 8 7 6 ($24 blank)
+note  85CF BackdropOverride: 4 black sky; 5 blue sky with patch 9 (background
+note  85CF palette 0 becomes white and greys, so greenery looks snow-covered);
+note  85CF 6 the same patch on a black sky; 7 black with the castle palette.

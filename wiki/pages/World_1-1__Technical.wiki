@@ -1,7 +1,7 @@
 Technical details for [[World 1-1]].
 
 * Area: type ground, index $05 (shown as G05 in [[World/Technical]]).
-* Header: timer setting 1, style 0 (tree platforms).
+* Header: timer setting 1, style 0 (tree platforms), scenery set 2.
 * Area objects by index: $00×1, $02×11, $06×9, $07×5, $08×3, $0E×1, $12×1, $13×3, $16×3, $17×8, $19×1, $1C×1, $1D×1, $23×1.
 * Enemy entries by id (h = only with <code>HarderEnemies</code>): $00×1, $06×4, $37×6.
 * Group ids $37-$3E count as one entry each here.

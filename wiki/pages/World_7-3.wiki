@@ -1,6 +1,6 @@
 '''World 7-3''' is the third level of world 7 in ''[[Super Mario Bros.]]'', an outdoor level.
 
-The [[Time limit]] starts at 300. It uses the same layout as [[World 2-3]], with the extra enemies and other changes of the harder game. Its platforms are treetops.
+The [[Time limit]] starts at 300. It uses the same layout as [[World 2-3]], with the extra enemies and other changes of the harder game. Its platforms are treetops. The background has only clouds.
 
 == Enemies ==
 

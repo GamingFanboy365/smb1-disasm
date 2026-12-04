@@ -87,7 +87,7 @@ def read_levels(P):
                 else: page=y&0x1F; a+=2; continue
             elif row<12: ix=(0x16+low) if bits==0 else (0 if (bits==7 and y&8) else bits)
             else: ix=(8 if row==12 else 0x10)+bits
-            out.append((page,x>>4,row,ix,low)); a+=2
+            out.append((page,x>>4,row,ix,low,y)); a+=2
         return h1,h2,out
     def enemies(p):
         a=enemy_ptr(p); out=[]; page=0
@@ -106,8 +106,12 @@ def read_levels(P):
             if p==0x29: intro=True; continue
             if lvl>4: break
             h1,h2,ob=objs(p)
+            backdrop=h1&7 if h1&7>=4 else 0
+            for o in ob:
+                if o[3]==0x2E and o[0]==0 and o[5]&0x40 and o[5]&7>=4: backdrop=o[5]&7
             levels.append(dict(level=f'{w+1}-{lvl}',area=f'{"WGUC"[(p>>5)&3]}{p&31:02X}',intro=intro,
                 timer=h1>>6,style=h2>>6,objs=[o[3] for o in ob],enemies=[(e[1],e[2]) for e in enemies(p)],
+                backdrop=backdrop,scenery=(h2>>4)&3,
                 pages=max([o[0] for o in ob]+[0])+1))
             lvl+=1; intro=False
     return levels
@@ -130,6 +134,10 @@ def write_pages(L):
         for k,v in REPEAT.items():
             if v==lv: facts.append(f'The same layout returns, harder, as [[World {k}]].')
         if kind=='outdoor' and o[1]: facts.append({0:'Its platforms are treetops.',1:'Its platforms are giant mushrooms.',2:'It has [[Bullet Bill|cannons]].'}.get(d['style'],''))
+        look={4:'It takes place at night.',5:'Its greenery is white, as if covered in snow.',
+          6:'It takes place at night, with white, snow-covered greenery.',7:'It takes place at night in grey tones.'}.get(d['backdrop'])
+        if look: facts.append(look)
+        if kind=='outdoor': facts.append({1:'The background has only clouds.',2:'The background has hills and bushes.',3:'The background has trees and fences.'}.get(d['scenery'],''))
         g.append(' '.join(f for f in facts if f))
         feats=[]
         if o[0x16]: feats.append(f'? blocks with a power-up: {o[0x16]}')
@@ -170,7 +178,7 @@ def write_pages(L):
         open(OUT+f'World_{lv}.wiki','w').write('\n\n'.join(page)+'\n')
         tech=[f'Technical details for [[World {lv}]].','',
           f"* Area: type {'water ground underground castle'.split()[ 'WGUC'.index(d['area'][0]) ]}, index ${d['area'][1:]} (shown as {d['area']} in [[World/Technical]]).",
-          f"* Header: timer setting {d['timer']}, style {d['style']} ({STYLE[d['style']]}).",
+          f"* Header: timer setting {d['timer']}, style {d['style']} ({STYLE[d['style']]}), scenery set {d['scenery']}"+(f", backdrop {d['backdrop']} (see [[Scenery/Technical]])" if d['backdrop'] else '')+'.',
           '* Area objects by index: '+', '.join(f'${k:02X}×{v}' for k,v in sorted(o.items()))+'.',
           '* Enemy entries by id (h = only with <code>HarderEnemies</code>): '+', '.join(f'${i:02X}{"h" if h else ""}×{n}' for (i,h),n in sorted(Counter(tuple(x) for x in d['enemies']).items()))+'.',
           '* Group ids $37-$3E count as one entry each here.','','[[Category:Super Mario Bros. technical]]']

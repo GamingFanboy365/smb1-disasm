@@ -1,7 +1,7 @@
 Technical details for [[World 4-4]].
 
 * Area: type castle, index $01 (shown as C01 in [[World/Technical]]).
-* Header: timer setting 1, style 0 (tree platforms).
+* Header: timer setting 1, style 0 (tree platforms), scenery set 0.
 * Area objects by index: $03×17, $06×13, $07×1, $24×1, $25×1, $26×1, $29×1, $2D×2, $2E×22.
 * Enemy entries by id (h = only with <code>HarderEnemies</code>): $0C×1, $15×1, $1B×5, $2D×1, $35×1.
 * Group ids $37-$3E count as one entry each here.
