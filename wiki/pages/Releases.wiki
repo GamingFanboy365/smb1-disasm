@@ -40,10 +40,13 @@ And two level-data changes:
 * In 8-2 the first Koopa Paratroopa starts one column further left and the second one column further right.
 
 == Nintendo World Championships 1990 ==
+The competition cartridge runs the game as a timed event, so its version is built for one player and a short run:
+* There is no title menu and no demo: the title screen shows no options, no top score and no Mario, and the game starts by itself about three seconds later.
 * Mario starts with 99 lives, the counter shows two digits, and extra lives stop at 99.
-* The game cannot be paused.
-* Reaching 50 coins starts the end of the run, handled by the competition cartridge's own code.
-* The title screen starts the game by itself after a countdown.
+* Start does nothing: the game cannot be paused.
+* The 50th coin ends the run. The castle-cleared tune plays and the game stays frozen for 8 seconds, then hands back to the cartridge's event program. 100 coins no longer give an extra life.
+* At game over the run also ends and control returns to the event program.
+* Pressing B after the 8-4 ending still unlocks the second quest; the next automatic start then plays it.
 
 The repository's <code>tools/byor.py</code> can turn the multi-game cartridges back into the retail game.
 

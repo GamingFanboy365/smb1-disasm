@@ -24,7 +24,7 @@ multicart is in scope; the other games on those carts are side notes at most.
 | Super Mario Bros. + Duck Hunt (USA) | `36e695ba6cacc8a5098fb67d9c1f8e6828d6c2c6` | extracts to retail |
 | Super Mario Bros. + Duck Hunt + World Class Track Meet (USA) | `0bdf3689d35efd001ff65229ec871f15da80b20b` | extracts to retail |
 | Super Mario Bros. + Duck Hunt + World Class Track Meet (USA) (Rev 1) | `63cee1a049bf11967202fb6f903884a561b01d3c` | extracts to retail |
-| Nintendo World Championships 1990 (USA) | `977286fdc76c34a618e2a2d0270641bc36cfe89c` | extracts to NROM |
+| Nintendo World Championships 1990 (USA) | `977286fdc76c34a618e2a2d0270641bc36cfe89c` | annotated (`annotations/nwc/`, from the `byor.py` image) |
 | Super Mario Bros. 25th Anniversary (Australia, Virtual Console) | `25b322a4be1c982f3b433857fef495f28e46927b` | uses the European annotations |
 | Game & Watch: Super Mario Bros. (2020) | not yet available | |
 
@@ -32,8 +32,6 @@ Tooling still needed:
 
 - FDS to NROM: disassemble the disk program, label its pointer tables and
   reassemble it at `$8000` (see docs/fds.md)
-- Run `tools/port_annotations.py` for the competition cartridge's program
-  once it is extracted, and write its differences
 
 ## Wiki articles
 

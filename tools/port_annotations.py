@@ -62,6 +62,7 @@ class Mapper:
         self.code = {}    # retail instruction address -> other address
         self.data = {}    # retail ROM byte address -> other address
         self.changed = set()  # retail instructions whose operand differs
+        self.aligned = set()  # retail instructions matched one to one
 
     def align(self):
         ra, oa = sorted(self.r.insn), sorted(self.o.insn)
@@ -87,6 +88,7 @@ class Mapper:
     def pair(self, a, b):
         ra, rb = self.r.insn[a], self.o.insn[b]
         self.code[a] = b
+        self.aligned.add(a)
         if ra[3] == rb[3]:
             for k in range(1, ra[3]):
                 self.data.setdefault(a + k, b + k)
@@ -260,6 +262,8 @@ def translate_line(line, m):
             new = [m.find_bytes(addrs[0])]
     if new is None or None in new:
         return "# unmapped: " + body
+    if kind == "label" and getattr(m, "owner", {}).get(new[0], addrs[0]) != addrs[0]:
+        return "# unmapped (another label is there): " + body
     toks = re.split(r"(\s+)", s)
     # token positions: words are at even indexes after any leading space
     words = [i for i, tk in enumerate(toks) if tk and not tk.isspace()]
@@ -294,6 +298,21 @@ def main(argv=None):
         m.finish()
     print(f"aligned {len(R.insn)} / {len(O.insn)} instructions, ratio {m.ratio:.4f}, "
           f"{len(m.blocks)} changed blocks", file=sys.stderr)
+
+    # Two retail labels can land on one address when code between them was
+    # removed; keep the one matched instruction to instruction.
+    owner = {}
+    for path in sorted((ROOT / "annotations").glob("*.txt")):
+        for line in path.read_text().splitlines():
+            sub = line.split()
+            if len(sub) > 2 and sub[0] == "label":
+                a = disasm.parse_addr(sub[1])
+                b = m.addr(a) if a in m.r.insn or a < ROM_BASE else (m.addr(a) or m.find_bytes(a))
+                if b is None:
+                    continue
+                if b not in owner or (a in m.aligned and owner[b] not in m.aligned):
+                    owner[b] = a
+    m.owner = owner
 
     out = ROOT / "annotations" / args.release
     out.mkdir(exist_ok=True)

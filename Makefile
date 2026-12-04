@@ -65,11 +65,12 @@ test:
 # Recount annotation coverage and write the ratings into README.md.
 .PHONY: progress wiki port
 progress:
-	$(PYTHON) tools/progress.py $(ROM) --readme $(if $(EUROPE),--europe $(EUROPE))
+	$(PYTHON) tools/progress.py $(ROM) --readme $(if $(EUROPE),--europe $(EUROPE)) $(if $(NWC),--nwc $(NWC))
 
-# Carry the retail annotations over to the European program.
+# Carry the retail annotations over to another release:
+#   make port OTHER=europe.nes RELEASE=europe
 port:
-	$(PYTHON) tools/port_annotations.py $(ROM) $(EUROPE) --release europe
+	$(PYTHON) tools/port_annotations.py $(ROM) $(OTHER) --release $(RELEASE)
 
 # Regenerate the per-level wiki pages from the ROM.
 wiki:

@@ -14,7 +14,7 @@ commented assembly source that rebuilds a byte-identical ROM.
 | Super Mario Bros. + Duck Hunt + World Class Track Meet (both revisions) | 100% | same program; `tools/byor.py` extracts the retail game |
 | Super Mario Bros. (Europe) | 100% | names carried over by `tools/port_annotations.py`; differences in `annotations/europe/90-europe.txt` |
 | Super Mario Bros. 25th Anniversary (Australia) | 100% | same program as Europe, new ? block graphics |
-| Nintendo World Championships 1990 (SMB1 part) | 0% | extractable to NROM; differences not yet annotated |
+| Nintendo World Championships 1990 (SMB1 part) | 100% | `tools/byor.py` image; differences in `annotations/nwc/90-nwc.txt` |
 | Super Mario Bros. (Famicom Disk System) | 0% | identified; conversion to NROM still to do |
 | Game & Watch: Super Mario Bros. (2020) | 0% | no dump yet |
 
@@ -123,6 +123,7 @@ know:
 | `90ab184a2320d10c594d786bf7ce83f040d0fa9b` | Same game with one byte patched: `$8E7E` is `RTS` instead of `PHA`, which disables Start/Select edge detection. Not retail. |
 | `0c4992fc08d2278697339d3b48066e7b5f943598` | **Super Mario Bros. (Europe)**. Uses `annotations/europe/`. |
 | `25b322a4be1c982f3b433857fef495f28e46927b` | **Super Mario Bros. 25th Anniversary** (Australia). Same program as Europe, new ? block graphics; uses `annotations/europe/`. |
+| `717f6a347863729b220c13f1a1f86095a1e2cc5a` | The SMB1 program of **Nintendo World Championships 1990**, as written by `tools/byor.py`. Uses `annotations/nwc/`. |
 
 Only PRG+CHR has to match. With the retail dump the whole file, header
 included, comes out identical. Other dumps may use an older iNES 1.0 header,
@@ -178,18 +179,20 @@ still open.
 ### Other releases
 
 The European program is the retail one with values retuned for 50 Hz and a
-few fixes, much of it moved by a few bytes. `tools/port_annotations.py`
+few fixes, much of it moved by a few bytes; the competition cartridge's is the
+retail one with its menus and pause replaced. `tools/port_annotations.py`
 lines the two programs up instruction by instruction and writes the retail
 annotations into `annotations/europe/` at the European addresses:
 
 ```bash
-make port ROM=baserom.nes EUROPE=path/to/europe.nes
+make port OTHER=path/to/europe.nes RELEASE=europe
 ```
 
 Edit the retail files and rerun it; don't edit the generated files. What the
 European release does differently is written by hand in
 `annotations/europe/90-europe.txt`, which may also use `relabel` and
-`clearnotes` to adjust what was carried over. `00-alignment.txt` lists every
+`clearnotes` to adjust what was carried over. The competition program works
+the same way, in `annotations/nwc/`. `00-alignment.txt` lists every
 place where the two programs differ.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before sending changes.

@@ -95,6 +95,10 @@ The `STA $6004` before each exit tells the real cart's controller which way
 the game ended. On NROM nothing is there, so the writes are harmless and
 are left in.
 
+The resulting image is a known dump for `tools/disasm.py`: its own
+annotations are in `annotations/nwc/`, with the competition changes described
+in `90-nwc.txt`.
+
 ## Famicom Disk System
 
 The disk version needs more than a patch. It is the same program relocated

@@ -33,6 +33,8 @@ KNOWN_DUMPS = {
     "0c4992fc08d2278697339d3b48066e7b5f943598": "Super Mario Bros. (Europe)",
     # Same program as Europe; only the ? block graphics differ.
     "25b322a4be1c982f3b433857fef495f28e46927b": "Super Mario Bros. 25th Anniversary (Australia)",
+    # tools/byor.py's NROM image of the Nintendo World Championships 1990 cart.
+    "717f6a347863729b220c13f1a1f86095a1e2cc5a": "Nintendo World Championships 1990, SMB1 (from tools/byor.py)",
 }
 
 # Which annotation set applies: "" is annotations/ itself, anything else a
@@ -42,6 +44,7 @@ RELEASE = {
     "90ab184a2320d10c594d786bf7ce83f040d0fa9b": "",
     "0c4992fc08d2278697339d3b48066e7b5f943598": "europe",
     "25b322a4be1c982f3b433857fef495f28e46927b": "europe",
+    "717f6a347863729b220c13f1a1f86095a1e2cc5a": "nwc",
 }
 
 

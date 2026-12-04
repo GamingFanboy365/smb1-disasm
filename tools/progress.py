@@ -68,9 +68,10 @@ def previous_rating(release):
     return int(m.group(1)) if m else 0
 
 
-def render(rows, overall, europe=None):
+def render(rows, overall, europe=None, nwc=None):
     pct = round(100 * overall)
     eu = round(100 * europe) if europe is not None else previous_rating("Super Mario Bros. (Europe)")
+    nw = round(100 * nwc) if nwc is not None else previous_rating("Nintendo World Championships 1990 (SMB1 part)")
     lines = [
         "| Release | Rating | Notes |",
         "|---------|--------|-------|",
@@ -79,7 +80,7 @@ def render(rows, overall, europe=None):
         f"| Super Mario Bros. + Duck Hunt + World Class Track Meet (both revisions) | {pct}% | same program; `tools/byor.py` extracts the retail game |",
         f"| Super Mario Bros. (Europe) | {eu}% | names carried over by `tools/port_annotations.py`; differences in `annotations/europe/90-europe.txt` |",
         f"| Super Mario Bros. 25th Anniversary (Australia) | {eu}% | same program as Europe, new ? block graphics |",
-        "| Nintendo World Championships 1990 (SMB1 part) | 0% | extractable to NROM; differences not yet annotated |",
+        f"| Nintendo World Championships 1990 (SMB1 part) | {nw}% | `tools/byor.py` image; differences in `annotations/nwc/90-nwc.txt` |",
         "| Super Mario Bros. (Famicom Disk System) | 0% | identified; conversion to NROM still to do |",
         "| Game & Watch: Super Mario Bros. (2020) | 0% | no dump yet |",
         "",
@@ -100,10 +101,12 @@ def main(argv=None):
     ap.add_argument("rom")
     ap.add_argument("--readme", action="store_true", help="update README.md")
     ap.add_argument("--europe", help="a European (or 25th Anniversary) dump to rate as well")
+    ap.add_argument("--nwc", help="tools/byor.py's image of the competition cart to rate as well")
     args = ap.parse_args(argv)
     rows, overall = measure(args.rom)
     europe = measure(args.europe)[1] if args.europe else None
-    text = render(rows, overall, europe)
+    nwc = measure(args.nwc)[1] if args.nwc else None
+    text = render(rows, overall, europe, nwc)
     print(text)
     if args.readme:
         readme = ROOT / "README.md"
